@@ -32,6 +32,9 @@ qnx() { # qnx FILE...: the file's "//go:build ... linux ..." line also takes qnx
 copy github.com/rclone/rclone rclone
 copy github.com/adrg/xdg xdg
 qnx $W/xdg/paths_unix.go $W/xdg/internal/pathutil/pathutil_unix.go $W/xdg/internal/userdirs/config_unix.go
+# pkg/sftp (rclone's sftp backend): qnx takes the stubs Windows and Android use; the Unix files read
+# uid and gid from Stat_t as uint32, and qnx has them as int32.
+copy github.com/pkg/sftp sftp
 
 cat >$W/go.work <<END
 go $(go list -m -f '{{.GoVersion}}')
