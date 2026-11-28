@@ -1,0 +1,13 @@
+--- a/cmd/serve/webdav/webdav.go
++++ b/cmd/serve/webdav/webdav.go
+@@ -410,6 +410,10 @@
+ 		u, err = url.Parse(r.Header.Get("Destination"))
+ 		if err == nil {
+ 			err = checkPath(strings.TrimPrefix(u.Path, w.opt.HTTP.BaseURL))
++			// BlackBerry 10's WebDAV provider leaves the port out of Destination
++			// ("http://127.0.0.1/x" for a server on :8081), and the webdav handler answers 502
++			// to a host that is not the request's. Keep the path only.
++			r.Header.Set("Destination", (&url.URL{Path: u.Path, RawPath: u.RawPath}).String())
+ 		}
+ 	}
+ 	if err != nil {

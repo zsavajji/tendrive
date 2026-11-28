@@ -1,0 +1,76 @@
+--- a/backend/local/lchmod.go
++++ b/backend/local/lchmod.go
+@@ -1,4 +1,4 @@
+-//go:build windows || plan9 || js || linux
++//go:build windows || plan9 || js || linux || qnx
+ 
+ package local
+ 
+--- a/backend/local/lchmod_unix.go
++++ b/backend/local/lchmod_unix.go
+@@ -1,4 +1,4 @@
+-//go:build !windows && !plan9 && !js && !linux
++//go:build !windows && !plan9 && !js && !linux && !qnx
+ 
+ package local
+ 
+--- a/backend/local/lchtimes.go
++++ b/backend/local/lchtimes.go
+@@ -1,4 +1,4 @@
+-//go:build plan9 || js
++//go:build plan9 || js || qnx
+ 
+ package local
+ 
+--- a/backend/local/lchtimes_unix.go
++++ b/backend/local/lchtimes_unix.go
+@@ -1,4 +1,4 @@
+-//go:build !windows && !plan9 && !js
++//go:build !windows && !plan9 && !js && !qnx
+ 
+ package local
+ 
+--- a/backend/local/metadata_other.go
++++ b/backend/local/metadata_other.go
+@@ -1,4 +1,4 @@
+-//go:build dragonfly || plan9 || js || aix
++//go:build dragonfly || plan9 || js || aix || qnx
+ 
+ package local
+ 
+--- a/backend/local/xattr.go
++++ b/backend/local/xattr.go
+@@ -1,4 +1,4 @@
+-//go:build !openbsd && !plan9
++//go:build !openbsd && !plan9 && !qnx
+ 
+ package local
+ 
+--- a/backend/local/xattr_unsupported.go
++++ b/backend/local/xattr_unsupported.go
+@@ -1,6 +1,6 @@
+ // The pkg/xattr module doesn't compile for openbsd or plan9
+ 
+-//go:build openbsd || plan9
++//go:build openbsd || plan9 || qnx
+ 
+ package local
+ 
+--- a/fs/log/redirect_stderr.go
++++ b/fs/log/redirect_stderr.go
+@@ -1,6 +1,6 @@
+ // Log the panic to the log file - for oses which can't do this
+ 
+-//go:build !windows && !darwin && !dragonfly && !freebsd && !linux && !nacl && !netbsd && !openbsd && !aix
++//go:build !windows && !darwin && !dragonfly && !freebsd && !linux && !nacl && !netbsd && !openbsd && !aix && !qnx
+ 
+ package log
+ 
+--- a/lib/diskusage/diskusage_unsupported.go
++++ b/lib/diskusage/diskusage_unsupported.go
+@@ -1,4 +1,4 @@
+-//go:build illumos || js || plan9 || solaris
++//go:build illumos || js || plan9 || solaris || qnx
+ 
+ package diskusage
+ 

@@ -1,0 +1,19 @@
+--- a/vfs/vfscache/cache.go
++++ b/vfs/vfscache/cache.go
+@@ -375,7 +375,15 @@
+ // validate the backing file and metadata and then asking if the Item
+ // exists or not.
+ func (c *Cache) Exists(name string) bool {
+-	item, _ := c.get(name)
++	name = clean(name)
++	c.mu.Lock()
++	item := c.item[name]
++	c.mu.Unlock()
++	if item == nil {
++		// Every cache file has an item: reload walks the cache at start and files are only made
++		// through items. So a name without one is not cached, and needs no item and no stat.
++		return false
++	}
+ 	return item.Exists()
+ }
+ 

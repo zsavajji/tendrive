@@ -1,0 +1,37 @@
+--- a/cmd/serve/webdav/webdav.go
++++ b/cmd/serve/webdav/webdav.go
+@@ -5,6 +5,7 @@
+ 	"context"
+ 	"encoding/xml"
+ 	"fmt"
++	"io"
+ 	"mime"
+ 	"net"
+ 	"net/http"
+@@ -423,6 +424,26 @@
+ 	}
+ 	isDir := strings.HasSuffix(urlPath, "/")
+ 	remote := strings.Trim(urlPath, "/")
++	// A Google document has no size until it is exported, and http.ServeContent would send the
++	// 0 bytes of its listing. Send what the export gives, with no Content-Length.
++	if r.Method == "GET" && !isDir {
++		if VFS, err := w.getVFS(r.Context()); err == nil {
++			if node, err := VFS.Stat(remote); err == nil {
++				if f, ok := node.(*vfs.File); ok && f.DirEntry() != nil && f.DirEntry().Size() < 0 {
++					in, err := f.Open(os.O_RDONLY)
++					if err != nil {
++						http.Error(rw, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
++						return
++					}
++					defer func() { _ = in.Close() }()
++					rw.Header().Set("Content-Type", "application/octet-stream")
++					n, err := io.Copy(rw, in)
++					fs.Infof(remote, "GET of unknown size from %s: %d bytes, err %v", r.RemoteAddr, n, err)
++					return
++				}
++			}
++		}
++	}
+ 	if !w.opt.DisableDirList && (r.Method == "GET" || r.Method == "HEAD") && isDir {
+ 		w.serveDir(rw, r, remote)
+ 		return

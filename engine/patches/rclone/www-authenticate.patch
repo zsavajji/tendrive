@@ -1,0 +1,14 @@
+--- a/lib/http/middleware.go
++++ b/lib/http/middleware.go
+@@ -39,7 +39,10 @@
+ // basic auth credentials.
+ func requireBasicAuth(w http.ResponseWriter, realm string) {
+ 	w.Header().Set("Content-Type", "text/plain")
+-	w.Header().Set("WWW-Authenticate", `Basic realm="`+realm+`"`)
++	// Written with this exact case, not Go's "Www-Authenticate": BlackBerry 10's WebDAV provider
++	// looks for the text "WWW-Authenticate: Basic" in the reply to OPTIONS and sends no
++	// credentials when it does not find it.
++	w.Header()["WWW-Authenticate"] = []string{`Basic realm="` + realm + `"`}
+ 	w.WriteHeader(http.StatusUnauthorized)
+ 	_, _ = fmt.Fprintf(w, "%d %s\n", http.StatusUnauthorized, http.StatusText(http.StatusUnauthorized))
+ }
