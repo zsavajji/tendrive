@@ -15,6 +15,7 @@
   <img alt="UI" src="https://img.shields.io/badge/UI-Cascades%20%2F%20Qt%204.8-41CD52">
   <img alt="Engine" src="https://img.shields.io/badge/engine-Go%20%2B%20rclone-00ADD8">
   <img alt="Root" src="https://img.shields.io/badge/needs-root-B22222">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
 ---
@@ -116,5 +117,9 @@ section 6).
 
 Copyright © 2026 Andrea Faggin.
 
-The engine is built on [rclone](https://github.com/rclone/rclone), which is MIT-licensed. The way a
-File Manager source is registered was first documented by [bb-fme](https://github.com/JBraddockm/bb-fme).
+Tendrive is free software under the [MIT License](LICENSE).
+
+The engine is built on [rclone](https://github.com/rclone/rclone) (MIT). Its other libraries are under
+Apache-2.0, BSD, ISC and MIT licenses, and two of HashiCorp's (go-cleanhttp, go-retryablehttp) under the
+Mozilla Public License 2.0, which applies to their own files only. The way a File Manager source is
+registered was first documented by [bb-fme](https://github.com/JBraddockm/bb-fme).
