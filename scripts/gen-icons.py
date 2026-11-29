@@ -312,6 +312,7 @@ def drawn(fn, f=1.0):
 FM_NAMES = ["81x81-color-transparent.png", "81x81-color-transparent-etched.png",
             "81x81-grayscale-transparent.png", "81x81-grayscale-transparent-balance.png"]
 FM_GREY = (220, 222, 223)
+FM_SHRINK = (SVC - 5) / SVC   # 5 px smaller than the app's service glyphs: they looked too big in the list (owner)
 FM_TYPES = ["drive", "onedrive", "dropbox", "box", "yandex", "mega", "webdav", "ftp", "sftp", "s3"]
 
 
@@ -332,9 +333,9 @@ def fm_icons():
     drawn_by_name = {f.__name__: f for f in SERVICES}
     for t in FM_TYPES:
         svg = ART / f"svc_{t}.svg"
-        fm_icon(t, grey(logo(svg) if svg.exists() else drawn(drawn_by_name[f"svc_{t}"])))
+        fm_icon(t, grey(logo(svg, FM_SHRINK) if svg.exists() else drawn(drawn_by_name[f"svc_{t}"], FM_SHRINK)))
     sym = Pen(81)
-    cw = 0.80 * 81                                # the app's cloud alone, as wide as the system glyphs
+    cw = 0.80 * 81 - 5                            # the app's cloud alone, 5 px narrower like the glyphs
     cloud(sym, (81 - cw) / 2, (81 - CLOUD_H * cw) / 2, cw)
     fm_icon("tendrive", grey(sym.mask()))
 
