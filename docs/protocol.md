@@ -1,0 +1,300 @@
+# Tendrive: the UI and the engine
+
+The contract between the Cascades UI (`app/`) and the headless engine (`engine/`, `tendrived`). When
+the code changes, this file changes with it.
+
+## 1. The link
+
+As in base-bb10 (`docs/02-architecture.md`, section 3): loopback TCP with a token.
+
+- The engine binds `127.0.0.1` port 0, makes a 128-bit token (32 hex characters, new at every start)
+  and writes `<data>/engine.json`, mode 0600, by rename: `{"port":41234,"token":"…"}`. It removes the
+  file on a clean stop.
+- One JSON object per line, UTF-8, at most 1 MiB.
+- The first line of a connection must be `hello`:
+  `{"@":"h","cmd":"hello","token":"<token>","proto":1}`. A wrong token or another first command gets
+  the error `auth` and the connection closes; a wrong `proto` gets `proto` and closes.
+- Requests carry `"@"` (a string id) and `"cmd"`. Replies echo the id:
+  `{"@":"7","ok":true,"result":{…}}` or `{"@":"7","ok":false,"error":{"code":"…","message":"…"}}`.
+  Switch on `code`; `message` is English, for logs and as a last resort on screen.
+- Events carry `"ev"` and no `"@"`. Every authenticated connection gets every event.
+- **Replies can arrive in any order.** Every command but `status`, `signin.cancel` and `upload.cancel`
+  runs beside the connection's reader (a sign-in waits for the user, switching an account off waits
+  for its server to stop), so those three are answered meanwhile. Match replies by id.
+- A connection that has not sent a good `hello` within 10 s is closed.
+- A client that stops reading is closed once 256 lines are queued for it. The UI reconnects and sends
+  `status`.
+
+## 2. Accounts
+
+An account is an rclone remote in `<data>/rclone.conf`. Its name is also the name of its File
+Manager source and of `/accounts/1000/shared/<name>`, so a name must match
+`^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$`. Each account has its own WebDAV server on `127.0.0.1`, on a port
+the engine assigns at creation (the lowest free one in 47811 to 47842) and never changes. All servers
+ask for user `u` and the password `secret` of `status` (32 hex characters, made at the first start,
+kept in `<data>/webdav.secret`, mode 0600).
+
+A Google Drive account is served as a folder holding "My Drive" and "Shared with me" (a `combine`
+remote `<name>.all` the engine makes and hides).
+
+`Remote`, as every reply and event gives it:
+
+```
+{"name":"GoogleDrive","type":"drive","enabled":true,"port":47811,"serving":true,"error":""}
+```
+
+Every list of `Remote` (`status`, the `remotes` event, `remote.order`) comes in the user's order,
+kept in `rclone.conf` as `tendrive_order` (0, 1, 2, ...); a new account comes last, a rename keeps the
+position, and accounts without the key (made before) come after the ordered ones, by name.
+
+`enabled` is the user's choice and is kept. `serving` says the WebDAV server is up now. `error` is the
+reason an enabled account is not serving (English), else empty.
+
+## 3. Commands
+
+| `cmd` | Fields | `result` |
+|---|---|---|
+| `hello` | `token`, `proto` | `{"version":"0.1.0","rclone":"v1.76.0","memMB":128,"locked":false}` |
+| `status` | | `{"version":…,"rclone":…,"memMB":…,"secret":"…","remotes":[Remote…],"uploads":[Upload…],"signin":{"name":…,"url":…},"locked":false}` (`signin` is `null` when none is waiting) |
+| `remote.create` | `name`, `type`, `params` (an object of strings), `advanced` (optional boolean, not in `params`) | a `Step` |
+| `remote.answer` | `name`, `state`, `result` (a string) | a `Step` |
+| `remote.signin` | `name` | a `Step`: signs an existing OAuth account in again |
+| `signin.cancel` | | `{}`; the waiting `remote.create`, `remote.answer` or `remote.signin` fails with `cancelled` |
+| `remote.set` | `name`, `enabled` | the `Remote` |
+| `remote.delete` | `name` | `{}` |
+| `remote.get` | `name` | `{"name":"s","params":{"host":"example.com","port":"22"},"saved":["pass"]}`: the login details for an edit form (see below) |
+| `remote.about` | `name` | `{"supported":true,"total":n,"used":n,"free":n,"trashed":n}` (bytes; a number the service does not give is left out) or `{"supported":false}` (see below) |
+| `remote.update` | `name`, `newName` (optional), `params` (an object of strings, optional) | the `Remote` (under its new name) |
+| `remote.order` | `names` (an array: every account's name, once, in the new order) | `{"remotes":[Remote…]}`, in the new order; also sent as a `remotes` event. Any other list of names is `bad_request` |
+| `list` | `name`, `path` (`""` is the root) | `{"dirs":["Documents","Photos"]}`: folders only, sorted |
+| `upload` | `name`, `dir`, `files` (absolute paths on the phone) | `{"ids":["1","2"]}` |
+| `upload.cancel` | `id` | `{}` |
+| `clients.get` | | `{"clients":[Client…]}`: where each OAuth type's client comes from (see "OAuth keys") |
+| `clients.set` | `type`, `id`, `secret` | the same as `clients.get`, after the change |
+| `settings.get` | | `{"maxTransfers":2}`: the app's settings (see "Settings") |
+| `settings.set` | `maxTransfers` (an integer, 1 to 8) | the same as `settings.get`, after the change; anything else is `bad_request` |
+| `vault.get` | | `{"mode":"device"\|"passphrase","locked":false}` |
+| `vault.unlock` | `passphrase` | `{"mode":…,"locked":false}`; a wrong one is `bad_passphrase` (answered after 1 s) |
+| `vault.set` | `passphrase` | `{"mode":…,"locked":false}`: a non-empty passphrase switches to passphrase mode (or changes it), `""` back to device mode |
+
+`locked` is `true` while the engine has a passphrase and has not been given it (see "The vault"). While it is, `status` lists no
+accounts, and every command above that works on accounts (`remote.*`, `list`, `upload`, `clients.*`, `settings.*`, `vault.set`) fails with
+`locked`. `hello`, `status`, `signin.cancel`, `upload.cancel`, `vault.get` and `vault.unlock` work.
+
+`memMB` is the engine's `RLIMIT_DATA` in MiB (30 without the memory patch, 128 with it; 0 if unlimited).
+
+### Step
+
+```
+{"done":true,"remote":Remote}
+{"done":false,"question":{"state":"…","name":"config_type","help":"…","type":"string",
+  "default":"","required":false,"password":false,"exclusive":true,
+  "choices":[{"value":"onedrive","help":"OneDrive Personal or Business"}]}}
+```
+
+A question is one of rclone's own (its `help` is rclone's English text). The UI shows it and sends the
+answer with `remote.answer` and the question's `state`. `type` is `string`, `bool` or `int`; a `bool`
+is answered `"true"` or `"false"`. With `exclusive`, the answer must be one of `choices`.
+
+The engine answers by itself the questions whose answer is always the same here (`config_is_local`:
+`true`; `config_refresh_token`: `true`), so the UI never sees them.
+
+After an OAuth sign-in it also answers (`autoAnswer` in `engine/engine.go`; each answer is logged at NOTICE as
+`account "x": answered <question> = <answer>`), in `remote.create`, `remote.answer` and `remote.signin` alike:
+
+| Type | Question | Answer |
+|---|---|---|
+| `onedrive` | `config_type` | `onedrive` (OneDrive Personal or Business) |
+| `onedrive` | `config_driveid` | the question's own default (the first drive rclone lists, the user's main one) |
+| `onedrive` | `config_drive_ok` | `true` |
+| `drive` | `config_change_team_drive` | `false` (Tendrive serves My Drive and Shared with me) |
+
+`remote.create` with `"advanced": true` turns these off: the UI sees those questions (a Shared Drive, a SharePoint
+site, another drive). The flag is kept for that pending create, so it also holds for its `remote.answer` steps; it
+is not stored in the account, and `remote.signin` never uses it.
+
+During OAuth the command does not return: the engine sends the event `signin`, and the reply comes when
+the provider's redirect has reached `http://127.0.0.1:53682/` on the phone (or on `signin.cancel`, or
+after 10 minutes: `timeout`). One sign-in at a time: a second gets `busy`.
+
+A `remote.create` that fails or is cancelled leaves no account behind. A new account is enabled.
+
+### What `remote.create` takes
+
+`type` is one of `drive`, `onedrive`, `dropbox`, `box`, `yandex`, `mega`, `webdav`, `ftp`, `sftp`, `s3`.
+`params` are rclone's own option names for the backend (`url`, `vendor`, `user`, `pass`, `host`,
+`port`, `access_key_id`, …). Passwords are sent plain; the engine obscures them as rclone expects.
+
+The engine adds what the phone needs: Drive's `scope` and export formats, Dropbox's chunk size, and for an OAuth
+type the client of the chain in section 8 (`client_id`, `client_secret`).
+
+`sftp` only: `key_file` is a path on the phone (a private key picked by the user). The engine reads the
+file once and keeps its text in the account as rclone's `key_pem`; the path is not kept.
+`key_file_pass` is the key's passphrase. The engine pins the server's host key at the first connection
+(rclone's `host_keys`); a different key later fails the account with "host key mismatch" in its `error`.
+To accept a new key, remove the account and add it again.
+
+### What `remote.update` takes
+
+`newName` renames the account; `""` or absent keeps the name. A rename keeps the port, the account's
+cache and its `enabled` state; the File Manager source follows the name. `params` are the same option
+names as in `remote.create`, and only the ones given change:
+
+- a key that is **omitted** keeps its value; `""` **clears** it;
+- passwords are sent plain and the engine obscures them (as in create); `key_file` (sftp) is a path
+  on the phone, read once into `key_pem` as in create;
+- `type`, `token`, `key_pem`, `host_keys`, `pin_host_key` and keys starting with `tendrive_` or `config_`
+  are refused (`bad_request`), as is a name that is not an option of the backend;
+- an sftp change of `host` or `port` to a new value drops the pinned host key and pins the server's key
+  again at the next connection. Nothing else re-pins: to accept a changed host key of the same host and
+  port, remove the account and add it again;
+- everything is checked before anything changes. `bad_name`, `exists` (the new name is taken),
+  `not_found`, and `busy` while a sign-in is waiting or an upload of this account is not finished.
+
+The account's server stops and starts again with the new details; `remote.update` returns when it has
+been told to start (the `remotes` event says when it serves).
+
+`remote.about` asks the service for its quota, as rclone's `About`, on the account's own remote (for a Drive account
+not the `<name>.all` combine, which would add "My Drive" and "Shared with me" up). A service that has no quota
+(`supported` false: rclone's `Features().About` is nil or answers "not implemented") is not an error. A failure
+(offline, the service refused) is the error `rclone` with the text in `message`; it gives up after 30 s. SFTP asks the
+server for `statvfs@openssh.com` and falls back to running `df`; a server with neither gives an `rclone` error or
+`supported` false. Unknown account: `not_found`.
+
+`remote.get` gives `params` (every stored option as a string, none of the engine's keys, no secret) and
+`saved`, the names of the secrets that are set but never given back: password options (`pass`,
+`key_file_pass`, ...) and `key_file` when a key is kept. The OAuth token is not shown. For `sftp` with a pinned key it also gives `"hostKey"`: the fingerprint
+of each pinned key (rclone's `host_keys`, `<algo> <base64>` entries), as `<algo> SHA256:<base64>` (what `ssh-keygen -l`
+shows), joined with `, `; absent until the key is pinned.
+
+## 4. Uploads (the Share target)
+
+`upload` copies each file into folder `dir` of the account (for a Drive account, `""` means "My Drive"), one at a time, in the engine, so it goes on
+when the UI closes. `Upload`:
+
+```
+{"id":"1","name":"GoogleDrive","file":"photo.jpg","state":"running","bytes":1048576,"size":4194304,"error":""}
+```
+
+`state` is `queued`, `running`, `done`, `failed` or `cancelled`. `status` lists the uploads not yet
+finished and the last 20 finished ones (kept in memory only).
+
+## 5. Events
+
+| `ev` | Fields | When |
+|---|---|---|
+| `remotes` | `remotes` (the whole list) | an account was added, removed, switched, or its `serving` or `error` changed |
+| `signin` | `name`, `url` | the user must open `url` (`http://127.0.0.1:53682/auth?state=…`) in a browser on this phone |
+| `upload` | an `Upload` | its state changed; while `running`, at most twice a second |
+| `vault` | `locked`, `mode` | the vault was unlocked (`{"locked":false,"mode":"passphrase"}`), or `vault.set` changed its mode. After an unlock it comes before the `remotes` event that carries the accounts: a client must not take the empty list of a locked engine for "no accounts" |
+
+## 6. Error codes
+
+`auth`, `proto`, `bad_request` (a field is missing or wrong), `unknown_cmd`, `bad_name` (does not match
+the pattern), `exists`, `not_found`, `no_port` (32 accounts already), `busy`, `cancelled`, `timeout`,
+`rclone` (rclone refused; its text is in `message`), `io` (a local file could not be read), `locked` (the
+vault is locked: `vault.unlock` first), `bad_passphrase` (`vault.unlock` with a wrong passphrase).
+
+## 7. The engine's command line
+
+| Form | Does |
+|---|---|
+| `tendrived` | the packaged service: data folder from `$HOME`; any argument (the navigator adds the package name and `invoke://localhost`) is logged and ignored |
+| `tendrived --data DIR` | the same service on another data folder, for a test run |
+| `tendrived rclone ARGS…` | plain rclone, as the gate scripts use it |
+
+Files in the data folder: `engine.json`, `rclone.conf` (always encrypted, see "The vault"; it also holds the sections
+`tendrive.clients`, see "OAuth keys", and `tendrive.settings`, see "Settings"), `vault.key` (device mode) or `vault.salt` (passphrase mode), `webdav.secret`,
+`cache/` (rclone's VFS cache: uploads waiting to be sent), `logs/tendrived.log` (the previous one is kept once it passes
+1 MB). A file `verbose` there raises rclone's log level from NOTICE to INFO.
+
+The app also keeps `settings.ini` in the data folder (QSettings INI; `[General]` `master=true` is its "Show in File Manager" switch). The File
+Manager's records are in PPS, which is empty after a reboot: an engine that starts unlocked reads the master switch and, when an
+enabled account that serves has no `/pps/system/filesystem/remote/<name>`, registers the sources itself (`engine/sources.go`: waits up
+to 60 s for the servers, then runs the root helper with the app's script, keeping other apps' entries of the servers list, and logs
+`sources: registered A, B`, `sources: taken X`, `sources: no root helper`). A locked engine does nothing: the app syncs after the unlock.
+
+In the `rclone` form, a config named by `--config` (or `RCLONE_CONFIG`) that has a `vault.key` or `vault.salt` beside it
+is read with the engine's key: with `vault.key` nothing more is needed; with `vault.salt` set `RCLONE_CONFIG_PASS` to the
+passphrase (the engine derives the key from it; a missing or wrong one stops with a message, never a prompt). A config with
+no vault file beside it is left to rclone (its own `RCLONE_CONFIG_PASS`).
+
+## 8. OAuth keys
+
+An account of an OAuth type (`drive`, `onedrive`, `dropbox`, `box`, `yandex`) signs in with a client (an app registration)
+chosen by a chain, first hit wins (`engine/clients.go`, `clientSources`):
+
+1. `user`: the keys the user saved with `clients.set`, in the `rclone.conf` section `tendrive.clients` (`<type>_id`,
+   `<type>_secret`; the secret obscured like a password). The name is not a valid account name, so it is never an account.
+2. (a system-wide source, shared by every app on the phone, would go here: one more `clientSource` before the next)
+3. `builtin`: the app's Google client set at link time (`.google-client`), `drive` only, when it is not empty.
+4. none: rclone's own shared client (`source` `rclone`).
+
+`remote.create` of an OAuth type puts the chain's `client_id` and `client_secret` in the account's section. An account made
+before takes a changed key at `remote.signin` ("Sign in again"): the engine rewrites its `client_id` and `client_secret` from
+the chain (and deletes both when the source is `rclone`) before it signs in. Saving a key does not touch existing accounts
+by itself.
+
+`Client`, as `clients.get` lists the five types in this order, always:
+
+```
+{"type":"drive","source":"user"|"builtin"|"rclone","redirect":"http://127.0.0.1:53682/"}
+{"type":"drive","source":"user","id":"…","hasSecret":true,"redirect":"…"}   # id and hasSecret only for source "user"
+```
+
+A secret is never given back. `clients.set` takes `type` (one of the five, else `bad_request`), `id` (`""` clears that type's
+user client, secret too) and `secret` (`""` with a non-empty `id` keeps the saved secret). `redirect` is the URL the user must
+register in the OAuth app, the one the backend sends to the provider (rclone `backend/<type>/<type>.go`, `oauthConfig.RedirectURL`;
+`lib/oauthutil`): drive, box, yandex `http://127.0.0.1:53682/` (`oauthutil.RedirectURL`); onedrive, dropbox
+`http://localhost:53682/` (`oauthutil.RedirectLocalhostURL`). The engine's sign-in server listens on `127.0.0.1:53682`.
+
+## 9. The vault
+
+`rclone.conf` is always encrypted with rclone's own scheme (the file holds the lines `# Encrypted rclone configuration File`
+and `RCLONE_ENCRYPT_V0:`, then base64 of a nonce and a NaCl secretbox). The engine gives rclone `hex(key)` as the config
+password (`config.SetConfigPassword`) for a random 32-byte key of its own, before the config is read. Where the key comes from
+is one of the key sources (`engine/vault.go`, `keySources`); the first one set up in the data folder, and able to open
+`rclone.conf`, is the mode:
+
+| Mode | Key | Files | After a restart |
+|---|---|---|---|
+| `device` | 32 random bytes made at the first start | `vault.key`, mode 0600 | unlocked: boot start works |
+| `passphrase` | scrypt(passphrase, salt, N=1<<14, r=8, p=1, 32 bytes; 16 MiB) | `vault.salt` (16 random bytes) | locked until `vault.unlock` |
+
+(A system-wide key source, a key kept by the platform outside the data folder, would be one more `keySource` before these.)
+Nothing derived from the passphrase is written anywhere. A restart in passphrase mode starts the engine **locked**: the
+link, `engine.json`, the navigator and `status` work, but no account is loaded and no server runs, so the File Manager
+sources have nothing behind them. The UI must not sync the File Manager sources from the empty list of a locked engine.
+`vault.unlock` loads the accounts, starts the servers, sends the `vault` event and then `remotes`. Unlock tries are
+serialized and a wrong passphrase is answered after 1 s.
+
+`vault.set` (unlocked only) re-encrypts `rclone.conf` with the new key, checks it reads back, then deletes the old mode's
+file. With the key and the salt both on disk (a crash in between), the engine uses the one that opens `rclone.conf`.
+Changing a passphrase keeps the salt. `vault.set ""` in device mode does nothing. The engine takes any non-empty
+passphrase; the app asks for 8 characters or more.
+
+An engine that finds a plain `rclone.conf` (0.1.0.6 and 0.1.0.7) makes a device key and encrypts it at the first start; the
+log says `vault: rclone.conf was plain, now encrypted with the device key`. One that finds an encrypted file it has no key for
+moves it to `rclone.conf.undecryptable` and starts with no accounts (loading it would end the engine, saving would destroy it).
+
+The engine never prompts for a password: it sets rclone's `AskPassword` off (rclone's `config.Decrypt` asks when the key is
+missing or wrong, and `config.LoadedData` ends the process when the file cannot be read), and checks a key against the file
+(`opens`) before anything loads it.
+
+## 10. Settings
+
+`settings.get` and `settings.set` read and write the app's settings, kept in the `rclone.conf` section `tendrive.settings`
+(outside `nameRe`, like `tendrive.clients`, so it is never an account). A change applies at once, with no restart, and is read
+again at every start (and at `vault.unlock`).
+
+`maxTransfers` (key `max_transfers`, default 2, 1 to 8) limits how many file transfers run at once, across all accounts,
+because every open file holds a read buffer (4 MiB) and memory followed the number of files the File Manager opened. It is a
+gate in the WebDAV servers (`engine/gate.go`, rclone patch `transfer-gate.patch`):
+
+- the GET of a file and every PUT take a slot and hold it until the request ends; with all slots taken they wait (no reply is
+  sent yet), in no particular order, and go on when a transfer ends or the limit grows;
+- PROPFIND, OPTIONS, MKCOL, MOVE, COPY, DELETE, HEAD and the GET of a directory (a listing) are never held;
+- a request whose client goes away while it waits is dropped (503, nothing served), and takes no slot;
+- a lower limit never cuts a transfer that already runs: it only keeps new ones waiting until fewer than the limit run.
+
+The uploads of the Share card (`upload`) are not counted: they are the engine's own, one at a time.
