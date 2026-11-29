@@ -1,0 +1,24 @@
+--- a/cmd/serve/webdav/webdav.go
++++ b/cmd/serve/webdav/webdav.go
+@@ -396,8 +396,21 @@
+ 		}
+ 	}
+ }
++
++// TransferGate, when set, limits how many files are sent or fetched at once: ServeHTTP calls it
++// for the GET of a file and for a PUT, and holds the release it returns until the request is done.
++// ok false means the client went away while waiting. Tendrive sets it (engine/gate.go).
++var TransferGate func(r *http.Request) (release func(), ok bool)
+ 
+ func (w *WebDAV) ServeHTTP(rw http.ResponseWriter, r *http.Request) {
++	if TransferGate != nil && (r.Method == "PUT" || r.Method == "GET" && !strings.HasSuffix(r.URL.Path, "/")) {
++		release, ok := TransferGate(r)
++		if !ok {
++			http.Error(rw, http.StatusText(http.StatusServiceUnavailable), http.StatusServiceUnavailable)
++			return
++		}
++		defer release()
++	}
+ 	urlPath := r.URL.Path
+ 	err := checkPath(urlPath)
+ 	// COPY and MOVE also take a path from the Destination header.

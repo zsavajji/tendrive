@@ -1,9 +1,12 @@
-// tendrived: rclone trimmed to the backends below and the WebDAV server.
+// tendrived: rclone trimmed to the backends below and the WebDAV server, run as Tendrive's headless
+// service (docs/protocol.md), or as plain rclone with "tendrived rclone ARGS...".
 package main
 
 import (
-	_ "github.com/rclone/rclone/backend/combine" // "My Drive" and "Shared with me" as two folders
+	"os"
+
 	_ "github.com/rclone/rclone/backend/box"
+	_ "github.com/rclone/rclone/backend/combine" // "My Drive" and "Shared with me" as two folders
 	_ "github.com/rclone/rclone/backend/drive"
 	_ "github.com/rclone/rclone/backend/dropbox"
 	_ "github.com/rclone/rclone/backend/ftp"
@@ -20,5 +23,11 @@ import (
 )
 
 func main() {
-	cmd.Main()
+	if len(os.Args) > 1 && os.Args[1] == "rclone" {
+		os.Args = append(os.Args[:1], os.Args[2:]...)
+		rcloneVault(os.Args[1:]) // the key of the engine's config, if the config has one
+		cmd.Main()
+		return
+	}
+	service(os.Args[1:])
 }

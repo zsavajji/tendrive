@@ -1,0 +1,14 @@
+--- a/lib/oauthutil/oauthutil.go
++++ b/lib/oauthutil/oauthutil.go
+@@ -1234,6 +1234,9 @@
+ 	close(s.result)
+ 	_ = s.listener.Close()
+
+-	// close the server
+-	_ = s.server.Close()
++	// Let the reply in flight reach the browser: Close cuts it, and the browser shows an empty
++	// response instead of the result page (the handler sends the code before its reply is flushed).
++	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
++	defer cancel()
++	_ = s.server.Shutdown(ctx)
+ }
