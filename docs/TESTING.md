@@ -38,7 +38,10 @@ of the downloads the engine logged `bps_get_event failed` and its navigator loop
 NAVIGATOR_EXIT, network or invoke events): most likely EINTR from Go's preemption signal. 0.1.0.27 waits again
 on EINTR and logs the errno otherwise. Re-run on 0.1.0.27 (14:20): 10 to 14 connections at once, up to 84 MB data,
 no error and no `bps_get_event` line. Memory follows the open files (8 MiB read buffer each): about 15 at once
-would near the 128 MiB limit. 0.1.0.28 uses 4 MiB buffers (owner's choice; not re-measured). T13 passes on the Q10 (patched), owner's call. T18 (own OAuth keys from Settings → OAuth keys) passes, owner-confirmed (Google and OneDrive keys in use).
+would near the 128 MiB limit. 0.1.0.28 uses 4 MiB buffers (owner's choice; not re-measured). T13 passes on the Q10 (patched), owner's call. T18 (own OAuth keys from Settings → OAuth keys) passes, owner-confirmed (Google and OneDrive keys in use). T23 (File Manager icons) on 0.1.0.34: the three sources show their service glyph in grey (owner: fine after making them 5 px smaller); surviving a todtm restart not yet checked. The File Manager's active frame is white and draws the
+`81x81-color-*` files (the system's Device icon is purple there), the sources list the `81x81-grayscale-*` ones: our
+light grey glyphs barely show on the frame. Open: the colour files get the service's colours, from icons the owner
+will provide; the grayscale ones stay light grey.
 T19 on 0.1.0.28: the boot timer started the engine locked (14:30, "vault: locked (passphrase)"); the unlock in the
 app worked (14:40, 3 accounts) and the sources work after it. But from the reboot until the unlock there were NO
 sources: PPS (`/pps/system/filesystem/remote/*`, the webdav `servers` list) is empty after a reboot and only the
