@@ -1,0 +1,1038 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.0" language="hi" sourcelanguage="en">
+<context>
+    <name>AboutPage</name>
+    <message>
+        <source>About</source>
+        <translation>के बारे में</translation>
+    </message>
+    <message>
+        <source>Engine %1</source>
+        <translation>इंजन %1</translation>
+    </message>
+    <message>
+        <source>rclone %1</source>
+        <translation>rclone %1</translation>
+    </message>
+    <message>
+        <source>The engine may use up to %1 MB.</source>
+        <translation>इंजन %1 MB तक उपयोग कर सकता है।</translation>
+    </message>
+    <message>
+        <source>The engine&apos;s memory is not limited.</source>
+        <translation>इंजन की मेमोरी सीमित नहीं है।</translation>
+    </message>
+    <message>
+        <source>Shows your cloud storage in the File Manager. The engine runs in the background; the files are fetched when you open them.</source>
+        <translation>File Manager में आपका क्लाउड स्टोरेज दिखाता है। इंजन बैकग्राउंड में चलता है; फ़ाइलें खोलने पर लाई जाती हैं।</translation>
+    </message>
+    <message>
+        <source>The engine is limited to %1 MB. The memory patch raises it to 128 MB.</source>
+        <translation>इंजन %1 MB तक सीमित है। मेमोरी पैच इसे 128 MB तक बढ़ा देता है।</translation>
+    </message>
+    <message>
+        <source>Install the memory patch</source>
+        <translation>मेमोरी पैच इंस्टॉल करें</translation>
+    </message>
+    <message>
+        <source>The patch applies once Tendrive has closed. Close it once, then open it again.</source>
+        <translation>पैच तब लागू होता है जब Tendrive बंद हो जाए। इसे एक बार बंद करें, फिर दोबारा खोलें।</translation>
+    </message>
+    <message>
+        <source>Close Tendrive</source>
+        <translation>Tendrive बंद करें</translation>
+    </message>
+</context>
+<context>
+    <name>AccountPage</name>
+    <message>
+        <source>Sign in again</source>
+        <translation>फिर से साइन इन करें</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>हटाएं</translation>
+    </message>
+    <message>
+        <source>Show in File Manager</source>
+        <translation>File Manager में दिखाएं</translation>
+    </message>
+    <message>
+        <source>Remove %1?</source>
+        <translation>%1 हटाएं?</translation>
+    </message>
+    <message>
+        <source>The account leaves Tendrive and the File Manager. Nothing is deleted from the service.</source>
+        <translation>यह खाता Tendrive और File Manager से हट जाएगा। सेवा से कुछ भी नहीं हटाया जाता।</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>संपादित करें</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>सेवा</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>स्थिति</translation>
+    </message>
+    <message>
+        <source>Local port</source>
+        <translation>स्थानीय पोर्ट</translation>
+    </message>
+    <message>
+        <source>File Manager folder</source>
+        <translation>File Manager फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Sign-in key</source>
+        <translation>साइन-इन कुंजी</translation>
+    </message>
+    <message>
+        <source>Server key</source>
+        <translation>सर्वर कुंजी</translation>
+    </message>
+    <message>
+        <source>Storage</source>
+        <translation>स्टोरेज</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>लोड हो रहा है…</translation>
+    </message>
+    <message>
+        <source>Not reported by this service</source>
+        <translation>इस सेवा ने नहीं बताया</translation>
+    </message>
+    <message>
+        <source>Used</source>
+        <translation>उपयोग में</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>खाली</translation>
+    </message>
+    <message>
+        <source>Trash</source>
+        <translation>ट्रैश</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%2 में से %1</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>हाँ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>नहीं</translation>
+    </message>
+    <message>
+        <source>File Manager cache</source>
+        <translation>File Manager कैश</translation>
+    </message>
+    <message>
+        <source>Not available right now</source>
+        <translation>अभी उपलब्ध नहीं</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>खाली</translation>
+    </message>
+    <message>
+        <source>Free up space</source>
+        <translation>जगह खाली करें</translation>
+    </message>
+</context>
+<context>
+    <name>AddServicePage</name>
+    <message>
+        <source>Add service</source>
+        <translation>सेवा जोड़ें</translation>
+    </message>
+    <message>
+        <source>Sign in with your browser</source>
+        <translation>ब्राउज़र से साइन इन करें</translation>
+    </message>
+    <message>
+        <source>Server and account details</source>
+        <translation>सर्वर और खाते का विवरण</translation>
+    </message>
+</context>
+<context>
+    <name>FolderPage</name>
+    <message>
+        <source>No folders here.</source>
+        <translation>यहाँ कोई फ़ोल्डर नहीं है।</translation>
+    </message>
+    <message>
+        <source>Upload here</source>
+        <translation>यहाँ अपलोड करें</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+</context>
+<context>
+    <name>KeyEntry</name>
+    <message>
+        <source>Client ID</source>
+        <translation>क्लाइंट ID</translation>
+    </message>
+    <message>
+        <source>Client secret</source>
+        <translation>क्लाइंट सीक्रेट</translation>
+    </message>
+    <message>
+        <source>Saved — leave empty to keep</source>
+        <translation>सहेजा गया — रखने के लिए खाली छोड़ें</translation>
+    </message>
+    <message>
+        <source>Redirect URL to register in your app</source>
+        <translation>आपके ऐप में पंजीकृत करने के लिए रीडायरेक्ट URL</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>सहेजें</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>साफ़ करें</translation>
+    </message>
+    <message>
+        <source>Saved. Accounts you already added use it after Sign in again.</source>
+        <translation>सहेजा गया। पहले से जोड़े गए खाते इसे “फिर से साइन इन करें” के बाद इस्तेमाल करेंगे।</translation>
+    </message>
+    <message>
+        <source>Cleared. Accounts you already added switch after Sign in again.</source>
+        <translation>साफ़ किया गया। पहले से जोड़े गए खाते “फिर से साइन इन करें” के बाद बदल जाएँगे।</translation>
+    </message>
+</context>
+<context>
+    <name>MemoryPatch</name>
+    <message>
+        <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled (/var/rootdata/use.root).</source>
+        <translation>Root उपलब्ध नहीं है: Tendrive को AutoRoot v4 चाहिए जिसमें root चालू हो (/var/rootdata/use.root)।</translation>
+    </message>
+    <message>
+        <source>The memory addon (headless-mem.zip) is missing from this app.</source>
+        <translation>इस ऐप में मेमोरी ऐड-ऑन (headless-mem.zip) नहीं है।</translation>
+    </message>
+    <message>
+        <source>The helper td-install-patcher is missing from this app.</source>
+        <translation>इस ऐप में td-install-patcher हेल्पर नहीं है।</translation>
+    </message>
+    <message>
+        <source>The root helper gave no output. Is root enabled in AutoRoot (/var/rootdata/use.root)?</source>
+        <translation>root हेल्पर से कोई आउटपुट नहीं मिला। क्या AutoRoot में root चालू है (/var/rootdata/use.root)?</translation>
+    </message>
+    <message>
+        <source>Installed. Tendrive has to close once to use the new memory limit: open it again afterwards.</source>
+        <translation>इंस्टॉल हो गया। नई मेमोरी सीमा लागू करने के लिए Tendrive को एक बार बंद होना होगा: बाद में इसे फिर से खोलें।</translation>
+    </message>
+    <message>
+        <source>The install did not finish. The output is in Documents, tendrive-memory-patch.txt.</source>
+        <translation>इंस्टॉल पूरा नहीं हुआ। आउटपुट दस्तावेज़ फ़ोल्डर में है, tendrive-memory-patch.txt।</translation>
+    </message>
+    <message>
+        <source>Could not start the root helper %1.</source>
+        <translation>root हेल्पर %1 शुरू नहीं हो सका।</translation>
+    </message>
+</context>
+<context>
+    <name>PassphrasePage</name>
+    <message>
+        <source>Passphrase</source>
+        <translation>पासफ़्रेज़</translation>
+    </message>
+    <message>
+        <source>Use at least 8 characters.</source>
+        <translation>कम से कम 8 अक्षर रखें।</translation>
+    </message>
+    <message>
+        <source>The two passphrases are not the same.</source>
+        <translation>दोनों पासफ़्रेज़ एक जैसे नहीं हैं।</translation>
+    </message>
+    <message>
+        <source>A passphrase is set.</source>
+        <translation>पासफ़्रेज़ सेट है।</translation>
+    </message>
+    <message>
+        <source>No passphrase is set.</source>
+        <translation>कोई पासफ़्रेज़ सेट नहीं है।</translation>
+    </message>
+    <message>
+        <source>With a passphrase, your sources stay empty after a restart until you unlock Tendrive. Without one, the key that protects your accounts stays on the phone.</source>
+        <translation>पासफ़्रेज़ होने पर, रीस्टार्ट के बाद Tendrive अनलॉक करने तक आपके सोर्स खाली रहते हैं। पासफ़्रेज़ के बिना, आपके खातों की सुरक्षा करने वाली कुंजी फ़ोन पर ही रहती है।</translation>
+    </message>
+    <message>
+        <source>New passphrase</source>
+        <translation>नया पासफ़्रेज़</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>पासफ़्रेज़ दोबारा लिखें</translation>
+    </message>
+    <message>
+        <source>Change passphrase</source>
+        <translation>पासफ़्रेज़ बदलें</translation>
+    </message>
+    <message>
+        <source>Set passphrase</source>
+        <translation>पासफ़्रेज़ सेट करें</translation>
+    </message>
+    <message>
+        <source>Remove passphrase</source>
+        <translation>पासफ़्रेज़ हटाएं</translation>
+    </message>
+    <message>
+        <source>The passphrase is set.</source>
+        <translation>पासफ़्रेज़ सेट हो गया।</translation>
+    </message>
+    <message>
+        <source>Remove the passphrase?</source>
+        <translation>पासफ़्रेज़ हटाएं?</translation>
+    </message>
+    <message>
+        <source>The key will stay on the phone, and your sources will not need unlocking after a restart.</source>
+        <translation>कुंजी फ़ोन पर ही रहेगी, और रीस्टार्ट के बाद आपके सोर्स अनलॉक करने की ज़रूरत नहीं होगी।</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>हटाएं</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>The passphrase is removed.</source>
+        <translation>पासफ़्रेज़ हटा दिया गया।</translation>
+    </message>
+</context>
+<context>
+    <name>QuestionPage</name>
+    <message>
+        <source>Setting up %1</source>
+        <translation>%1 सेट किया जा रहा है</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>आगे</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>हाँ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>नहीं</translation>
+    </message>
+    <message>
+        <source>Or type it:</source>
+        <translation>या इसे टाइप करें:</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceField</name>
+    <message>
+        <source>Choose file</source>
+        <translation>फ़ाइल चुनें</translation>
+    </message>
+    <message>
+        <source>Choose another file</source>
+        <translation>दूसरी फ़ाइल चुनें</translation>
+    </message>
+    <message>
+        <source>Private key</source>
+        <translation>निजी कुंजी</translation>
+    </message>
+    <message>
+        <source>Saved — leave empty to keep</source>
+        <translation>सहेजा गया — रखने के लिए खाली छोड़ें</translation>
+    </message>
+    <message>
+        <source>A key is saved</source>
+        <translation>एक कुंजी सहेजी गई है</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceFormPage</name>
+    <message>
+        <source>Add</source>
+        <translation>जोड़ें</translation>
+    </message>
+    <message>
+        <source>Use letters, digits, - and _, up to 32, starting with a letter or digit.</source>
+        <translation>अक्षर, अंक, - और _ इस्तेमाल करें, 32 तक, और अक्षर या अंक से शुरू करें।</translation>
+    </message>
+    <message>
+        <source>That name is taken.</source>
+        <translation>यह नाम पहले से लिया जा चुका है।</translation>
+    </message>
+    <message>
+        <source>Name in the File Manager</source>
+        <translation>File Manager में नाम</translation>
+    </message>
+    <message>
+        <source>You will sign in to the service on the next page.</source>
+        <translation>अगले पेज पर आप सेवा में साइन इन करेंगे।</translation>
+    </message>
+    <message>
+        <source>Edit %1</source>
+        <translation>%1 संपादित करें</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>सहेजें</translation>
+    </message>
+    <message>
+        <source>%1 is saved.</source>
+        <translation>%1 सहेजा गया।</translation>
+    </message>
+    <message>
+        <source>This account cannot be changed while a sign-in or an upload is going on.</source>
+        <translation>साइन-इन या भेजने के दौरान इस खाते को बदला नहीं जा सकता।</translation>
+    </message>
+    <message>
+        <source>Uses your own key</source>
+        <translation>आपकी अपनी कुंजी इस्तेमाल होगी</translation>
+    </message>
+    <message>
+        <source>Uses the built-in key</source>
+        <translation>अंतर्निहित कुंजी इस्तेमाल होगी</translation>
+    </message>
+    <message>
+        <source>Uses rclone&apos;s shared key (may be slow or limited)</source>
+        <translation>rclone की साझा कुंजी इस्तेमाल होगी (धीमी या सीमित हो सकती है)</translation>
+    </message>
+    <message>
+        <source>Advanced setup</source>
+        <translation>उन्नत सेटअप</translation>
+    </message>
+    <message>
+        <source>Lets you pick a Shared Drive instead of My Drive.</source>
+        <translation>My Drive की जगह Shared Drive चुनने देता है।</translation>
+    </message>
+    <message>
+        <source>Lets you pick a SharePoint site or another drive.</source>
+        <translation>SharePoint साइट या कोई दूसरा ड्राइव चुनने देता है।</translation>
+    </message>
+    <message>
+        <source>The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.</source>
+        <translation>File Manager OneDrive, Dropbox या Box से शुरू होने वाले नाम स्वीकार नहीं करता। कोई दूसरा नाम चुनें।</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceKeyPage</name>
+    <message>
+        <source>Use your own app registration for a service instead of the shared one. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
+        <translation>किसी सेवा के लिए साझा कुंजी की जगह अपना ऐप पंजीकरण इस्तेमाल करें। सेवा पर ऐप बनाएँ, नीचे दिखाया गया रीडायरेक्ट URL पंजीकृत करें, और उसकी क्लाइंट ID और सीक्रेट यहाँ चिपकाएँ।</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPage</name>
+    <message>
+        <source>Settings</source>
+        <translation>सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>Security</source>
+        <translation>सुरक्षा</translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>पासफ़्रेज़</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>चालू</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <source>OAuth keys</source>
+        <translation>OAuth कुंजियाँ</translation>
+    </message>
+    <message>
+        <source>Locked</source>
+        <translation>लॉक है</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>शुरू</translation>
+    </message>
+    <message>
+        <source>Start at boot</source>
+        <translation>बूट पर शुरू करें</translation>
+    </message>
+    <message>
+        <source>Starts the engine a few minutes after the phone restarts, so your sources come back by themselves.</source>
+        <translation>फ़ोन के रीस्टार्ट होने के कुछ मिनट बाद इंजन को शुरू करता है, ताकि आपके स्रोत अपने आप वापस आ जाएँ।</translation>
+    </message>
+    <message>
+        <source>Parallel transfers</source>
+        <translation>एक साथ ट्रांसफ़र</translation>
+    </message>
+    <message>
+        <source>How many files are sent or fetched at the same time. More is faster for many small files but needs more memory.</source>
+        <translation>एक ही समय में कितनी फ़ाइलें भेजी या ली जाती हैं। बहुत सारी छोटी फ़ाइलों के लिए ज़्यादा संख्या तेज़ है, पर उसमें ज़्यादा मेमोरी लगती है।</translation>
+    </message>
+</context>
+<context>
+    <name>SharePage</name>
+    <message>
+        <source>Starting the engine...</source>
+        <translation>इंजन शुरू हो रहा है...</translation>
+    </message>
+    <message>
+        <source>There is nothing to upload.</source>
+        <translation>अपलोड करने के लिए कुछ नहीं है।</translation>
+    </message>
+    <message>
+        <source>No service is on. Turn one on in Tendrive.</source>
+        <translation>कोई सेवा चालू नहीं है। Tendrive में कोई एक चालू करें।</translation>
+    </message>
+    <message>
+        <source>Upload to</source>
+        <translation>इसमें अपलोड करें</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Tendrive is locked. Open it and unlock it first.</source>
+        <translation>Tendrive लॉक है। पहले इसे खोलकर अनलॉक करें।</translation>
+    </message>
+</context>
+<context>
+    <name>SignInPage</name>
+    <message>
+        <source>Sign in</source>
+        <translation>साइन इन करें</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>ब्राउज़र में खोलें</translation>
+    </message>
+    <message>
+        <source>Sign in to the service in your browser. Come back here when it says you are done.</source>
+        <translation>अपने ब्राउज़र में सेवा में साइन इन करें। जब वह बताए कि काम पूरा हो गया है, तो यहाँ वापस आएँ।</translation>
+    </message>
+</context>
+<context>
+    <name>Source</name>
+    <message>
+        <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled (/var/rootdata/use.root).</source>
+        <translation>Root उपलब्ध नहीं है: Tendrive को AutoRoot v4 चाहिए जिसमें root चालू हो (/var/rootdata/use.root)।</translation>
+    </message>
+    <message>
+        <source>The account name &quot;%1&quot; cannot be shown in the File Manager.</source>
+        <translation>खाते का नाम &quot;%1&quot; File Manager में नहीं दिखाया जा सकता।</translation>
+    </message>
+    <message>
+        <source>The list of earlier sources is damaged; nothing was changed.</source>
+        <translation>पिछले स्रोतों की सूची खराब है; कुछ नहीं बदला गया।</translation>
+    </message>
+    <message>
+        <source>The engine gave no usable secret; nothing was changed.</source>
+        <translation>इंजन को कोई उपयोगी सीक्रेट नहीं मिला; कुछ नहीं बदला गया।</translation>
+    </message>
+    <message>
+        <source>Could not start the root helper %1.</source>
+        <translation>root हेल्पर %1 शुरू नहीं हो सका।</translation>
+    </message>
+    <message>
+        <source>The root helper gave no answer. Is root enabled in AutoRoot (/var/rootdata/use.root)?</source>
+        <translation>root हेल्पर ने जवाब नहीं दिया। क्या AutoRoot में root चालू है (/var/rootdata/use.root)?</translation>
+    </message>
+    <message>
+        <source>The File Manager&apos;s list of servers could not be read, so nothing was changed.</source>
+        <translation>File Manager की सर्वर सूची नहीं पढ़ी जा सकी, इसलिए कुछ नहीं बदला गया।</translation>
+    </message>
+    <message>
+        <source>The name is already used in Shared or by another source: %1. Remove the account and add it under another name.</source>
+        <translation>यह नाम पहले से साझा स्टोरेज में या किसी दूसरे स्रोत में है: %1। खाता हटाएं और उसे दूसरे नाम से जोड़ें।</translation>
+    </message>
+    <message>
+        <source>Could not write the File Manager&apos;s list of servers.</source>
+        <translation>File Manager की सर्वर सूची नहीं लिखी जा सकी।</translation>
+    </message>
+    <message>
+        <source>Could not set up: %1.</source>
+        <translation>सेट अप नहीं हो सका: %1।</translation>
+    </message>
+    <message>
+        <source>Done.</source>
+        <translation>हो गया।</translation>
+    </message>
+    <message>
+        <source>The File Manager shows the change about a minute after it was closed.</source>
+        <translation>File Manager बंद होने के लगभग एक मिनट बाद बदलाव दिखाता है।</translation>
+    </message>
+    <message>
+        <source>There is nothing to clear.</source>
+        <translation>साफ़ करने के लिए कुछ नहीं है।</translation>
+    </message>
+    <message>
+        <source>The File Manager is using the sources. Close it, wait a minute and try again.</source>
+        <translation>File Manager स्रोतों का उपयोग कर रहा है। उसे बंद करें, एक मिनट रुकें और फिर से कोशिश करें।</translation>
+    </message>
+    <message>
+        <source>There was nothing to clear.</source>
+        <translation>साफ़ करने के लिए कुछ नहीं था।</translation>
+    </message>
+    <message>
+        <source>Stopped the File Manager&apos;s cloud service; there was nothing to clear.</source>
+        <translation>File Manager की क्लाउड सेवा रोक दी गई; साफ़ करने के लिए कुछ नहीं था।</translation>
+    </message>
+    <message>
+        <source>Stopped the File Manager&apos;s cloud service and cleared the cache of: %1.</source>
+        <translation>File Manager की क्लाउड सेवा रोक दी गई और इनका कैश साफ़ किया गया: %1।</translation>
+    </message>
+    <message>
+        <source>The File Manager&apos;s cloud service did not stop. Nothing was cleared.</source>
+        <translation>File Manager की क्लाउड सेवा नहीं रुकी। कुछ भी साफ़ नहीं किया गया।</translation>
+    </message>
+    <message>
+        <source>Cleared the cache of: %1.</source>
+        <translation>इनका कैश साफ़ किया गया: %1।</translation>
+    </message>
+    <message>
+        <source>Restarted the File Manager&apos;s cloud service. Open the source again.</source>
+        <translation>File Manager की क्लाउड सेवा फिर से शुरू हुई। स्रोत को दोबारा खोलें।</translation>
+    </message>
+    <message>
+        <source>The File Manager&apos;s cloud service did not stop.</source>
+        <translation>File Manager की क्लाउड सेवा बंद नहीं हुई।</translation>
+    </message>
+</context>
+<context>
+    <name>errors</name>
+    <message>
+        <source>The engine is not connected. Try again in a moment.</source>
+        <translation>इंजन से कनेक्शन नहीं है। थोड़ी देर बाद फिर कोशिश करें।</translation>
+    </message>
+    <message>
+        <source>Cancelled.</source>
+        <translation>रद्द किया गया।</translation>
+    </message>
+    <message>
+        <source>The sign-in took too long.</source>
+        <translation>साइन-इन में बहुत समय लगा।</translation>
+    </message>
+    <message>
+        <source>Another sign-in is going on. Finish it first.</source>
+        <translation>एक और साइन-इन चल रहा है। पहले उसे पूरा करें।</translation>
+    </message>
+    <message>
+        <source>An account with that name already exists.</source>
+        <translation>इस नाम का खाता पहले से मौजूद है।</translation>
+    </message>
+    <message>
+        <source>That name is not allowed. Use letters, digits, - and _, up to 32.</source>
+        <translation>यह नाम अनुमत नहीं है। अक्षर, अंक, - और _ इस्तेमाल करें, 32 तक।</translation>
+    </message>
+    <message>
+        <source>There are already 32 accounts.</source>
+        <translation>पहले से 32 खाते हैं।</translation>
+    </message>
+    <message>
+        <source>That account or folder was not found.</source>
+        <translation>वह खाता या फ़ोल्डर नहीं मिला।</translation>
+    </message>
+    <message>
+        <source>A file could not be read.</source>
+        <translation>एक फ़ाइल नहीं पढ़ी जा सकी।</translation>
+    </message>
+    <message>
+        <source>The engine did not accept the request.</source>
+        <translation>इंजन ने अनुरोध स्वीकार नहीं किया।</translation>
+    </message>
+    <message>
+        <source>The service refused: %1</source>
+        <translation>सेवा ने मना कर दिया: %1</translation>
+    </message>
+    <message>
+        <source>That did not work: %1</source>
+        <translation>यह काम नहीं हुआ: %1</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>चालू</translation>
+    </message>
+    <message>
+        <source>Not available: %1</source>
+        <translation>उपलब्ध नहीं: %1</translation>
+    </message>
+    <message>
+        <source>Starting</source>
+        <translation>शुरू हो रहा है</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>प्रतीक्षा में</translation>
+    </message>
+    <message>
+        <source>Sending, %1%</source>
+        <translation>भेजा जा रहा है, %1%</translation>
+    </message>
+    <message>
+        <source>Sending</source>
+        <translation>भेजा जा रहा है</translation>
+    </message>
+    <message>
+        <source>Sent</source>
+        <translation>भेजा गया</translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation>रद्द किया गया</translation>
+    </message>
+    <message>
+        <source>Failed: %1</source>
+        <translation>विफल: %1</translation>
+    </message>
+    <message>
+        <source>Tendrive is locked. Unlock it first.</source>
+        <translation>Tendrive लॉक है। पहले इसे अनलॉक करें।</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase</source>
+        <translation>गलत पासफ़्रेज़</translation>
+    </message>
+    <message>
+        <source>The client secret is wrong. In Microsoft Entra use the secret&apos;s Value, not its Secret ID (make a new secret if the Value is no longer shown).</source>
+        <translation>क्लाइंट सीक्रेट गलत है। Microsoft Entra में सीक्रेट की Value का उपयोग करें, Secret ID का नहीं (Value अब नहीं दिख रही हो तो नया सीक्रेट बनाएँ)।</translation>
+    </message>
+    <message>
+        <source>The app is a public (desktop) client. Clear the key in Settings and enter only the Client ID.</source>
+        <translation>यह ऐप एक पब्लिक (डेस्कटॉप) क्लाइंट है। सेटिंग्स में कुंजी हटाएँ और केवल Client ID दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>The sign-in took too long. Try again and finish it within a few minutes.</source>
+        <translation>साइन-इन में बहुत समय लगा। फिर से कोशिश करें और इसे कुछ मिनटों में पूरा करें।</translation>
+    </message>
+    <message>
+        <source>In Microsoft Entra the app must accept &quot;Accounts in any organizational directory and personal Microsoft accounts&quot; (signInAudience AzureADandPersonalMicrosoftAccount, requestedAccessTokenVersion 2).</source>
+        <translation>Microsoft Entra में ऐप को “Accounts in any organizational directory and personal Microsoft accounts” स्वीकार करना होगा (signInAudience AzureADandPersonalMicrosoftAccount, requestedAccessTokenVersion 2)।</translation>
+    </message>
+    <message>
+        <source>The redirect URL registered with the provider must be exactly the one shown in Settings, OAuth keys.</source>
+        <translation>प्रदाता के पास दर्ज रीडायरेक्ट URL ठीक वही होना चाहिए जो सेटिंग्स, OAuth कुंजियाँ में दिखता है।</translation>
+    </message>
+    <message>
+        <source>The client ID or secret in Settings, OAuth keys is wrong for this provider.</source>
+        <translation>सेटिंग्स, OAuth कुंजियाँ में दिया गया Client ID या सीक्रेट इस प्रदाता के लिए गलत है।</translation>
+    </message>
+    <message>
+        <source>Access was declined in the browser.</source>
+        <translation>ब्राउज़र में एक्सेस अस्वीकार कर दिया गया।</translation>
+    </message>
+    <message>
+        <source>There was no sign-in within 10 minutes.</source>
+        <translation>10 मिनट में कोई साइन-इन नहीं हुआ।</translation>
+    </message>
+</context>
+<context>
+    <name>main</name>
+    <message>
+        <source>%1 is ready.</source>
+        <translation>%1 तैयार है।</translation>
+    </message>
+    <message>
+        <source>Uploads</source>
+        <translation>अपलोड</translation>
+    </message>
+    <message>
+        <source>No service yet. Choose Add service.</source>
+        <translation>अभी कोई सेवा नहीं है। सेवा जोड़ें चुनें।</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>ऊपर ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>नीचे ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Engine %1, rclone %2</source>
+        <translation>इंजन %1, rclone %2</translation>
+    </message>
+    <message>
+        <source>Add service</source>
+        <translation>सेवा जोड़ें</translation>
+    </message>
+    <message>
+        <source>Free up space</source>
+        <translation>जगह खाली करें</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>के बारे में</translation>
+    </message>
+    <message>
+        <source>Show in File Manager</source>
+        <translation>File Manager में दिखाएं</translation>
+    </message>
+    <message>
+        <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled.</source>
+        <translation>Root उपलब्ध नहीं है: Tendrive को AutoRoot v4 चाहिए जिसमें root चालू हो।</translation>
+    </message>
+    <message>
+        <source>The engine is not running.</source>
+        <translation>इंजन नहीं चल रहा है।</translation>
+    </message>
+    <message>
+        <source>Starting the engine...</source>
+        <translation>इंजन शुरू हो रहा है...</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>फिर से कोशिश करें</translation>
+    </message>
+    <message>
+        <source>Tendrive is locked</source>
+        <translation>Tendrive लॉक है</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>अनलॉक करें</translation>
+    </message>
+    <message>
+        <source>Unlock Tendrive</source>
+        <translation>Tendrive अनलॉक करें</translation>
+    </message>
+    <message>
+        <source>Enter your passphrase.</source>
+        <translation>अपना पासफ़्रेज़ दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Open with</source>
+        <translation>इसके साथ खोलें</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>खोलें</translation>
+    </message>
+    <message>
+        <source>Stop the File Manager&apos;s cloud service?</source>
+        <translation>File Manager की क्लाउड सेवा रोकें?</translation>
+    </message>
+    <message>
+        <source>It keeps running and holds the cache. Tendrive can stop it (the system starts it again when you next open a source) and then clear the cache. Files you saved to these sources in the File Manager that have not finished uploading will be lost.</source>
+        <translation>यह चलती रहती है और कैश रखती है। Tendrive इसे रोक सकता है (अगली बार स्रोत खोलने पर सिस्टम इसे फिर शुरू कर देता है) और फिर कैश साफ़ कर सकता है। File Manager में इन स्रोतों में सहेजी गई जो फ़ाइलें अभी अपलोड नहीं हुई हैं, वे खो जाएँगी।</translation>
+    </message>
+    <message>
+        <source>Stop and clear</source>
+        <translation>रोकें और साफ़ करें</translation>
+    </message>
+    <message>
+        <source>Sign-in failed</source>
+        <translation>साइन-इन विफल रहा</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>विवरण: %1</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ठीक है</translation>
+    </message>
+    <message>
+        <source>Restart the File Manager&apos;s cloud service?</source>
+        <translation>File Manager की क्लाउड सेवा फिर से शुरू करें?</translation>
+    </message>
+    <message>
+        <source>The File Manager reads the list of sources only when its cloud service starts. To show the change (%1) it has to restart. Open File Manager windows on these sources will close.</source>
+        <translation>File Manager स्रोतों की सूची केवल तब पढ़ता है जब उसकी क्लाउड सेवा शुरू होती है। बदलाव (%1) दिखाने के लिए उसे फिर से शुरू करना होगा। इन स्रोतों पर खुली File Manager विंडो बंद हो जाएँगी।</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>फिर से शुरू करें</translation>
+    </message>
+    <message>
+        <source>Later</source>
+        <translation>बाद में</translation>
+    </message>
+</context>
+<context>
+    <name>services</name>
+    <message>
+        <source>Google Drive</source>
+        <translation>Google Drive</translation>
+    </message>
+    <message>
+        <source>OneDrive</source>
+        <translation>OneDrive</translation>
+    </message>
+    <message>
+        <source>Dropbox</source>
+        <translation>Dropbox</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation>Box</translation>
+    </message>
+    <message>
+        <source>Yandex Disk</source>
+        <translation>Yandex Disk</translation>
+    </message>
+    <message>
+        <source>MEGA</source>
+        <translation>MEGA</translation>
+    </message>
+    <message>
+        <source>Email</source>
+        <translation>ईमेल</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>पासवर्ड</translation>
+    </message>
+    <message>
+        <source>WebDAV</source>
+        <translation>WebDAV</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>पता</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>सर्वर</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>अन्य</translation>
+    </message>
+    <message>
+        <source>Nextcloud</source>
+        <translation>Nextcloud</translation>
+    </message>
+    <message>
+        <source>ownCloud</source>
+        <translation>ownCloud</translation>
+    </message>
+    <message>
+        <source>SharePoint</source>
+        <translation>SharePoint</translation>
+    </message>
+    <message>
+        <source>Fastmail</source>
+        <translation>Fastmail</translation>
+    </message>
+    <message>
+        <source>User name</source>
+        <translation>उपयोगकर्ता नाम</translation>
+    </message>
+    <message>
+        <source>FTP</source>
+        <translation>FTP</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>होस्ट</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>पोर्ट</translation>
+    </message>
+    <message>
+        <source>Encrypt the whole connection (implicit TLS)</source>
+        <translation>पूरा कनेक्शन एन्क्रिप्ट करें (implicit TLS)</translation>
+    </message>
+    <message>
+        <source>Encrypt with explicit TLS (FTPS)</source>
+        <translation>explicit TLS से एन्क्रिप्ट करें (FTPS)</translation>
+    </message>
+    <message>
+        <source>SFTP</source>
+        <translation>SFTP</translation>
+    </message>
+    <message>
+        <source>Private key file</source>
+        <translation>निजी कुंजी फ़ाइल</translation>
+    </message>
+    <message>
+        <source>Key passphrase</source>
+        <translation>कुंजी पासफ़्रेज़</translation>
+    </message>
+    <message>
+        <source>S3 storage</source>
+        <translation>S3 स्टोरेज</translation>
+    </message>
+    <message>
+        <source>Provider</source>
+        <translation>प्रदाता</translation>
+    </message>
+    <message>
+        <source>Amazon S3</source>
+        <translation>Amazon S3</translation>
+    </message>
+    <message>
+        <source>Cloudflare R2</source>
+        <translation>Cloudflare R2</translation>
+    </message>
+    <message>
+        <source>Wasabi</source>
+        <translation>Wasabi</translation>
+    </message>
+    <message>
+        <source>MinIO</source>
+        <translation>MinIO</translation>
+    </message>
+    <message>
+        <source>Access key ID</source>
+        <translation>एक्सेस की ID</translation>
+    </message>
+    <message>
+        <source>Secret access key</source>
+        <translation>सीक्रेट एक्सेस की</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>क्षेत्र (Region)</translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation>एंडपॉइंट</translation>
+    </message>
+    <message>
+        <source>Your key</source>
+        <translation>आपकी कुंजी</translation>
+    </message>
+    <message>
+        <source>Built-in key</source>
+        <translation>अंतर्निहित कुंजी</translation>
+    </message>
+    <message>
+        <source>rclone&apos;s shared key</source>
+        <translation>rclone की साझा कुंजी</translation>
+    </message>
+</context>
+</TS>

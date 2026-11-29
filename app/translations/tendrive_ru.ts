@@ -1,0 +1,1038 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.0" language="ru" sourcelanguage="en">
+<context>
+    <name>AboutPage</name>
+    <message>
+        <source>About</source>
+        <translation>О программе</translation>
+    </message>
+    <message>
+        <source>Engine %1</source>
+        <translation>Служба %1</translation>
+    </message>
+    <message>
+        <source>rclone %1</source>
+        <translation>rclone %1</translation>
+    </message>
+    <message>
+        <source>The engine may use up to %1 MB.</source>
+        <translation>Служба может использовать до %1 MB.</translation>
+    </message>
+    <message>
+        <source>The engine&apos;s memory is not limited.</source>
+        <translation>Память службы не ограничена.</translation>
+    </message>
+    <message>
+        <source>Shows your cloud storage in the File Manager. The engine runs in the background; the files are fetched when you open them.</source>
+        <translation>Показывает ваше облачное хранилище в File Manager. Служба работает в фоновом режиме; файлы загружаются при открытии.</translation>
+    </message>
+    <message>
+        <source>The engine is limited to %1 MB. The memory patch raises it to 128 MB.</source>
+        <translation>Служба ограничена %1 MB. Патч памяти повышает лимит до 128 MB.</translation>
+    </message>
+    <message>
+        <source>Install the memory patch</source>
+        <translation>Установить патч памяти</translation>
+    </message>
+    <message>
+        <source>The patch applies once Tendrive has closed. Close it once, then open it again.</source>
+        <translation>Патч применяется после закрытия Tendrive. Закройте его один раз, затем откройте снова.</translation>
+    </message>
+    <message>
+        <source>Close Tendrive</source>
+        <translation>Закрыть Tendrive</translation>
+    </message>
+</context>
+<context>
+    <name>AccountPage</name>
+    <message>
+        <source>Sign in again</source>
+        <translation>Войти снова</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Show in File Manager</source>
+        <translation>Показать в File Manager</translation>
+    </message>
+    <message>
+        <source>Remove %1?</source>
+        <translation>Удалить %1?</translation>
+    </message>
+    <message>
+        <source>The account leaves Tendrive and the File Manager. Nothing is deleted from the service.</source>
+        <translation>Учётная запись будет удалена из Tendrive и File Manager. У сервиса ничего не удаляется.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Подробности</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Сервис</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Состояние</translation>
+    </message>
+    <message>
+        <source>Local port</source>
+        <translation>Локальный порт</translation>
+    </message>
+    <message>
+        <source>File Manager folder</source>
+        <translation>Папка в File Manager</translation>
+    </message>
+    <message>
+        <source>Sign-in key</source>
+        <translation>Ключ для входа</translation>
+    </message>
+    <message>
+        <source>Server key</source>
+        <translation>Ключ сервера</translation>
+    </message>
+    <message>
+        <source>Storage</source>
+        <translation>Хранилище</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>Загрузка…</translation>
+    </message>
+    <message>
+        <source>Not reported by this service</source>
+        <translation>Сервис не сообщает</translation>
+    </message>
+    <message>
+        <source>Used</source>
+        <translation>Занято</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>Свободно</translation>
+    </message>
+    <message>
+        <source>Trash</source>
+        <translation>Корзина</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 из %2</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Да</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>File Manager cache</source>
+        <translation>Кэш File Manager</translation>
+    </message>
+    <message>
+        <source>Not available right now</source>
+        <translation>Сейчас недоступно</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Пусто</translation>
+    </message>
+    <message>
+        <source>Free up space</source>
+        <translation>Освободить место</translation>
+    </message>
+</context>
+<context>
+    <name>AddServicePage</name>
+    <message>
+        <source>Add service</source>
+        <translation>Добавить сервис</translation>
+    </message>
+    <message>
+        <source>Sign in with your browser</source>
+        <translation>Войти через браузер</translation>
+    </message>
+    <message>
+        <source>Server and account details</source>
+        <translation>Данные сервера и учётной записи</translation>
+    </message>
+</context>
+<context>
+    <name>FolderPage</name>
+    <message>
+        <source>No folders here.</source>
+        <translation>Здесь нет папок.</translation>
+    </message>
+    <message>
+        <source>Upload here</source>
+        <translation>Загрузить сюда</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+</context>
+<context>
+    <name>KeyEntry</name>
+    <message>
+        <source>Client ID</source>
+        <translation>Client ID</translation>
+    </message>
+    <message>
+        <source>Client secret</source>
+        <translation>Client secret</translation>
+    </message>
+    <message>
+        <source>Saved — leave empty to keep</source>
+        <translation>Сохранён — оставьте пустым, чтобы сохранить</translation>
+    </message>
+    <message>
+        <source>Redirect URL to register in your app</source>
+        <translation>URL перенаправления для регистрации в вашем приложении</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Сохранить</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Очистить</translation>
+    </message>
+    <message>
+        <source>Saved. Accounts you already added use it after Sign in again.</source>
+        <translation>Сохранено. Уже добавленные аккаунты начнут использовать его после «Войти снова».</translation>
+    </message>
+    <message>
+        <source>Cleared. Accounts you already added switch after Sign in again.</source>
+        <translation>Очищено. Уже добавленные аккаунты переключатся после «Войти снова».</translation>
+    </message>
+</context>
+<context>
+    <name>MemoryPatch</name>
+    <message>
+        <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled (/var/rootdata/use.root).</source>
+        <translation>Root недоступен: Tendrive требует AutoRoot v4 с включённым root (/var/rootdata/use.root).</translation>
+    </message>
+    <message>
+        <source>The memory addon (headless-mem.zip) is missing from this app.</source>
+        <translation>В этом приложении отсутствует дополнение памяти (headless-mem.zip).</translation>
+    </message>
+    <message>
+        <source>The helper td-install-patcher is missing from this app.</source>
+        <translation>В этом приложении отсутствует помощник td-install-patcher.</translation>
+    </message>
+    <message>
+        <source>The root helper gave no output. Is root enabled in AutoRoot (/var/rootdata/use.root)?</source>
+        <translation>Помощник root не вернул результата. Включён ли root в AutoRoot (/var/rootdata/use.root)?</translation>
+    </message>
+    <message>
+        <source>Installed. Tendrive has to close once to use the new memory limit: open it again afterwards.</source>
+        <translation>Установлено. Tendrive нужно один раз закрыть, чтобы использовать новый лимит памяти: затем откройте его снова.</translation>
+    </message>
+    <message>
+        <source>The install did not finish. The output is in Documents, tendrive-memory-patch.txt.</source>
+        <translation>Установка не завершилась. Вывод находится в папке «Документы»: tendrive-memory-patch.txt.</translation>
+    </message>
+    <message>
+        <source>Could not start the root helper %1.</source>
+        <translation>Не удалось запустить помощник root %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PassphrasePage</name>
+    <message>
+        <source>Passphrase</source>
+        <translation>Парольная фраза</translation>
+    </message>
+    <message>
+        <source>Use at least 8 characters.</source>
+        <translation>Используйте не менее 8 символов.</translation>
+    </message>
+    <message>
+        <source>The two passphrases are not the same.</source>
+        <translation>Две парольные фразы не совпадают.</translation>
+    </message>
+    <message>
+        <source>A passphrase is set.</source>
+        <translation>Парольная фраза задана.</translation>
+    </message>
+    <message>
+        <source>No passphrase is set.</source>
+        <translation>Парольная фраза не задана.</translation>
+    </message>
+    <message>
+        <source>With a passphrase, your sources stay empty after a restart until you unlock Tendrive. Without one, the key that protects your accounts stays on the phone.</source>
+        <translation>С парольной фразой после перезагрузки ваши источники остаются пустыми, пока вы не разблокируете Tendrive. Без неё ключ, защищающий ваши аккаунты, хранится на телефоне.</translation>
+    </message>
+    <message>
+        <source>New passphrase</source>
+        <translation>Новая парольная фраза</translation>
+    </message>
+    <message>
+        <source>Repeat the passphrase</source>
+        <translation>Повторите парольную фразу</translation>
+    </message>
+    <message>
+        <source>Change passphrase</source>
+        <translation>Сменить парольную фразу</translation>
+    </message>
+    <message>
+        <source>Set passphrase</source>
+        <translation>Задать парольную фразу</translation>
+    </message>
+    <message>
+        <source>Remove passphrase</source>
+        <translation>Удалить парольную фразу</translation>
+    </message>
+    <message>
+        <source>The passphrase is set.</source>
+        <translation>Парольная фраза задана.</translation>
+    </message>
+    <message>
+        <source>Remove the passphrase?</source>
+        <translation>Удалить парольную фразу?</translation>
+    </message>
+    <message>
+        <source>The key will stay on the phone, and your sources will not need unlocking after a restart.</source>
+        <translation>Ключ останется на телефоне, и после перезагрузки источники не потребуется разблокировать.</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>The passphrase is removed.</source>
+        <translation>Парольная фраза удалена.</translation>
+    </message>
+</context>
+<context>
+    <name>QuestionPage</name>
+    <message>
+        <source>Setting up %1</source>
+        <translation>Настройка: %1</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Далее</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Да</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>Or type it:</source>
+        <translation>Или введите:</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceField</name>
+    <message>
+        <source>Choose file</source>
+        <translation>Выбрать файл</translation>
+    </message>
+    <message>
+        <source>Choose another file</source>
+        <translation>Выбрать другой файл</translation>
+    </message>
+    <message>
+        <source>Private key</source>
+        <translation>Закрытый ключ</translation>
+    </message>
+    <message>
+        <source>Saved — leave empty to keep</source>
+        <translation>Сохранён — оставьте пустым, чтобы сохранить</translation>
+    </message>
+    <message>
+        <source>A key is saved</source>
+        <translation>Ключ сохранён</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceFormPage</name>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Use letters, digits, - and _, up to 32, starting with a letter or digit.</source>
+        <translation>Используйте буквы, цифры, - и _, до 32 символов, начиная с буквы или цифры.</translation>
+    </message>
+    <message>
+        <source>That name is taken.</source>
+        <translation>Это имя уже занято.</translation>
+    </message>
+    <message>
+        <source>Name in the File Manager</source>
+        <translation>Имя в File Manager</translation>
+    </message>
+    <message>
+        <source>You will sign in to the service on the next page.</source>
+        <translation>На следующей странице вы войдёте в сервис.</translation>
+    </message>
+    <message>
+        <source>Edit %1</source>
+        <translation>Изменить %1</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Сохранить</translation>
+    </message>
+    <message>
+        <source>%1 is saved.</source>
+        <translation>%1 сохранено.</translation>
+    </message>
+    <message>
+        <source>This account cannot be changed while a sign-in or an upload is going on.</source>
+        <translation>Эту учётную запись нельзя изменить, пока идёт вход или отправка.</translation>
+    </message>
+    <message>
+        <source>Uses your own key</source>
+        <translation>Используется ваш собственный ключ</translation>
+    </message>
+    <message>
+        <source>Uses the built-in key</source>
+        <translation>Используется встроенный ключ</translation>
+    </message>
+    <message>
+        <source>Uses rclone&apos;s shared key (may be slow or limited)</source>
+        <translation>Используется общий ключ rclone (может быть медленным или ограниченным)</translation>
+    </message>
+    <message>
+        <source>Advanced setup</source>
+        <translation>Расширенная настройка</translation>
+    </message>
+    <message>
+        <source>Lets you pick a Shared Drive instead of My Drive.</source>
+        <translation>Позволяет выбрать Shared Drive вместо My Drive.</translation>
+    </message>
+    <message>
+        <source>Lets you pick a SharePoint site or another drive.</source>
+        <translation>Позволяет выбрать сайт SharePoint или другой диск.</translation>
+    </message>
+    <message>
+        <source>The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.</source>
+        <translation>File Manager не принимает имена, начинающиеся с OneDrive, Dropbox или Box. Выберите другое.</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceKeyPage</name>
+    <message>
+        <source>Use your own app registration for a service instead of the shared one. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
+        <translation>Используйте для сервиса собственную регистрацию приложения вместо общей. Создайте приложение в сервисе, зарегистрируйте показанный ниже URL перенаправления и вставьте сюда его Client ID и секрет.</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPage</name>
+    <message>
+        <source>Settings</source>
+        <translation>Настройки</translation>
+    </message>
+    <message>
+        <source>Security</source>
+        <translation>Безопасность</translation>
+    </message>
+    <message>
+        <source>Passphrase</source>
+        <translation>Парольная фраза</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Вкл.</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>OAuth keys</source>
+        <translation>Ключи OAuth</translation>
+    </message>
+    <message>
+        <source>Locked</source>
+        <translation>Заблокировано</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Запуск</translation>
+    </message>
+    <message>
+        <source>Start at boot</source>
+        <translation>Запускать при включении</translation>
+    </message>
+    <message>
+        <source>Starts the engine a few minutes after the phone restarts, so your sources come back by themselves.</source>
+        <translation>Запускает службу через несколько минут после перезагрузки телефона, чтобы ваши источники возвращались сами.</translation>
+    </message>
+    <message>
+        <source>Parallel transfers</source>
+        <translation>Параллельные передачи</translation>
+    </message>
+    <message>
+        <source>How many files are sent or fetched at the same time. More is faster for many small files but needs more memory.</source>
+        <translation>Сколько файлов отправляется или загружается одновременно. Больше — быстрее для множества мелких файлов, но требует больше памяти.</translation>
+    </message>
+</context>
+<context>
+    <name>SharePage</name>
+    <message>
+        <source>Starting the engine...</source>
+        <translation>Запуск службы...</translation>
+    </message>
+    <message>
+        <source>There is nothing to upload.</source>
+        <translation>Нечего загружать.</translation>
+    </message>
+    <message>
+        <source>No service is on. Turn one on in Tendrive.</source>
+        <translation>Ни один сервис не включён. Включите его в Tendrive.</translation>
+    </message>
+    <message>
+        <source>Upload to</source>
+        <translation>Загрузить в</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+    <message>
+        <source>Tendrive is locked. Open it and unlock it first.</source>
+        <translation>Tendrive заблокирован. Сначала откройте его и разблокируйте.</translation>
+    </message>
+</context>
+<context>
+    <name>SignInPage</name>
+    <message>
+        <source>Sign in</source>
+        <translation>Войти</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>Открыть в браузере</translation>
+    </message>
+    <message>
+        <source>Sign in to the service in your browser. Come back here when it says you are done.</source>
+        <translation>Войдите в сервис в браузере. Вернитесь сюда, когда браузер сообщит, что всё готово.</translation>
+    </message>
+</context>
+<context>
+    <name>Source</name>
+    <message>
+        <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled (/var/rootdata/use.root).</source>
+        <translation>Root недоступен: Tendrive требует AutoRoot v4 с включённым root (/var/rootdata/use.root).</translation>
+    </message>
+    <message>
+        <source>The account name &quot;%1&quot; cannot be shown in the File Manager.</source>
+        <translation>Имя учётной записи «%1» не может быть показано в File Manager.</translation>
+    </message>
+    <message>
+        <source>The list of earlier sources is damaged; nothing was changed.</source>
+        <translation>Список прежних источников повреждён; ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>The engine gave no usable secret; nothing was changed.</source>
+        <translation>Служба не передала пригодный секрет; ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>Could not start the root helper %1.</source>
+        <translation>Не удалось запустить помощник root %1.</translation>
+    </message>
+    <message>
+        <source>The root helper gave no answer. Is root enabled in AutoRoot (/var/rootdata/use.root)?</source>
+        <translation>Помощник root не ответил. Включён ли root в AutoRoot (/var/rootdata/use.root)?</translation>
+    </message>
+    <message>
+        <source>The File Manager&apos;s list of servers could not be read, so nothing was changed.</source>
+        <translation>Не удалось прочитать список серверов File Manager; ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>The name is already used in Shared or by another source: %1. Remove the account and add it under another name.</source>
+        <translation>Имя уже используется в общем хранилище или другим источником: %1. Удалите учётную запись и добавьте её под другим именем.</translation>
+    </message>
+    <message>
+        <source>Could not write the File Manager&apos;s list of servers.</source>
+        <translation>Не удалось записать список серверов File Manager.</translation>
+    </message>
+    <message>
+        <source>Could not set up: %1.</source>
+        <translation>Не удалось настроить: %1.</translation>
+    </message>
+    <message>
+        <source>Done.</source>
+        <translation>Готово.</translation>
+    </message>
+    <message>
+        <source>The File Manager shows the change about a minute after it was closed.</source>
+        <translation>File Manager покажет изменение примерно через минуту после закрытия.</translation>
+    </message>
+    <message>
+        <source>There is nothing to clear.</source>
+        <translation>Нечего очищать.</translation>
+    </message>
+    <message>
+        <source>The File Manager is using the sources. Close it, wait a minute and try again.</source>
+        <translation>File Manager использует источники. Закройте его, подождите минуту и попробуйте снова.</translation>
+    </message>
+    <message>
+        <source>There was nothing to clear.</source>
+        <translation>Нечего было очищать.</translation>
+    </message>
+    <message>
+        <source>Stopped the File Manager&apos;s cloud service; there was nothing to clear.</source>
+        <translation>Облачная служба File Manager остановлена; очищать было нечего.</translation>
+    </message>
+    <message>
+        <source>Stopped the File Manager&apos;s cloud service and cleared the cache of: %1.</source>
+        <translation>Облачная служба File Manager остановлена, кэш очищен: %1.</translation>
+    </message>
+    <message>
+        <source>The File Manager&apos;s cloud service did not stop. Nothing was cleared.</source>
+        <translation>Облачная служба File Manager не остановилась. Ничего не очищено.</translation>
+    </message>
+    <message>
+        <source>Cleared the cache of: %1.</source>
+        <translation>Очищен кэш: %1.</translation>
+    </message>
+    <message>
+        <source>Restarted the File Manager&apos;s cloud service. Open the source again.</source>
+        <translation>Облачная служба File Manager перезапущена. Откройте источник снова.</translation>
+    </message>
+    <message>
+        <source>The File Manager&apos;s cloud service did not stop.</source>
+        <translation>Облачная служба File Manager не остановилась.</translation>
+    </message>
+</context>
+<context>
+    <name>errors</name>
+    <message>
+        <source>The engine is not connected. Try again in a moment.</source>
+        <translation>Служба не подключена. Попробуйте ещё раз немного позже.</translation>
+    </message>
+    <message>
+        <source>Cancelled.</source>
+        <translation>Отменено.</translation>
+    </message>
+    <message>
+        <source>The sign-in took too long.</source>
+        <translation>Вход занял слишком много времени.</translation>
+    </message>
+    <message>
+        <source>Another sign-in is going on. Finish it first.</source>
+        <translation>Выполняется другой вход. Сначала завершите его.</translation>
+    </message>
+    <message>
+        <source>An account with that name already exists.</source>
+        <translation>Учётная запись с таким именем уже существует.</translation>
+    </message>
+    <message>
+        <source>That name is not allowed. Use letters, digits, - and _, up to 32.</source>
+        <translation>Это имя недопустимо. Используйте буквы, цифры, - и _, до 32 символов.</translation>
+    </message>
+    <message>
+        <source>There are already 32 accounts.</source>
+        <translation>Уже есть 32 учётные записи.</translation>
+    </message>
+    <message>
+        <source>That account or folder was not found.</source>
+        <translation>Учётная запись или папка не найдена.</translation>
+    </message>
+    <message>
+        <source>A file could not be read.</source>
+        <translation>Не удалось прочитать файл.</translation>
+    </message>
+    <message>
+        <source>The engine did not accept the request.</source>
+        <translation>Служба не приняла запрос.</translation>
+    </message>
+    <message>
+        <source>The service refused: %1</source>
+        <translation>Сервис отказал: %1</translation>
+    </message>
+    <message>
+        <source>That did not work: %1</source>
+        <translation>Не получилось: %1</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Вкл.</translation>
+    </message>
+    <message>
+        <source>Not available: %1</source>
+        <translation>Недоступно: %1</translation>
+    </message>
+    <message>
+        <source>Starting</source>
+        <translation>Запуск</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>Ожидание</translation>
+    </message>
+    <message>
+        <source>Sending, %1%</source>
+        <translation>Отправка, %1%</translation>
+    </message>
+    <message>
+        <source>Sending</source>
+        <translation>Отправка</translation>
+    </message>
+    <message>
+        <source>Sent</source>
+        <translation>Отправлено</translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation>Отменено</translation>
+    </message>
+    <message>
+        <source>Failed: %1</source>
+        <translation>Ошибка: %1</translation>
+    </message>
+    <message>
+        <source>Tendrive is locked. Unlock it first.</source>
+        <translation>Tendrive заблокирован. Сначала разблокируйте его.</translation>
+    </message>
+    <message>
+        <source>Wrong passphrase</source>
+        <translation>Неверная парольная фраза</translation>
+    </message>
+    <message>
+        <source>The client secret is wrong. In Microsoft Entra use the secret&apos;s Value, not its Secret ID (make a new secret if the Value is no longer shown).</source>
+        <translation>Секрет клиента неверен. В Microsoft Entra используйте Value секрета, а не Secret ID (создайте новый секрет, если Value больше не отображается).</translation>
+    </message>
+    <message>
+        <source>The app is a public (desktop) client. Clear the key in Settings and enter only the Client ID.</source>
+        <translation>Приложение является публичным (настольным) клиентом. Очистите ключ в Настройках и введите только Client ID.</translation>
+    </message>
+    <message>
+        <source>The sign-in took too long. Try again and finish it within a few minutes.</source>
+        <translation>Вход занял слишком много времени. Повторите попытку и завершите вход за несколько минут.</translation>
+    </message>
+    <message>
+        <source>In Microsoft Entra the app must accept &quot;Accounts in any organizational directory and personal Microsoft accounts&quot; (signInAudience AzureADandPersonalMicrosoftAccount, requestedAccessTokenVersion 2).</source>
+        <translation>В Microsoft Entra приложение должно принимать «Accounts in any organizational directory and personal Microsoft accounts» (signInAudience AzureADandPersonalMicrosoftAccount, requestedAccessTokenVersion 2).</translation>
+    </message>
+    <message>
+        <source>The redirect URL registered with the provider must be exactly the one shown in Settings, OAuth keys.</source>
+        <translation>URL перенаправления, зарегистрированный у провайдера, должен точно совпадать с показанным в Настройках, Ключи OAuth.</translation>
+    </message>
+    <message>
+        <source>The client ID or secret in Settings, OAuth keys is wrong for this provider.</source>
+        <translation>Client ID или секрет в Настройках, Ключи OAuth неверен для этого провайдера.</translation>
+    </message>
+    <message>
+        <source>Access was declined in the browser.</source>
+        <translation>Доступ отклонён в браузере.</translation>
+    </message>
+    <message>
+        <source>There was no sign-in within 10 minutes.</source>
+        <translation>Вход не выполнен в течение 10 минут.</translation>
+    </message>
+</context>
+<context>
+    <name>main</name>
+    <message>
+        <source>%1 is ready.</source>
+        <translation>%1 готово.</translation>
+    </message>
+    <message>
+        <source>Uploads</source>
+        <translation>Загрузки</translation>
+    </message>
+    <message>
+        <source>No service yet. Choose Add service.</source>
+        <translation>Сервисов пока нет. Выберите «Добавить сервис».</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Переместить выше</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Переместить ниже</translation>
+    </message>
+    <message>
+        <source>Engine %1, rclone %2</source>
+        <translation>Служба %1, rclone %2</translation>
+    </message>
+    <message>
+        <source>Add service</source>
+        <translation>Добавить сервис</translation>
+    </message>
+    <message>
+        <source>Free up space</source>
+        <translation>Освободить место</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>О программе</translation>
+    </message>
+    <message>
+        <source>Show in File Manager</source>
+        <translation>Показать в File Manager</translation>
+    </message>
+    <message>
+        <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled.</source>
+        <translation>Root недоступен: Tendrive требует AutoRoot v4 с включённым root.</translation>
+    </message>
+    <message>
+        <source>The engine is not running.</source>
+        <translation>Служба не запущена.</translation>
+    </message>
+    <message>
+        <source>Starting the engine...</source>
+        <translation>Запуск службы...</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Повторить</translation>
+    </message>
+    <message>
+        <source>Tendrive is locked</source>
+        <translation>Tendrive заблокирован</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>Разблокировать</translation>
+    </message>
+    <message>
+        <source>Unlock Tendrive</source>
+        <translation>Разблокировать Tendrive</translation>
+    </message>
+    <message>
+        <source>Enter your passphrase.</source>
+        <translation>Введите парольную фразу.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Open with</source>
+        <translation>Открыть в</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Открыть</translation>
+    </message>
+    <message>
+        <source>Stop the File Manager&apos;s cloud service?</source>
+        <translation>Остановить облачную службу File Manager?</translation>
+    </message>
+    <message>
+        <source>It keeps running and holds the cache. Tendrive can stop it (the system starts it again when you next open a source) and then clear the cache. Files you saved to these sources in the File Manager that have not finished uploading will be lost.</source>
+        <translation>Она продолжает работать и держит кэш. Tendrive может остановить её (система запустит её снова, когда вы откроете источник) и затем очистить кэш. Файлы, сохранённые в этих источниках через File Manager и ещё не загруженные, будут потеряны.</translation>
+    </message>
+    <message>
+        <source>Stop and clear</source>
+        <translation>Остановить и очистить</translation>
+    </message>
+    <message>
+        <source>Sign-in failed</source>
+        <translation>Не удалось войти</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>Подробности: %1</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Restart the File Manager&apos;s cloud service?</source>
+        <translation>Перезапустить облачную службу File Manager?</translation>
+    </message>
+    <message>
+        <source>The File Manager reads the list of sources only when its cloud service starts. To show the change (%1) it has to restart. Open File Manager windows on these sources will close.</source>
+        <translation>File Manager читает список источников только при запуске своей облачной службы. Чтобы показать изменение (%1), её нужно перезапустить. Открытые окна File Manager с этими источниками закроются.</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Перезапустить</translation>
+    </message>
+    <message>
+        <source>Later</source>
+        <translation>Позже</translation>
+    </message>
+</context>
+<context>
+    <name>services</name>
+    <message>
+        <source>Google Drive</source>
+        <translation>Google Drive</translation>
+    </message>
+    <message>
+        <source>OneDrive</source>
+        <translation>OneDrive</translation>
+    </message>
+    <message>
+        <source>Dropbox</source>
+        <translation>Dropbox</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation>Box</translation>
+    </message>
+    <message>
+        <source>Yandex Disk</source>
+        <translation>Yandex Disk</translation>
+    </message>
+    <message>
+        <source>MEGA</source>
+        <translation>MEGA</translation>
+    </message>
+    <message>
+        <source>Email</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Пароль</translation>
+    </message>
+    <message>
+        <source>WebDAV</source>
+        <translation>WebDAV</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адрес</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Сервер</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>Nextcloud</source>
+        <translation>Nextcloud</translation>
+    </message>
+    <message>
+        <source>ownCloud</source>
+        <translation>ownCloud</translation>
+    </message>
+    <message>
+        <source>SharePoint</source>
+        <translation>SharePoint</translation>
+    </message>
+    <message>
+        <source>Fastmail</source>
+        <translation>Fastmail</translation>
+    </message>
+    <message>
+        <source>User name</source>
+        <translation>Имя пользователя</translation>
+    </message>
+    <message>
+        <source>FTP</source>
+        <translation>FTP</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>Хост</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Порт</translation>
+    </message>
+    <message>
+        <source>Encrypt the whole connection (implicit TLS)</source>
+        <translation>Шифровать всё соединение (неявный TLS)</translation>
+    </message>
+    <message>
+        <source>Encrypt with explicit TLS (FTPS)</source>
+        <translation>Шифровать с явным TLS (FTPS)</translation>
+    </message>
+    <message>
+        <source>SFTP</source>
+        <translation>SFTP</translation>
+    </message>
+    <message>
+        <source>Private key file</source>
+        <translation>Файл закрытого ключа</translation>
+    </message>
+    <message>
+        <source>Key passphrase</source>
+        <translation>Пароль ключа</translation>
+    </message>
+    <message>
+        <source>S3 storage</source>
+        <translation>Хранилище S3</translation>
+    </message>
+    <message>
+        <source>Provider</source>
+        <translation>Провайдер</translation>
+    </message>
+    <message>
+        <source>Amazon S3</source>
+        <translation>Amazon S3</translation>
+    </message>
+    <message>
+        <source>Cloudflare R2</source>
+        <translation>Cloudflare R2</translation>
+    </message>
+    <message>
+        <source>Wasabi</source>
+        <translation>Wasabi</translation>
+    </message>
+    <message>
+        <source>MinIO</source>
+        <translation>MinIO</translation>
+    </message>
+    <message>
+        <source>Access key ID</source>
+        <translation>ID ключа доступа</translation>
+    </message>
+    <message>
+        <source>Secret access key</source>
+        <translation>Секретный ключ доступа</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>Регион</translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation>Конечная точка</translation>
+    </message>
+    <message>
+        <source>Your key</source>
+        <translation>Ваш ключ</translation>
+    </message>
+    <message>
+        <source>Built-in key</source>
+        <translation>Встроенный ключ</translation>
+    </message>
+    <message>
+        <source>rclone&apos;s shared key</source>
+        <translation>Общий ключ rclone</translation>
+    </message>
+</context>
+</TS>
