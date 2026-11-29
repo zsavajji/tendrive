@@ -7,13 +7,15 @@
 # version gets a fresh name, <basename>-<sha8>-<n>, it is trusted before its first run, and a
 # refused copy is emptied and parked in denied/ (kept, so its inode is never handed out again).
 # The check is `<file> <check-argument>` exiting with anything but 126 (not permitted); the default
-# argument is -h. For a script that must not run as a check, pass `-n` handling yourself or use
-# a harmless argument. From base-bb10, samples/phone/push.sh.
+# argument is `rclone -h`: tendrived with any other argument is the service, which does not
+# exit (and would take $HOME as its data folder). Programs that ignore their arguments run as
+# usual. For a script that must not run as a check, pass `-n` handling yourself or use a harmless
+# argument. From base-bb10, samples/phone/push.sh.
 set -eu
 PHONE=${PHONE:-bb10rootx}
 DIR=${DIR:-/root/tendrive}
 SRC=$1
-CHECK=${2:--h}
+CHECK=${2:-rclone -h}
 base=$(basename "$SRC")
 name=$base-$(shasum -a 256 "$SRC" | cut -c1-8)
 scp -q -o BatchMode=yes "$SRC" "$PHONE:/dev/shmem/$name"

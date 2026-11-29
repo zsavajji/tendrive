@@ -16,4 +16,4 @@ if [ -f "$ROOT/.google-client" ]; then
 	CLIENT="client_id=$(sed -n 1p "$ROOT/.google-client") client_secret=$(sed -n 2p "$ROOT/.google-client")"
 fi
 exec ssh -t -L 53682:127.0.0.1:53682 "$PHONE" \
-	"$B config create gdrive drive scope=drive $CLIENT --no-output --config /root/tendrive/rclone.conf"
+	"$B rclone config create gdrive drive scope=drive $CLIENT --no-output --config /root/tendrive/rclone.conf"

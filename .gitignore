@@ -1,2 +1,5 @@
 build/
 .google-client
+app/assets/translations/
+.DS_Store
+__pycache__/

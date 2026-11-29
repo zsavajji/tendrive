@@ -18,8 +18,8 @@ ssh -n -o BatchMode=yes "$PHONE" "C=/root/tendrive/rclone.conf
 	fi
 	AUTH='--user u --pass p'
 	[ -f /root/tendrive/token ] && AUTH=\"--user u --pass \$(cat /root/tendrive/token)\"
-	($B serve webdav $REMOTE --config \$C --addr 127.0.0.1:8081 \$AUTH \
+	($B rclone serve webdav $REMOTE --config \$C --addr 127.0.0.1:8081 \$AUTH \
 		--vfs-cache-mode writes --cache-dir /root/tendrive/cache --buffer-size 8Mi \
-		--drive-export-formats docx,xlsx,pptx -v >/root/tendrive/serve.log 2>&1 &)
+		--drive-export-formats docx,xlsx,pptx --dropbox-chunk-size 4Mi -v >/root/tendrive/serve.log 2>&1 &)
 	i=0; while [ \$i -lt 30 ]; do grep -q 'Server started' /root/tendrive/serve.log && break; sleep 2; i=\$((i+1)); done
 	sed 's#[0-9a-f]\{32\}#<secret>#g' /root/tendrive/serve.log"

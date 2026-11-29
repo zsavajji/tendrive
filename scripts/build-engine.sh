@@ -1,7 +1,8 @@
 #!/bin/sh
 # Builds build/tendrived for BlackBerry 10 (qnx/arm, cgo through bb10-clang), then checks that every
 # symbol it imports exists in the phone's libraries: a missing one links fine here and only fails on
-# the phone.
+# the phone. The app's Google client goes in at link time from .google-client (git-ignored: the
+# client id on line 1, the secret on line 2); without the file both are empty.
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 . "$ROOT/scripts/image.sh"
@@ -12,7 +13,13 @@ docker run --rm -v "$ROOT:/src" -v "$CACHE:/cache" -w /src/engine \
 	"$IMAGE" sh -euc '
 		work=$(sh /src/scripts/rclone-work.sh)
 		export GOWORK=$work
-		go build -trimpath -ldflags="-s -w" -o /src/build/tendrived .
+		id= secret=
+		if [ -f /src/.google-client ]; then
+			id=$(sed -n 1p /src/.google-client | tr -d "\r ")
+			secret=$(sed -n 2p /src/.google-client | tr -d "\r ")
+		fi
+		go build -trimpath -o /src/build/tendrived \
+			-ldflags="-s -w -X main.googleClientID=$id -X main.googleClientSecret=$secret" .
 		L=$QNX_TARGET/armle-v7/lib
 		for l in $L/libc.so.3 $L/libm.so.2 $L/libsocket.so.3 $L/../usr/lib/libbps.so.3; do
 			nm -D --defined-only $l | awk "{ print \$3 }"
