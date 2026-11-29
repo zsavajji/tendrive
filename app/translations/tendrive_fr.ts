@@ -387,6 +387,26 @@
 <context>
     <name>ServiceFormPage</name>
     <message>
+        <source>Icon in the File Manager</source>
+        <translation>Icône dans le Gestionnaire de fichiers</translation>
+    </message>
+    <message>
+        <source>Service logo</source>
+        <translation>Logo du service</translation>
+    </message>
+    <message>
+        <source>Tendrive</source>
+        <translation>Tendrive</translation>
+    </message>
+    <message>
+        <source>BlackBerry default</source>
+        <translation>Par défaut de BlackBerry</translation>
+    </message>
+    <message>
+        <source>The BlackBerry default comes back when the File Manager&apos;s cloud service next restarts.</source>
+        <translation>L’icône par défaut de BlackBerry revient au prochain redémarrage du service cloud du Gestionnaire de fichiers.</translation>
+    </message>
+    <message>
         <source>Add</source>
         <translation>Ajouter</translation>
     </message>

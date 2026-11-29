@@ -8,6 +8,8 @@
   splash-<w>x<h>.png             the cloud in the same blue, centred on black
   ic_*.png                       action bar glyphs, 81 x 81, white on transparent
   svc_{webdav,ftp,sftp}.png      service glyphs for the protocols, 81 x 81, white on transparent
+  ../../public/icons/<choice>/   the File Manager's icon of a source (one folder per service and `tendrive`): the
+                                 four files it reads, 81 x 81, a light grey glyph on transparent under each name (see FM_NAMES)
 
 and turns the owner's logos, art/services/svc_*.svg (black for ink, white for the gaps between parts), into
 svc_*.png of the same kind. That step needs ImageMagick's `magick`.
@@ -33,6 +35,7 @@ SPLASH_BG = (0, 0, 0)        # the dark theme's page on the Q10's OLED
 SS = 16                      # supersampling
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "app" / "assets" / "images"
+PUBLIC = ROOT / "app" / "public" / "icons"   # packed as a public asset: the File Manager and todtm read it
 ART = ROOT / "art" / "services"
 
 
@@ -128,23 +131,28 @@ def white(mask, path):
 
 
 # ---- the app icon and the splash screens ------------------------------------------------------------------
-def app_icon(px):
+def tile_icon(px, base, sym):
+    """A rounded square in `base` (lit from the upper left, faintly) with the white mask `sym` (px square) on it."""
     m = round(0.03 * px)                         # the tile at 94 % of the icon, whole pixels for sharp sides
     side = px - 2 * m
     tile = Pen(px)
     tile.rect(m, m, px - m, px - m, 0.08 * side)
+    # A light from the upper left (guide p.118), kept faint: 10.3 icons are flat. `base` is the tile's middle.
+    v = Image.linear_gradient("L")                 # 0 at the top, 255 at the bottom
+    shade = ImageChops.add(v, v.rotate(90), scale=2).resize((px, px), Image.BILINEAR)   # 0 top left, 255 bottom right
+    lo = tuple(min(255, round(c * 1.05 + 6)) for c in base)   # top left
+    hi = tuple(round(c * 0.94) for c in base)                  # bottom right
+    grad = Image.composite(Image.new("RGB", (px, px), hi), Image.new("RGB", (px, px), lo), shade)
+    img = Image.composite(Image.new("RGB", (px, px), (255, 255, 255)), grad, sym).convert("RGBA")
+    img.putalpha(tile.mask())
+    return img
+
+
+def app_icon(px):
     cw = 0.76 * px                               # the cloud, as wide as the guide's wide symbols (p.118)
     sym = Pen(px)
     cloud(sym, (px - cw) / 2, (px - CLOUD_H * cw) / 2 + 0.01 * px, cw)
-    # A light from the upper left (guide p.118), kept faint: 10.3 icons are flat. BLUE is the tile's middle.
-    v = Image.linear_gradient("L")                 # 0 at the top, 255 at the bottom
-    shade = ImageChops.add(v, v.rotate(90), scale=2).resize((px, px), Image.BILINEAR)   # 0 top left, 255 bottom right
-    lo = tuple(min(255, round(c * 1.05 + 6)) for c in BLUE)   # top left
-    hi = tuple(round(c * 0.94) for c in BLUE)                  # bottom right
-    grad = Image.composite(Image.new("RGB", (px, px), hi), Image.new("RGB", (px, px), lo), shade)
-    img = Image.composite(Image.new("RGB", (px, px), (255, 255, 255)), grad, sym.mask()).convert("RGBA")
-    img.putalpha(tile.mask())
-    img.save(OUT / f"icon-{px}.png", optimize=True)
+    return tile_icon(px, BLUE, sym.mask())
 
 
 def splash(w, h):
@@ -271,17 +279,64 @@ def svc_sftp(p):            # a key: transfer over SSH
 SERVICES = [svc_webdav, svc_ftp, svc_sftp]
 
 
-def logo(svg):
-    """One of the owner's logos as a glyph: black is ink, white (and the page) is not; fitted in SVC."""
+def logo(svg, f=1.0):
+    """One of the owner's logos as a glyph mask, 81 px square: black is ink, white (and the page) is not; fitted
+    in SVC, times f."""
     png = subprocess.run(["magick", "-background", "white", "-density", "1200", str(svg), "-alpha", "remove",
                           "-colorspace", "gray", "-depth", "8", "png:-"], check=True, capture_output=True).stdout
     ink = ImageChops.invert(Image.open(io.BytesIO(png)).convert("L"))
     ink = ink.crop(ink.getbbox())
-    f = SVC / max(ink.size)
+    f = SVC * f / max(ink.size)
     ink = ink.resize((max(1, round(ink.width * f)), max(1, round(ink.height * f))), Image.LANCZOS)
     mask = Image.new("L", (81, 81), 0)
     mask.paste(ink, ((81 - ink.width) // 2, (81 - ink.height) // 2))
-    white(mask, OUT / (svg.stem + ".png"))
+    return mask
+
+
+def drawn(fn, f=1.0):
+    """A glyph function's mask, 81 px square, scaled by f about the middle (before the box average)."""
+    p = Pen(81)
+    fn(p)
+    if f != 1.0:
+        n = round(81 * SS * f)
+        big = Image.new("L", p.img.size, 0)
+        big.paste(p.img.resize((n, n), Image.LANCZOS), ((p.img.width - n) // 2, (p.img.height - n) // 2))
+        p.img = big
+    return p.mask()
+
+
+# ---- the File Manager's icon of a source: the service's glyph in light grey on transparent ---------------------
+# The File Manager reads icon_path::<folder>/ of the source's record and takes four files from it by fixed name; in
+# the sources list it uses the grayscale-named one. Its own sources' icons are a light grey glyph on transparent
+# (todtm's: (220, 222, 223), no tile), so ours are the same, under all four names.
+FM_NAMES = ["81x81-color-transparent.png", "81x81-color-transparent-etched.png",
+            "81x81-grayscale-transparent.png", "81x81-grayscale-transparent-balance.png"]
+FM_GREY = (220, 222, 223)
+FM_TYPES = ["drive", "onedrive", "dropbox", "box", "yandex", "mega", "webdav", "ftp", "sftp", "s3"]
+
+
+def grey(mask):
+    img = Image.new("RGBA", mask.size, FM_GREY + (0,))
+    img.putalpha(mask)
+    return img
+
+
+def fm_icon(name, img):
+    d = PUBLIC / name
+    d.mkdir(parents=True, exist_ok=True)
+    for f in FM_NAMES:
+        img.save(d / f, optimize=True)
+
+
+def fm_icons():
+    drawn_by_name = {f.__name__: f for f in SERVICES}
+    for t in FM_TYPES:
+        svg = ART / f"svc_{t}.svg"
+        fm_icon(t, grey(logo(svg) if svg.exists() else drawn(drawn_by_name[f"svc_{t}"])))
+    sym = Pen(81)
+    cw = 0.80 * 81                                # the app's cloud alone, as wide as the system glyphs
+    cloud(sym, (81 - cw) / 2, (81 - CLOUD_H * cw) / 2, cw)
+    fm_icon("tendrive", grey(sym.mask()))
 
 
 ACTIONS = [ic_add, ic_clear, ic_info, ic_signin, ic_delete, ic_browser, ic_upload, ic_cancel, ic_folder, ic_edit, ic_ok]
@@ -290,16 +345,16 @@ ACTIONS = [ic_add, ic_clear, ic_info, ic_signin, ic_delete, ic_browser, ic_uploa
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for px in (86, 90, 96, 110, 144):
-        app_icon(px)
+        app_icon(px).save(OUT / f"icon-{px}.png", optimize=True)
     for w, h in ((720, 720), (720, 1280), (768, 1280), (1440, 1440)):   # Q10 Q5 Classic, Z30, Z10, Passport
         splash(w, h)
     for svg in sorted(ART.glob("svc_*.svg")):
-        logo(svg)
+        white(logo(svg), OUT / (svg.stem + ".png"))
     for f in ACTIONS + SERVICES:
-        p = Pen(81)
-        f(p)
-        white(p.mask(), OUT / f"{f.__name__}.png")
+        white(drawn(f), OUT / f"{f.__name__}.png")
+    fm_icons()
     print(OUT)
+    print(PUBLIC)
 
 
 if __name__ == "__main__":

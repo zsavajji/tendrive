@@ -18,6 +18,8 @@ for f in icon-86 icon-90 icon-96 icon-110 icon-144 splash-720x720 splash-720x128
 	[ -f "$ROOT/app/assets/images/$f.png" ] || { echo "build-app.sh: app/assets/images/$f.png is missing" >&2; exit 1; }
 done
 
+[ -f "$ROOT/app/public/icons/tendrive/81x81-color-transparent.png" ] || { echo "build-app.sh: app/public/icons is missing (scripts/gen-icons.py)" >&2; exit 1; }
+
 # A function defined twice on a page's root object parses, then the phone refuses the page.
 dups=$(for f in "$ROOT"/app/assets/*.qml; do
 	sed -n 's/^    function \([A-Za-z0-9_]*\)(.*/\1/p' "$f" | sort | uniq -d | sed "s|^|$(basename "$f"): |"
@@ -69,3 +71,4 @@ docker run --rm -v "$ROOT:/src" -w /src "$IMAGE" bash -c '
 	rm -f assets/.assets.index'
 unzip -p "$ROOT/build/tendrive.bar" META-INF/MANIFEST.MF | grep -E '^(Package-(Id|Version)|Entry-Point(-Type)?):'
 unzip -l "$ROOT/build/tendrive.bar" | grep -E 'native/(td-install-patcher|headless-mem.zip)'
+unzip -l "$ROOT/build/tendrive.bar" | grep public

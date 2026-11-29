@@ -11,6 +11,7 @@ Page {
     property string editName: ""
     property bool busy: false
     property bool valid: false
+    property bool iconKnown: false
     property variant fieldList: []
 
     // Drive and OneDrive only: rclone's own extra questions (a Shared Drive, a SharePoint site) are asked.
@@ -82,6 +83,12 @@ Page {
                     field.setValue(result.params[field.spec.key]);
                 }
             }
+            for (var j = 0; j < iconDrop.count(); j++) {
+                if (iconDrop.at(j).value == result.icon) {
+                    iconDrop.selectedIndex = j;
+                }
+            }
+            root.iconKnown = true;
             root.check(nameField.text);
         });
     }
@@ -130,8 +137,12 @@ Page {
                 params[field.spec.key] = value;
             }
         }
+        var request = { cmd: "remote.update", name: root.editName, newName: newName, params: params };
+        if (root.iconKnown && iconDrop.selectedValue) {
+            request.icon = String(iconDrop.selectedValue);
+        }
         root.busy = true;
-        Hub.call({ cmd: "remote.update", name: root.editName, newName: newName, params: params },
+        Hub.call(request,
             function (ok, result, code, message) {
                 root.busy = false;
                 if (ok) {
@@ -200,6 +211,38 @@ Page {
             }
             Container {
                 id: fields
+            }
+            Container {
+                visible: root.editName != ""
+                topMargin: ui.du(2)
+                Label {
+                    text: qsTr("Icon in the File Manager")
+                    textStyle.base: SystemDefaults.TextStyles.SmallText
+                    textStyle.color: Color.create("#969696")
+                    bottomMargin: 0
+                }
+                DropDown {
+                    id: iconDrop
+                    enabled: root.iconKnown
+                    Option {
+                        text: qsTr("Service logo")
+                        value: "service"
+                    }
+                    Option {
+                        text: qsTr("Tendrive")
+                        value: "tendrive"
+                    }
+                    Option {
+                        text: qsTr("BlackBerry default")
+                        value: "system"
+                    }
+                }
+                Label {
+                    multiline: true
+                    textStyle.base: SystemDefaults.TextStyles.SmallText
+                    textStyle.color: Color.create("#969696")
+                    text: qsTr("The BlackBerry default comes back when the File Manager's cloud service next restarts.")
+                }
             }
             Label {
                 visible: root.service ? root.service.oauth && root.editName == "" : false

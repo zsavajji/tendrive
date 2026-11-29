@@ -374,6 +374,7 @@ func (e *engine) restoreSources() {
 	}
 	if len(res.Registered) > 0 {
 		fs.Logf(nil, "sources: registered %s", strings.Join(res.Registered, ", "))
+		e.applyIcons()
 	}
 	if len(res.Taken) > 0 {
 		fs.Logf(nil, "sources: taken %s", strings.Join(res.Taken, ", "))

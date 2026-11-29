@@ -76,6 +76,9 @@
     </invoke-target>
 
     <asset path="assets">assets</asset>
+    <!-- The File Manager's source icons (engine/icons.go): public assets, so other processes can read them from
+         <sandbox>/app/public/icons/<service>/. Four files by fixed name in each folder; scripts/gen-icons.py makes them. -->
+    <asset path="public/icons" public="true">icons</asset>
     <asset path="assets/images/icon-86.png">icon-86.png</asset>
     <asset path="assets/images/icon-90.png">icon-90.png</asset>
     <asset path="assets/images/icon-96.png">icon-96.png</asset>

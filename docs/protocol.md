@@ -62,9 +62,9 @@ reason an enabled account is not serving (English), else empty.
 | `signin.cancel` | | `{}`; the waiting `remote.create`, `remote.answer` or `remote.signin` fails with `cancelled` |
 | `remote.set` | `name`, `enabled` | the `Remote` |
 | `remote.delete` | `name` | `{}` |
-| `remote.get` | `name` | `{"name":"s","params":{"host":"example.com","port":"22"},"saved":["pass"]}`: the login details for an edit form (see below) |
+| `remote.get` | `name` | `{"name":"s","params":{"host":"example.com","port":"22"},"saved":["pass"],"icon":"service"}`: the login details for an edit form (see below) and the File Manager icon choice (section 11) |
 | `remote.about` | `name` | `{"supported":true,"total":n,"used":n,"free":n,"trashed":n}` (bytes; a number the service does not give is left out) or `{"supported":false}` (see below) |
-| `remote.update` | `name`, `newName` (optional), `params` (an object of strings, optional) | the `Remote` (under its new name) |
+| `remote.update` | `name`, `newName` (optional), `params` (an object of strings, optional), `icon` (optional: `service`, `tendrive` or `system`) | the `Remote` (under its new name) |
 | `remote.order` | `names` (an array: every account's name, once, in the new order) | `{"remotes":[Remote…]}`, in the new order; also sent as a `remotes` event. Any other list of names is `bad_request` |
 | `list` | `name`, `path` (`""` is the root) | `{"dirs":["Documents","Photos"]}`: folders only, sorted |
 | `upload` | `name`, `dir`, `files` (absolute paths on the phone) | `{"ids":["1","2"]}` |
@@ -148,6 +148,8 @@ names as in `remote.create`, and only the ones given change:
 - an sftp change of `host` or `port` to a new value drops the pinned host key and pins the server's key
   again at the next connection. Nothing else re-pins: to accept a changed host key of the same host and
   port, remove the account and add it again;
+- `icon` is the account's File Manager icon (section 11), a field of its own because `tendrive_*` keys are refused in `params`;
+  omitted keeps it, anything but the three values is `bad_request`;
 - everything is checked before anything changes. `bad_name`, `exists` (the new name is taken),
   `not_found`, and `busy` while a sign-in is waiting or an upload of this account is not finished.
 
@@ -298,3 +300,45 @@ gate in the WebDAV servers (`engine/gate.go`, rclone patch `transfer-gate.patch`
 - a lower limit never cuts a transfer that already runs: it only keeps new ones waiting until fewer than the limit run.
 
 The uploads of the Share card (`upload`) are not counted: they are the engine's own, one at a time.
+
+## 11. Icons in the File Manager
+
+The File Manager draws a source's icon from the `icon_path::<folder>/` attribute of its record
+`/pps/system/filesystem/remote/<name>`. The folder holds four files by fixed name (`81x81-color-transparent.png`,
+`81x81-color-transparent-etched.png`, `81x81-grayscale-transparent.png`, `81x81-grayscale-transparent-balance.png`);
+the sources list uses the grayscale-named one; ours are a light grey glyph on transparent, like the system's own, under all four names. todtm sets `icon_path`
+to its own folder (a computer icon) in the record and in its `data/cfs/<name>/PROPS.ini` each time it attaches a source
+(each todtm start, so after a reboot); editing PROPS.ini does not help. The records are world-writable and the File
+Manager follows a change of `icon_path` at once.
+
+An account's choice is `tendrive_icon` in its `rclone.conf` section (a key the engine owns, like `tendrive_port`),
+set with `remote.update`'s `icon`, given by `remote.get`, kept by a rename:
+
+| `icon` | `icon_path` |
+|---|---|
+| `service` (default; also when the key is missing) | `<icons>/<type>/` (`drive`, `onedrive`, ..., `s3`): the service's glyph, light grey on transparent |
+| `tendrive` | `<icons>/tendrive/`: the app's icon |
+| `system` | not touched: todtm's own icon, which comes back at todtm's next attach (it does not come back at once) |
+
+`<icons>` is `<sandbox>/app/public/icons`: the package ships `app/public/icons/<choice>/` as public assets
+(`<asset path="public/icons" public="true">icons</asset>`, `public/icons/...` in the `.bar`; `scripts/gen-icons.py` makes
+them), the sandbox is the parent of the data folder (`<sandbox>/data` is `$HOME`; the engine is
+`<sandbox>/app/native/tendrived`, so the folder beside the executable is the fallback). A type with no such folder is left alone.
+`engine/icons.go`:
+
+- applies the icon to every enabled account whose record exists: after the engine starts, after `vault.unlock`, after the
+  registration of `engine/sources.go`, after `remote.set` enables an account and after `remote.update`; it reads the record
+  and appends the line `icon_path::<folder>/` only when it differs (PPS updates that attribute), and logs at NOTICE
+  `icons: <name> → <choice>` for each write, never per wake-up;
+- on the phone only (`engine/icons_qnx.go`; other systems have a no-op), watches the records so that todtm's rewrite is undone at
+  once: per account a goroutine reads `/pps/system/filesystem/remote/<name>?wait,delta` (PPS: `?wait` makes a read block until
+  the object changes, `delta` returns only what changed) and applies after each wake-up. It ends when the record is gone
+  (removed, or a reboot), or the account is disabled, renamed or removed, or chose `system`; `applyIcon` starts it again.
+  One more goroutine reads the folder of the records with `?wait,deltadir` (a read returns the records created and
+  removed): a record the app registers a while after the engine made the account, or after a reboot, gets its icon and its
+  watcher;
+- backs off: more than 5 corrections within a minute (something else keeps rewriting the record) and the watcher logs
+  `icons: <name> keeps being rewritten; waiting a minute` and sleeps a minute.
+
+The apply logic takes the icons folder and the records folder as fields of the engine, so the tests use temp folders.
+

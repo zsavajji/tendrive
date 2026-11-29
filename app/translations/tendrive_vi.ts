@@ -387,6 +387,26 @@
 <context>
     <name>ServiceFormPage</name>
     <message>
+        <source>Icon in the File Manager</source>
+        <translation>Biểu tượng trong File Manager</translation>
+    </message>
+    <message>
+        <source>Service logo</source>
+        <translation>Logo dịch vụ</translation>
+    </message>
+    <message>
+        <source>Tendrive</source>
+        <translation>Tendrive</translation>
+    </message>
+    <message>
+        <source>BlackBerry default</source>
+        <translation>Mặc định của BlackBerry</translation>
+    </message>
+    <message>
+        <source>The BlackBerry default comes back when the File Manager&apos;s cloud service next restarts.</source>
+        <translation>Biểu tượng mặc định của BlackBerry trở lại khi dịch vụ đám mây của File Manager khởi động lại lần sau.</translation>
+    </message>
+    <message>
         <source>Add</source>
         <translation>Thêm</translation>
     </message>

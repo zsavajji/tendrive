@@ -387,6 +387,26 @@
 <context>
     <name>ServiceFormPage</name>
     <message>
+        <source>Icon in the File Manager</source>
+        <translation>File Manager में आइकन</translation>
+    </message>
+    <message>
+        <source>Service logo</source>
+        <translation>सेवा का लोगो</translation>
+    </message>
+    <message>
+        <source>Tendrive</source>
+        <translation>Tendrive</translation>
+    </message>
+    <message>
+        <source>BlackBerry default</source>
+        <translation>BlackBerry डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+        <source>The BlackBerry default comes back when the File Manager&apos;s cloud service next restarts.</source>
+        <translation>File Manager की क्लाउड सेवा के अगली बार फिर से शुरू होने पर BlackBerry का डिफ़ॉल्ट आइकन लौट आता है।</translation>
+    </message>
+    <message>
         <source>Add</source>
         <translation>जोड़ें</translation>
     </message>

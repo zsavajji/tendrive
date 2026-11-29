@@ -85,6 +85,7 @@ type Remote struct {
 type account struct {
 	Remote
 	order    int    // the user's order (tendrive_order); not in the JSON
+	icon     string // the File Manager icon (tendrive_icon): iconService (or ""), iconTendrive or iconSystem
 	serveID  string // rclone's id of the running WebDAV server
 	starting bool
 	gen      int // bumped by every stop, so a start that ends after it is dropped
@@ -100,6 +101,11 @@ type engine struct {
 	memMB        int
 	srv          *Server
 	vault        *vault
+	iconRoot     string // the folder of the app's public icons (icons.go)
+	recordsDir   string // the File Manager's source records (ppsRemote; a temp folder in tests)
+
+	iconMu    sync.Mutex
+	iconWatch map[string]bool // the accounts whose record has a watcher (icons_qnx.go)
 
 	mu        sync.Mutex
 	accounts  map[string]*account
@@ -202,7 +208,8 @@ func service(args []string) {
 	}
 	// The key before anything reads the config. A passphrase vault starts locked: no accounts, no
 	// servers, until vault.unlock.
-	e := &engine{data: data, secret: secret, memMB: memMB, accounts: map[string]*account{}, vault: openVault(data)}
+	e := &engine{data: data, secret: secret, memMB: memMB, accounts: map[string]*account{}, vault: openVault(data),
+		iconRoot: iconsRoot(data), recordsDir: ppsRemote}
 	oauthutil.OpenURL = e.openURL
 	if e.locked() {
 		fs.Logf(nil, "vault: locked (passphrase), no accounts loaded")
@@ -221,6 +228,8 @@ func service(args []string) {
 		}
 	}()
 	e.startAll()
+	e.watchRecords()      // a record that appears gets its icon (icons.go)
+	go e.applyIcons()     // the records of a running File Manager
 	go e.restoreSources() // after a reboot PPS is empty; the app is not running (sources.go)
 	go func() {
 		for key := range netCh {
@@ -312,7 +321,8 @@ func (e *engine) load() {
 			order = unordered // after every ordered account; ties by name
 		}
 		e.mu.Lock() // unlock runs beside status
-		e.accounts[s] = &account{Remote: Remote{Name: s, Type: typ, Enabled: off != "true", Port: port}, order: order}
+		ic, _ := config.FileGetValue(s, "tendrive_icon")
+		e.accounts[s] = &account{Remote: Remote{Name: s, Type: typ, Enabled: off != "true", Port: port}, order: order, icon: iconChoice(ic)}
 		e.mu.Unlock()
 		if typ == "drive" && !config.LoadedData().HasSection(s+".all") {
 			addCombine(s)
@@ -619,6 +629,7 @@ func (e *engine) set(req json.RawMessage) (any, error) {
 	e.mu.Unlock()
 	if *r.Enabled {
 		e.start(r.Name) // also a retry when it is on and not serving
+		e.applyIcon(r.Name)
 	} else {
 		e.stop(r.Name)
 	}
@@ -714,7 +725,7 @@ func (e *engine) get(req json.RawMessage) (any, error) {
 			params[k] = v
 		}
 	}
-	res := map[string]any{"name": r.Name, "params": params, "saved": saved}
+	res := map[string]any{"name": r.Name, "params": params, "saved": saved, "icon": iconChoice(a.icon)}
 	if a.Type == "sftp" {
 		if k := hostKeyFingerprints(hostKeys(r.Name)); k != "" {
 			res["hostKey"] = k
@@ -791,9 +802,13 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 		Name    string            `json:"name"`
 		NewName string            `json:"newName"`
 		Params  map[string]string `json:"params"`
+		Icon    *string           `json:"icon"`
 	}
 	if json.Unmarshal(req, &r) != nil {
 		return nil, badRequest("remote.update needs name, newName and params (strings)")
+	}
+	if r.Icon != nil && !validIcon(*r.Icon) {
+		return nil, badRequest("icon is service, tendrive or system")
 	}
 	old, ok := e.account(r.Name)
 	if !ok {
@@ -888,6 +903,16 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 			config.FileSetValue(name, k, v)
 		}
 	}
+	if r.Icon != nil {
+		if *r.Icon == iconService {
+			config.FileDeleteKey(name, "tendrive_icon")
+		} else {
+			config.FileSetValue(name, "tendrive_icon", *r.Icon)
+		}
+		e.mu.Lock()
+		e.accounts[name].icon = *r.Icon
+		e.mu.Unlock()
+	}
 	if repin {
 		config.FileDeleteKey(name, "host_keys")
 		config.FileSetValue(name, "pin_host_key", "true")
@@ -922,6 +947,7 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 	cache.ClearConfig(name + ".all")
 	if a, _ := e.account(newName); a.Enabled {
 		e.start(newName)
+		e.applyIcon(newName) // a rename has no record yet: the records watcher finds the new one
 	}
 	e.emitRemotes()
 	if newName != name {
