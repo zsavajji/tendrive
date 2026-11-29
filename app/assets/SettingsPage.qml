@@ -82,21 +82,31 @@ Page {
         return "";
     }
 
+    // The passphrase row and one row per OAuth service, made again on every change (a few rows).
     function fill() {
-        var rows = [];
-        rows.push({ kind: "header", title: qsTr("Security") });
-        rows.push({ kind: "passphrase", title: qsTr("Passphrase"), detail: root.mode == "passphrase" ? qsTr("On") : (root.mode == "" ? "" : qsTr("Off")) });
-        rows.push({ kind: "header", title: qsTr("OAuth keys") });
+        passphraseRow.detail = root.mode == "passphrase" ? qsTr("On") : (root.mode == "" ? "" : qsTr("Off"));
+        keyRows.removeAll();
         var all = Services.list();
         for (var i = 0; i < all.length; i++) {
             if (all[i].oauth) {
                 var origin = root.sourceOf(all[i].type);
-                rows.push({ kind: "key", type: all[i].type, title: all[i].title, icon: all[i].icon,
-                    detail: !root.unlocked ? qsTr("Locked") : (origin == "" ? "" : Services.keySourceText(origin)) });
+                var row = rowDef.createObject();
+                row.title = all[i].title;
+                row.icon = all[i].icon;
+                row.detail = !root.unlocked ? qsTr("Locked") : (origin == "" ? "" : Services.keySourceText(origin));
+                row.tapped.connect(root.keyOpener(all[i].type));
+                keyRows.add(row);
             }
         }
-        model.clear();
-        model.append(rows);
+    }
+
+    // A row's tap: the service's key page, once the engine is unlocked.
+    function keyOpener(type) {
+        return function () {
+            if (root.unlocked) {
+                Hub.ops.open("servicekey", { service: Services.byType(type) }, false);
+            }
+        };
     }
 
     function setup() {
@@ -128,150 +138,133 @@ Page {
         }
     }
 
-    Container {
+    // One scroll for the whole page: the settings, the passphrase and the keys.
+    ScrollView {
         horizontalAlignment: HorizontalAlignment.Fill
         verticalAlignment: VerticalAlignment.Fill
-        Header {
-            title: qsTr("Start")
-        }
         Container {
-            layout: StackLayout {
-                orientation: LayoutOrientation.LeftToRight
-            }
-            leftPadding: ui.du(2)
-            rightPadding: ui.du(2)
-            topPadding: ui.du(1)
-            Label {
-                text: qsTr("Start at boot")
-                verticalAlignment: VerticalAlignment.Center
-                textStyle.base: SystemDefaults.TextStyles.PrimaryText
-                layoutProperties: StackLayoutProperties {
-                    spaceQuota: 1
-                }
-            }
-            ToggleButton {
-                verticalAlignment: VerticalAlignment.Center
-                checked: source.bootStart
-                onCheckedChanged: {
-                    root.startChanged(checked);
-                }
-            }
-        }
-        Container {
-            leftPadding: ui.du(2)
-            rightPadding: ui.du(2)
-            bottomPadding: ui.du(1)
-            Label {
-                multiline: true
-                textStyle.base: SystemDefaults.TextStyles.SmallText
-                textStyle.color: Color.create("#969696")
-                text: qsTr("Starts the engine a few minutes after the phone restarts, so your sources come back by themselves.")
-            }
-        }
-        Container {
-            layout: StackLayout {
-                orientation: LayoutOrientation.LeftToRight
-            }
-            leftPadding: ui.du(2)
-            rightPadding: ui.du(2)
-            topPadding: ui.du(1)
-            Label {
-                text: qsTr("Parallel transfers")
-                verticalAlignment: VerticalAlignment.Center
-                textStyle.base: SystemDefaults.TextStyles.PrimaryText
-                layoutProperties: StackLayoutProperties {
-                    spaceQuota: 1
-                }
-            }
-            DropDown {
-                id: transfers
-                verticalAlignment: VerticalAlignment.Center
-                preferredWidth: ui.du(20)
-                enabled: root.unlocked
-                onSelectedIndexChanged: {
-                    root.transfersChanged(selectedIndex + 1);
-                }
-                Option {
-                    text: "1"
-                }
-                Option {
-                    text: "2"
-                }
-                Option {
-                    text: "3"
-                }
-                Option {
-                    text: "4"
-                }
-                Option {
-                    text: "5"
-                }
-                Option {
-                    text: "6"
-                }
-                Option {
-                    text: "7"
-                }
-                Option {
-                    text: "8"
-                }
-            }
-        }
-        Container {
-            leftPadding: ui.du(2)
-            rightPadding: ui.du(2)
-            bottomPadding: ui.du(1)
-            Label {
-                multiline: true
-                textStyle.base: SystemDefaults.TextStyles.SmallText
-                textStyle.color: Color.create("#969696")
-                text: qsTr("How many files are sent or fetched at the same time. More is faster for many small files but needs more memory.")
-            }
-        }
-        ListView {
             horizontalAlignment: HorizontalAlignment.Fill
-            verticalAlignment: VerticalAlignment.Fill
-            layoutProperties: StackLayoutProperties {
-                spaceQuota: 1
+            Header {
+                title: qsTr("Start")
             }
-            dataModel: ArrayDataModel {
-                id: model
-            }
-            function itemType(data, indexPath) {
-                return data.kind;
-            }
-            listItemComponents: [
-                ListItemComponent {
-                    type: "header"
-                    Header {
-                        title: ListItemData.title
-                    }
-                },
-                ListItemComponent {
-                    type: "passphrase"
-                    StandardListItem {
-                        title: ListItemData.title
-                        description: ListItemData.detail
-                        imageSource: "asset:///images/ic_edit.png"
-                    }
-                },
-                ListItemComponent {
-                    type: "key"
-                    StandardListItem {
-                        title: ListItemData.title
-                        description: ListItemData.detail
-                        imageSource: ListItemData.icon
+            Container {
+                layout: StackLayout {
+                    orientation: LayoutOrientation.LeftToRight
+                }
+                leftPadding: ui.du(2)
+                rightPadding: ui.du(2)
+                topPadding: ui.du(1)
+                Label {
+                    text: qsTr("Start at boot")
+                    verticalAlignment: VerticalAlignment.Center
+                    textStyle.base: SystemDefaults.TextStyles.PrimaryText
+                    layoutProperties: StackLayoutProperties {
+                        spaceQuota: 1
                     }
                 }
-            ]
-            onTriggered: {
-                var row = model.data(indexPath);
-                if (row.kind == "passphrase") {
+                ToggleButton {
+                    verticalAlignment: VerticalAlignment.Center
+                    checked: source.bootStart
+                    onCheckedChanged: {
+                        root.startChanged(checked);
+                    }
+                }
+            }
+            Container {
+                leftPadding: ui.du(2)
+                rightPadding: ui.du(2)
+                bottomPadding: ui.du(1)
+                Label {
+                    multiline: true
+                    textStyle.base: SystemDefaults.TextStyles.SmallText
+                    textStyle.color: Color.create("#969696")
+                    text: qsTr("Starts the engine a few minutes after the phone restarts, so your sources come back by themselves.")
+                }
+            }
+            Container {
+                layout: StackLayout {
+                    orientation: LayoutOrientation.LeftToRight
+                }
+                leftPadding: ui.du(2)
+                rightPadding: ui.du(2)
+                topPadding: ui.du(1)
+                Label {
+                    text: qsTr("Parallel transfers")
+                    verticalAlignment: VerticalAlignment.Center
+                    textStyle.base: SystemDefaults.TextStyles.PrimaryText
+                    layoutProperties: StackLayoutProperties {
+                        spaceQuota: 1
+                    }
+                }
+                DropDown {
+                    id: transfers
+                    verticalAlignment: VerticalAlignment.Center
+                    preferredWidth: ui.du(20)
+                    enabled: root.unlocked
+                    onSelectedIndexChanged: {
+                        root.transfersChanged(selectedIndex + 1);
+                    }
+                    Option {
+                        text: "1"
+                    }
+                    Option {
+                        text: "2"
+                    }
+                    Option {
+                        text: "3"
+                    }
+                    Option {
+                        text: "4"
+                    }
+                    Option {
+                        text: "5"
+                    }
+                    Option {
+                        text: "6"
+                    }
+                    Option {
+                        text: "7"
+                    }
+                    Option {
+                        text: "8"
+                    }
+                }
+            }
+            Container {
+                leftPadding: ui.du(2)
+                rightPadding: ui.du(2)
+                bottomPadding: ui.du(1)
+                Label {
+                    multiline: true
+                    textStyle.base: SystemDefaults.TextStyles.SmallText
+                    textStyle.color: Color.create("#969696")
+                    text: qsTr("How many files are sent or fetched at the same time. More is faster for many small files but needs more memory.")
+                }
+            }
+            Header {
+                title: qsTr("Security")
+            }
+            SettingsRow {
+                id: passphraseRow
+                title: qsTr("Passphrase")
+                icon: "asset:///images/ic_edit.png"
+                onTapped: {
                     Hub.ops.open("passphrase", {}, false);
-                } else if (row.kind == "key" && root.unlocked) {
-                    Hub.ops.open("servicekey", { service: Services.byType(row.type) }, false);
                 }
+            }
+            Header {
+                title: qsTr("OAuth keys")
+            }
+            Container {
+                id: keyRows
+                horizontalAlignment: HorizontalAlignment.Fill
             }
         }
     }
+    attachedObjects: [
+        ComponentDefinition {
+            id: rowDef
+            source: "SettingsRow.qml"
+        }
+    ]
 }
