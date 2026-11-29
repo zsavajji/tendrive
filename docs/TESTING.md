@@ -41,7 +41,7 @@ no error and no `bps_get_event` line. Memory follows the open files (8 MiB read 
 would near the 128 MiB limit. 0.1.0.28 uses 4 MiB buffers (owner's choice; not re-measured). T13 passes on the Q10 (patched), owner's call. T18 (own OAuth keys from Settings → OAuth keys) passes, owner-confirmed (Google and OneDrive keys in use). T23 (File Manager icons) on 0.1.0.34: the three sources show their service glyph in grey (owner: fine after making them 5 px smaller); surviving a todtm restart not yet checked. T22 (parallel transfer limit, default 2) passes on 0.1.0.36: several
 File Manager downloads at once, the engine peaked at 29 MB (84 MB before the limit and the 4 MiB buffers), todtm kept
 only 1 to 3 connections open (it seems to wait for its own transfers rather than queue requests), every file
-finished, no error in the log. The File Manager's active frame is white and draws the
+finished, no error in the log. T21 (restart dialog after a source change) passes, owner-confirmed. The File Manager's active frame is white and draws the
 `81x81-color-*` files (the system's Device icon is purple there), the sources list the `81x81-grayscale-*` ones: our
 light grey glyphs barely show on the frame. Open: the colour files get the service's colours, from icons the owner
 will provide; the grayscale ones stay light grey.
