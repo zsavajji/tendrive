@@ -43,6 +43,22 @@
         <source>Close Tendrive</source>
         <translation>Zamknij Tendrive</translation>
     </message>
+    <message>
+        <source>Engine</source>
+        <translation>Silnik</translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <translation>Twórca</translation>
+    </message>
+    <message>
+        <source>Open source libraries</source>
+        <translation>Biblioteki open source</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Licencja</translation>
+    </message>
 </context>
 <context>
     <name>AccountPage</name>

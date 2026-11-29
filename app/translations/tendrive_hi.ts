@@ -43,6 +43,22 @@
         <source>Close Tendrive</source>
         <translation>Tendrive बंद करें</translation>
     </message>
+    <message>
+        <source>Engine</source>
+        <translation>इंजन</translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <translation>डेवलपर</translation>
+    </message>
+    <message>
+        <source>Open source libraries</source>
+        <translation>ओपन सोर्स लाइब्रेरी</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>लाइसेंस</translation>
+    </message>
 </context>
 <context>
     <name>AccountPage</name>
