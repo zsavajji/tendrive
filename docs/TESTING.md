@@ -43,8 +43,12 @@ T19 on 0.1.0.28: the boot timer started the engine locked (14:30, "vault: locked
 app worked (14:40, 3 accounts) and the sources work after it. But from the reboot until the unlock there were NO
 sources: PPS (`/pps/system/filesystem/remote/*`, the webdav `servers` list) is empty after a reboot and only the
 app's once-per-run sync puts the sources back, which it skips while locked. Without a passphrase the sources also
-came back only when the app was opened. Now (unverified on the phone) an engine that starts unlocked
-registers them itself (`engine/sources.go`, log lines `sources: ...`); with a passphrase they still wait for the unlock.
+came back only when the app was opened. Now an engine that starts unlocked registers them itself
+(`engine/sources.go`, log lines `sources: ...`); with a passphrase they still wait for the unlock. Verified on
+0.1.0.30: no passphrase, reboot at 14:58 without opening the app; the boot timer started the engine at 15:06:02 (the
+15:00 fire did nothing, likely too soon after the boot), the servers were up by 15:06:28, and at 15:06:31 the engine
+logged `sources: registered SFTP, GoogleDrive, TD-OneDrive` (records and links back, the UI never ran). todtm was
+already running, so it knew none of them until its next start.
 Cancelling many File Manager transfers left the File Manager stuck about 3 minutes while the engine was idle
 (todtm still holding half-closed connections, CLOSE_WAIT): most likely todtm's own request timeouts.
 T12 (per account Free up space and the cache size in Details) passes on 0.1.0.21, owner-confirmed, once todtm had
