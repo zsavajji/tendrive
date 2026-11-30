@@ -148,6 +148,10 @@ Page {
                 title: qsTr("Developer")
             }
             LinkRow {
+                text: "andreafagg.in"
+                url: "https://andreafagg.in/"
+            }
+            LinkRow {
                 text: "github.com/zsavajji"
                 url: "https://github.com/zsavajji"
             }

@@ -939,6 +939,10 @@
         <source>Later</source>
         <translation>Để sau</translation>
     </message>
+    <message>
+        <source>Guide</source>
+        <translation>Hướng dẫn</translation>
+    </message>
 </context>
 <context>
     <name>services</name>

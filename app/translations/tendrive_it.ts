@@ -939,6 +939,10 @@
         <source>Later</source>
         <translation>Più tardi</translation>
     </message>
+    <message>
+        <source>Guide</source>
+        <translation>Guida</translation>
+    </message>
 </context>
 <context>
     <name>services</name>

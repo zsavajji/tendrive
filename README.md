@@ -55,7 +55,7 @@ can use your cloud.
 
 **BlackBerry 10 integration**
 - The engine starts at boot, and your sources come back by themselves after a restart
-- Settings in the swipe-down menu, dialogs that wait for you when you come back from the browser
+- Settings, the guide and About in the swipe-down menu; dialogs that wait for you when you come back from the browser
 - English, German, French, Hindi, Indonesian, Italian, Polish, Russian, Ukrainian, Vietnamese
 
 ## How it works

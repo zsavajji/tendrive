@@ -939,6 +939,10 @@
         <source>Later</source>
         <translation>Nanti</translation>
     </message>
+    <message>
+        <source>Guide</source>
+        <translation>Panduan</translation>
+    </message>
 </context>
 <context>
     <name>services</name>

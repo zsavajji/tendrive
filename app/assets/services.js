@@ -3,9 +3,13 @@
 // guide has it, else English.
 var guideLanguages = ["it", "fr", "pl", "ru", "uk", "vi", "hi", "id"];
 
-function keysGuideUrl(type) {
+function guideUrl(page) {
     var lang = typeof uiLanguage != "undefined" && guideLanguages.indexOf(uiLanguage) >= 0 ? uiLanguage + "/" : "";
-    return "https://zsavajji.github.io/tendrive/" + lang + "keys/" + type;
+    return "https://zsavajji.github.io/tendrive/" + lang + page;
+}
+
+function keysGuideUrl(type) {
+    return guideUrl("keys/" + type);
 }
 
 // The ten services Tendrive can add: one table. The fields are rclone's own option names (docs/protocol.md,

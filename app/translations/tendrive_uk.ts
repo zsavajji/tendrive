@@ -939,6 +939,10 @@
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guide</source>
+        <translation>Посібник</translation>
+    </message>
 </context>
 <context>
     <name>services</name>

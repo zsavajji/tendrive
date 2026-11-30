@@ -939,6 +939,10 @@
         <source>Later</source>
         <translation>बाद में</translation>
     </message>
+    <message>
+        <source>Guide</source>
+        <translation>गाइड</translation>
+    </message>
 </context>
 <context>
     <name>services</name>

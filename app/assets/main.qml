@@ -33,6 +33,20 @@ NavigationPane {
             }
         }
         actions: [
+            // The guide on GitHub Pages (site/), in the phone's language; the browser as LinkRow picks it.
+            ActionItem {
+                title: qsTr("Guide")
+                imageSource: "asset:///images/ic_browser.png"
+                onTriggered: {
+                    var url = Services.guideUrl("introduction");
+                    var browser = source.lastBrowser();
+                    if (browser != "") {
+                        source.openWith(browser, url);
+                    } else {
+                        source.openBrowser(url);
+                    }
+                }
+            },
             ActionItem {
                 title: qsTr("About")
                 imageSource: "asset:///images/ic_info.png"
