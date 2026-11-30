@@ -170,6 +170,10 @@
         <source>Free up space</source>
         <translation>जगह खाली करें</translation>
     </message>
+    <message>
+        <source>This account&apos;s own key</source>
+        <translation>इस खाते की अपनी कुंजी</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -228,12 +232,12 @@
         <translation>साफ़ करें</translation>
     </message>
     <message>
-        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
-        <translation>सहेजा गया। इस सेवा के पहले से जोड़े गए खाते इसे “फिर से साइन इन करें” के बाद इस्तेमाल करेंगे।</translation>
-    </message>
-    <message>
         <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
         <translation>साफ़ किया गया। पहले से जोड़े गए खाते चलते रहेंगे; “फिर से साइन इन करें” के लिए कुंजी चाहिए होगी।</translation>
+    </message>
+    <message>
+        <source>Saved. Accounts of this service that use this key take it at Sign in again.</source>
+        <translation>सहेजा गया। इस सेवा के जो खाते यह कुंजी इस्तेमाल करते हैं, वे “फिर से साइन इन करें” पर इसे अपनाएँगे।</translation>
     </message>
 </context>
 <context>
@@ -469,6 +473,18 @@
     <message>
         <source>How to create your key</source>
         <translation>अपनी कुंजी कैसे बनाएँ</translation>
+    </message>
+    <message>
+        <source>%1 is saved. Sign in again to use the new key.</source>
+        <translation>%1 सहेजा गया। नई कुंजी इस्तेमाल करने के लिए फिर से साइन इन करें।</translation>
+    </message>
+    <message>
+        <source>Leave the Client ID empty to use the key from Settings.</source>
+        <translation>सेटिंग्स की कुंजी इस्तेमाल करने के लिए क्लाइंट ID खाली छोड़ें।</translation>
+    </message>
+    <message>
+        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
+        <translation>इस खाते के लिए अलग कुंजी इस्तेमाल करने के लिए (जैसे दूसरे Google खाते के लिए), उसे यहाँ दर्ज करें। सेटिंग्स की कुंजी इस्तेमाल करने के लिए खाली छोड़ें।</translation>
     </message>
 </context>
 <context>
@@ -1073,6 +1089,14 @@
     <message>
         <source>No key</source>
         <translation>कोई कुंजी नहीं</translation>
+    </message>
+    <message>
+        <source>Client ID for this account only (optional)</source>
+        <translation>केवल इस खाते के लिए क्लाइंट ID (वैकल्पिक)</translation>
+    </message>
+    <message>
+        <source>Client secret for this account only (optional)</source>
+        <translation>केवल इस खाते के लिए क्लाइंट सीक्रेट (वैकल्पिक)</translation>
     </message>
 </context>
 </TS>

@@ -170,6 +170,10 @@
         <source>Free up space</source>
         <translation>Освободить место</translation>
     </message>
+    <message>
+        <source>This account&apos;s own key</source>
+        <translation>Собственный ключ этого аккаунта</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -228,12 +232,12 @@
         <translation>Очистить</translation>
     </message>
     <message>
-        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
-        <translation>Сохранено. Уже добавленные аккаунты этого сервиса начнут использовать его после «Войти снова».</translation>
-    </message>
-    <message>
         <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
         <translation>Очищено. Уже добавленные аккаунты продолжат работать; для «Войти снова» понадобится ключ.</translation>
+    </message>
+    <message>
+        <source>Saved. Accounts of this service that use this key take it at Sign in again.</source>
+        <translation>Сохранено. Аккаунты этого сервиса, которые используют этот ключ, примут его при «Войти снова».</translation>
     </message>
 </context>
 <context>
@@ -469,6 +473,18 @@
     <message>
         <source>How to create your key</source>
         <translation>Как создать свой ключ</translation>
+    </message>
+    <message>
+        <source>%1 is saved. Sign in again to use the new key.</source>
+        <translation>%1 сохранено. Войдите снова, чтобы использовать новый ключ.</translation>
+    </message>
+    <message>
+        <source>Leave the Client ID empty to use the key from Settings.</source>
+        <translation>Оставьте Client ID пустым, чтобы использовать ключ из Настроек.</translation>
+    </message>
+    <message>
+        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
+        <translation>Чтобы использовать для этого аккаунта другой ключ (например, для второго аккаунта Google), введите его здесь. Оставьте пустым, чтобы использовать ключ из Настроек.</translation>
     </message>
 </context>
 <context>
@@ -1073,6 +1089,14 @@
     <message>
         <source>No key</source>
         <translation>Нет ключа</translation>
+    </message>
+    <message>
+        <source>Client ID for this account only (optional)</source>
+        <translation>Client ID только для этого аккаунта (необязательно)</translation>
+    </message>
+    <message>
+        <source>Client secret for this account only (optional)</source>
+        <translation>Client secret только для этого аккаунта (необязательно)</translation>
     </message>
 </context>
 </TS>

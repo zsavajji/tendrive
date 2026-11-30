@@ -132,3 +132,36 @@ func (e *engine) clientsSet(req json.RawMessage) (any, error) {
 	}
 	return e.clientsGet(nil)
 }
+
+// hasOwnKey says an OAuth account has a client of its own (tendrive_ownkey), not the default's.
+func hasOwnKey(name string) bool {
+	v, _ := config.FileGetValue(name, "tendrive_ownkey")
+	return v == "true"
+}
+
+// updateOwnKey applies the client_id and client_secret of a remote.update (docs/protocol.md, section 8).
+// An id sets the account's own key; a secret "" keeps the saved one, except that the default's secret
+// does not stay with a new id. An id "" on an account with its own key drops the key: the account takes
+// the default at its next remote.signin. The token is not touched.
+func updateOwnKey(name string, p map[string]string) {
+	id, hasID := p["client_id"]
+	secret := p["client_secret"]
+	own := hasOwnKey(name)
+	switch {
+	case id != "":
+		was, _ := config.FileGetValue(name, "client_id")
+		config.FileSetValue(name, "client_id", id)
+		config.FileSetValue(name, "tendrive_ownkey", "true")
+		if secret != "" {
+			config.FileSetValue(name, "client_secret", secret)
+		} else if !own && id != was {
+			config.FileDeleteKey(name, "client_secret")
+		}
+	case hasID && own:
+		for _, k := range []string{"client_id", "client_secret", "tendrive_ownkey"} {
+			config.FileDeleteKey(name, k)
+		}
+	case secret != "" && own:
+		config.FileSetValue(name, "client_secret", secret)
+	}
+}

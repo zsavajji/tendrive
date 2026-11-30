@@ -20,6 +20,7 @@ Page {
     property variant params: null
     property string hostKey: ""
     property string keySource: ""
+    property bool ownKey: false
     property variant about: null
     property string aboutState: "" // "", "loading", "ok", "unsupported", "error"
     property string aboutError: ""
@@ -80,6 +81,7 @@ Page {
             }
             root.params = result.params;
             root.hostKey = result.hostKey ? result.hostKey : "";
+            root.ownKey = result.ownKey === true;
             root.showDetails();
         });
         var remote = Hub.remoteByName(root.accountName);
@@ -156,17 +158,19 @@ Page {
         if (source.master && remote.enabled) {
             root.addRow(qsTr("File Manager folder"), "/accounts/1000/shared/" + remote.name, false);
         }
-        // The connection: the form's fields, without the secrets and the key file.
+        // The connection: the form's fields, without the secrets, the key file and the account's own OAuth key.
         if (service && root.params) {
             for (var i = 0; i < service.fields.length; i++) {
                 var field = service.fields[i];
                 var value = root.params[field.key];
-                if (field.kind != "password" && field.kind != "file" && value !== undefined && value != "") {
+                if (!field.ownKey && field.kind != "password" && field.kind != "file" && value !== undefined && value != "") {
                     root.addRow(field.label, root.fieldText(field, value), false);
                 }
             }
         }
-        if (service && service.oauth && root.keySource != "") {
+        if (service && service.oauth && root.ownKey) {
+            root.addRow(qsTr("Sign-in key"), qsTr("This account's own key"), false);
+        } else if (service && service.oauth && root.keySource != "") {
             root.addRow(qsTr("Sign-in key"), Services.keySourceText(root.keySource), false);
         }
         if (root.hostKey != "") {

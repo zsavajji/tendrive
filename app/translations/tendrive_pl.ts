@@ -170,6 +170,10 @@
         <source>Free up space</source>
         <translation>Zwolnij miejsce</translation>
     </message>
+    <message>
+        <source>This account&apos;s own key</source>
+        <translation>Własny klucz tego konta</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -228,12 +232,12 @@
         <translation>Wyczyść</translation>
     </message>
     <message>
-        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
-        <translation>Zapisano. Dodane już konta tej usługi użyją go po „Zaloguj się ponownie”.</translation>
-    </message>
-    <message>
         <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
         <translation>Wyczyszczono. Dodane już konta nadal działają; „Zaloguj się ponownie” będzie wymagać klucza.</translation>
+    </message>
+    <message>
+        <source>Saved. Accounts of this service that use this key take it at Sign in again.</source>
+        <translation>Zapisano. Konta tej usługi, które używają tego klucza, przyjmą go po „Zaloguj się ponownie”.</translation>
     </message>
 </context>
 <context>
@@ -469,6 +473,18 @@
     <message>
         <source>How to create your key</source>
         <translation>Jak utworzyć swój klucz</translation>
+    </message>
+    <message>
+        <source>%1 is saved. Sign in again to use the new key.</source>
+        <translation>%1 jest zapisane. Zaloguj się ponownie, aby użyć nowego klucza.</translation>
+    </message>
+    <message>
+        <source>Leave the Client ID empty to use the key from Settings.</source>
+        <translation>Zostaw identyfikator klienta pusty, aby użyć klucza z Ustawień.</translation>
+    </message>
+    <message>
+        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
+        <translation>Aby użyć innego klucza dla tego konta (na przykład dla drugiego konta Google), wpisz go tutaj. Zostaw puste, aby użyć klucza z Ustawień.</translation>
     </message>
 </context>
 <context>
@@ -1073,6 +1089,14 @@
     <message>
         <source>No key</source>
         <translation>Brak klucza</translation>
+    </message>
+    <message>
+        <source>Client ID for this account only (optional)</source>
+        <translation>Identyfikator klienta tylko dla tego konta (opcjonalnie)</translation>
+    </message>
+    <message>
+        <source>Client secret for this account only (optional)</source>
+        <translation>Sekret klienta tylko dla tego konta (opcjonalnie)</translation>
     </message>
 </context>
 </TS>

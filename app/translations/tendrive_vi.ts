@@ -170,6 +170,10 @@
         <source>Free up space</source>
         <translation>Giải phóng dung lượng</translation>
     </message>
+    <message>
+        <source>This account&apos;s own key</source>
+        <translation>Khóa riêng của tài khoản này</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -228,12 +232,12 @@
         <translation>Xóa</translation>
     </message>
     <message>
-        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
-        <translation>Đã lưu. Các tài khoản của dịch vụ này đã thêm sẽ nhận nó sau khi Đăng nhập lại.</translation>
-    </message>
-    <message>
         <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
         <translation>Đã xóa. Các tài khoản đã thêm vẫn hoạt động; Đăng nhập lại sẽ cần một khóa.</translation>
+    </message>
+    <message>
+        <source>Saved. Accounts of this service that use this key take it at Sign in again.</source>
+        <translation>Đã lưu. Các tài khoản của dịch vụ này dùng khóa này sẽ nhận khóa khi Đăng nhập lại.</translation>
     </message>
 </context>
 <context>
@@ -469,6 +473,18 @@
     <message>
         <source>How to create your key</source>
         <translation>Cách tạo khóa của bạn</translation>
+    </message>
+    <message>
+        <source>%1 is saved. Sign in again to use the new key.</source>
+        <translation>%1 đã được lưu. Hãy đăng nhập lại để dùng khóa mới.</translation>
+    </message>
+    <message>
+        <source>Leave the Client ID empty to use the key from Settings.</source>
+        <translation>Để trống Client ID để dùng khóa trong Cài đặt.</translation>
+    </message>
+    <message>
+        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
+        <translation>Để dùng một khóa khác cho tài khoản này (ví dụ tài khoản Google thứ hai), hãy nhập vào đây. Để trống để dùng khóa trong Cài đặt.</translation>
     </message>
 </context>
 <context>
@@ -1073,6 +1089,14 @@
     <message>
         <source>No key</source>
         <translation>Không có khóa</translation>
+    </message>
+    <message>
+        <source>Client ID for this account only (optional)</source>
+        <translation>Client ID chỉ cho tài khoản này (không bắt buộc)</translation>
+    </message>
+    <message>
+        <source>Client secret for this account only (optional)</source>
+        <translation>Client secret chỉ cho tài khoản này (không bắt buộc)</translation>
     </message>
 </context>
 </TS>

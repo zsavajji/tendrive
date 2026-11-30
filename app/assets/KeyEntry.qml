@@ -101,7 +101,7 @@ Container {
                 spaceQuota: 1
             }
             onClicked: {
-                root.change(root.idText, root.secretText, qsTr("Saved. Accounts of this service you already added take it at Sign in again."));
+                root.change(root.idText, root.secretText, qsTr("Saved. Accounts of this service that use this key take it at Sign in again."));
             }
         }
         Button {

@@ -9,21 +9,30 @@ function keysGuideUrl(type) {
 }
 
 // The ten services Tendrive can add: one table. The fields are rclone's own option names (docs/protocol.md,
-// "What remote.create takes"); an OAuth service has none, only the account name. Not a library (no
+// "What remote.create takes"); an OAuth service has only the optional key of the account itself (client_id and
+// client_secret, `ownKey`), its default being Settings' (docs/protocol.md, "OAuth keys"). Not a library (no
 // .pragma): lupdate cannot read those, and qsTr needs the importing document.
 //
 // icon:    the service's glyph (white on transparent)
 // base:    the account's default name, before a number is added when it is taken (no spaces)
 // oauth:   signs in through the browser page; `remote.signin` signs an existing account in again
 // fields:  key (the option name), label, kind (text, password, number, switch, choice, file),
-//          required, options (a choice: [{text, value}]), hint
+//          required, options (a choice: [{text, value}]), hint, ownKey (the account's own OAuth key: the
+//          form shows it apart, and the account's details do not list it)
+function ownKeyFields() {
+    return [
+        { key: "client_id", label: qsTr("Client ID for this account only (optional)"), kind: "text", ownKey: true },
+        { key: "client_secret", label: qsTr("Client secret for this account only (optional)"), kind: "password", ownKey: true }
+    ];
+}
+
 function list() {
     return [
-        { type: "drive", icon: "asset:///images/svc_drive.png", base: "GoogleDrive", title: qsTr("Google Drive"), oauth: true, fields: [] },
-        { type: "onedrive", icon: "asset:///images/svc_onedrive.png", base: "MyOneDrive", title: qsTr("OneDrive"), oauth: true, fields: [] },
-        { type: "dropbox", icon: "asset:///images/svc_dropbox.png", base: "MyDropbox", title: qsTr("Dropbox"), oauth: true, fields: [] },
-        { type: "box", icon: "asset:///images/svc_box.png", base: "MyBox", title: qsTr("Box"), oauth: true, fields: [] },
-        { type: "yandex", icon: "asset:///images/svc_yandex.png", base: "YandexDisk", title: qsTr("Yandex Disk"), oauth: true, fields: [] },
+        { type: "drive", icon: "asset:///images/svc_drive.png", base: "GoogleDrive", title: qsTr("Google Drive"), oauth: true, fields: ownKeyFields() },
+        { type: "onedrive", icon: "asset:///images/svc_onedrive.png", base: "MyOneDrive", title: qsTr("OneDrive"), oauth: true, fields: ownKeyFields() },
+        { type: "dropbox", icon: "asset:///images/svc_dropbox.png", base: "MyDropbox", title: qsTr("Dropbox"), oauth: true, fields: ownKeyFields() },
+        { type: "box", icon: "asset:///images/svc_box.png", base: "MyBox", title: qsTr("Box"), oauth: true, fields: ownKeyFields() },
+        { type: "yandex", icon: "asset:///images/svc_yandex.png", base: "YandexDisk", title: qsTr("Yandex Disk"), oauth: true, fields: ownKeyFields() },
         { type: "mega", icon: "asset:///images/svc_mega.png", base: "Mega", title: qsTr("MEGA"), oauth: false, fields: [
             { key: "user", label: qsTr("Email"), kind: "text", required: true },
             { key: "pass", label: qsTr("Password"), kind: "password", required: true }

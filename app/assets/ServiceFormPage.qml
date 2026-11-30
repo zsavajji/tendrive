@@ -13,6 +13,11 @@ Page {
     property bool valid: false
     property bool iconKnown: false
     property bool needsKey: false
+    property bool keyKnown: false // clients.get has answered (a new OAuth account)
+    property bool ownId: false // the account's own Client ID is filled
+    property string loadedId: "" // edit mode: the Client ID the account has now
+    // The account's own key fields show in edit mode, and in a new account once the default key exists.
+    property bool ownKeyShown: root.service ? (root.service.oauth && (root.editName != "" || (root.keyKnown && !root.needsKey))) : false
     property variant token: null
     property variant fieldList: []
 
@@ -31,7 +36,7 @@ Page {
         title: root.editName != "" ? qsTr("Save") : qsTr("Add")
         imageSource: root.editName != "" ? "asset:///images/ic_ok.png" : "asset:///images/ic_add.png"
         ActionBar.placement: ActionBarPlacement.Signature
-        enabled: root.valid && !root.busy && !root.needsKey
+        enabled: root.valid && !root.busy && (!root.needsKey || root.ownId)
         onTriggered: {
             root.submit();
         }
@@ -83,6 +88,7 @@ Page {
     // Without the user's key the account cannot be added: the key is entered here.
     function showKey(client) {
         root.needsKey = client.source != "user";
+        root.keyKnown = true;
         clientLine.text = root.needsKey ? qsTr("%1 needs your own app key. Create one with the guide below, then enter it here.").arg(root.service.title) : qsTr("Uses your own key");
         keyEntry.show(client);
     }
@@ -101,6 +107,7 @@ Page {
                     field.setValue(result.params[field.spec.key]);
                 }
             }
+            root.loadedId = result.params.client_id !== undefined ? result.params.client_id : "";
             for (var j = 0; j < iconDrop.count(); j++) {
                 if (iconDrop.at(j).value == result.icon) {
                     iconDrop.selectedIndex = j;
@@ -137,6 +144,17 @@ Page {
             }
         }
         root.valid = ok;
+        root.ownId = root.fieldValue("client_id") != "";
+    }
+
+    // The value of the field with this option name, "" if there is none.
+    function fieldValue(key) {
+        for (var i = 0; i < root.fieldList.length; i++) {
+            if (root.fieldList[i].spec.key == key) {
+                return root.fieldList[i].value();
+            }
+        }
+        return "";
     }
 
     function fieldEdited() {
@@ -159,13 +177,15 @@ Page {
         if (root.iconKnown && iconDrop.selectedValue) {
             request.icon = String(iconDrop.selectedValue);
         }
+        // A new or changed key of an OAuth account is taken at the next sign-in.
+        var newKey = root.service.oauth && (root.fieldValue("client_id") != root.loadedId || root.fieldValue("client_secret") != "");
         root.busy = true;
         Hub.call(request,
             function (ok, result, code, message) {
                 root.busy = false;
                 if (ok) {
                     Hub.ops.home();
-                    Hub.ops.say(qsTr("%1 is saved.").arg(newName));
+                    Hub.ops.say(newKey ? qsTr("%1 is saved. Sign in again to use the new key.").arg(newName) : qsTr("%1 is saved.").arg(newName));
                 } else if (code == "busy") {
                     Hub.ops.say(qsTr("This account cannot be changed while a sign-in or an upload is going on."));
                 } else {
@@ -227,8 +247,17 @@ Page {
                 textStyle.base: SystemDefaults.TextStyles.SmallText
                 textStyle.color: Color.create("#D60000")
             }
+            Label {
+                visible: root.ownKeyShown
+                multiline: true
+                topMargin: ui.du(2)
+                textStyle.base: SystemDefaults.TextStyles.SmallText
+                textStyle.color: Color.create("#969696")
+                text: root.editName != "" ? qsTr("Leave the Client ID empty to use the key from Settings.") : qsTr("To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.")
+            }
             Container {
                 id: fields
+                visible: root.service && root.service.oauth ? root.ownKeyShown : true
             }
             Container {
                 visible: root.editName != ""

@@ -194,3 +194,111 @@ func TestSigninPage(t *testing.T) {
 		t.Fatalf("config_template kept in rclone.conf:\n%s", s)
 	}
 }
+
+// One key per account: an account may have its own client (tendrive_ownkey); the default of the
+// service (clients.set) is for the others. create, signin, update and get, and no secret in the log.
+func TestOwnKey(t *testing.T) {
+	data := t.TempDir()
+	p := startEngine(t, data, t.TempDir())
+	l := p.connect()
+	has := func(name string, want ...string) {
+		t.Helper()
+		s := section(t, data, name)
+		for _, w := range want {
+			// "!key = " means no such key at all; otherwise the line "key = value" is there
+			bad := !strings.Contains(s, w+"\n")
+			if strings.HasPrefix(w, "!") {
+				bad = strings.Contains(s, "\n"+strings.TrimSpace(w[1:]))
+			}
+			if bad {
+				t.Fatalf("[%s] and %q:\n%s", name, w, s)
+			}
+		}
+	}
+	// signin starts a sign-in again, reads the section while it waits, and cancels.
+	signin := func(name string, want ...string) {
+		t.Helper()
+		id := l.start("remote.signin", msg{"name": name})
+		l.event(20*time.Second, func(m msg) bool { return m["ev"] == "signin" })
+		has(name, want...)
+		l.ok("signin.cancel", nil)
+		l.wait(id, 20*time.Second)
+	}
+	create := func(name string, params msg, want ...string) {
+		t.Helper()
+		id := l.start("remote.create", msg{"name": name, "type": "drive", "params": params})
+		l.event(20*time.Second, func(m msg) bool { return m["ev"] == "signin" })
+		has(name, want...)
+		l.ok("signin.cancel", nil)
+		l.wait(id, 20*time.Second)
+	}
+
+	// No default key: an account with its own key is made all the same; one without is not.
+	l.fails("no_key", "remote.create", msg{"name": "x", "type": "drive", "params": msg{"client_secret": "only-secret"}})
+	create("g1", msg{"client_id": "own1", "client_secret": "own1-secret"},
+		"client_id = own1", "client_secret = own1-secret", "tendrive_ownkey = true")
+
+	// With a default: an own id with no secret gets no secret; a secret with no id is ignored.
+	l.ok("clients.set", msg{"type": "drive", "id": "def-id", "secret": "def-secret"})
+	create("g2", msg{"client_id": "own2"}, "client_id = own2", "!client_secret = ", "tendrive_ownkey = true")
+	create("g3", msg{"client_secret": "stray"}, "client_id = def-id", "client_secret = def-secret", "!tendrive_ownkey = ")
+	l.fails("bad_request", "remote.create", msg{"name": "g4", "type": "drive", "params": msg{"tendrive_ownkey": "true"}})
+	p.stop()
+
+	writeConfText(t, data, append(confText(t, data), "\n[a]\ntype = drive\nclient_id = own-a\nclient_secret = own-a-secret\n"+
+		"tendrive_ownkey = true\ntendrive_port = 47811\ntendrive_off = true\n"+
+		"\n[b]\ntype = drive\nclient_id = def-id\nclient_secret = def-secret\ntendrive_port = 47812\ntendrive_off = true\n"+
+		"\n[c]\ntype = drive\nclient_id = def-id\nclient_secret = def-secret\ntendrive_port = 47813\ntendrive_off = true\n"...))
+	p = startEngine(t, data, t.TempDir())
+	l = p.connect()
+	l.ok("clients.set", msg{"type": "drive", "id": "def-id2", "secret": "def-secret2"})
+
+	// remote.get: the own id is shown, its secret only as saved; the default's key is not shown.
+	res := l.ok("remote.get", msg{"name": "a"})
+	if pr := res["params"].(map[string]any); pr["client_id"] != "own-a" || pr["client_secret"] != nil || res["ownKey"] != true ||
+		fmt.Sprint(res["saved"]) != "[client_secret]" {
+		t.Fatalf("get a: %v", res)
+	}
+	res = l.ok("remote.get", msg{"name": "b"})
+	if pr := res["params"].(map[string]any); pr["client_id"] != nil || pr["client_secret"] != nil || res["ownKey"] != false ||
+		fmt.Sprint(res["saved"]) != "[]" || strings.Contains(fmt.Sprint(res), "def-") {
+		t.Fatalf("get b: %v", res)
+	}
+
+	// Signing in again: the own key stays, the default's is renewed.
+	signin("a", "client_id = own-a", "client_secret = own-a-secret", "tendrive_ownkey = true")
+	signin("b", "client_id = def-id2", "client_secret = def-secret2", "!tendrive_ownkey = ")
+
+	// update: a new id with no secret keeps an own secret; on a default account the default's secret goes.
+	l.ok("remote.update", msg{"name": "a", "params": msg{"client_id": "own-a2", "client_secret": ""}})
+	has("a", "client_id = own-a2", "client_secret = own-a-secret", "tendrive_ownkey = true")
+	l.ok("remote.update", msg{"name": "b", "params": msg{"client_id": "own-b"}})
+	has("b", "client_id = own-b", "!client_secret = ", "tendrive_ownkey = true")
+	l.ok("remote.update", msg{"name": "b", "params": msg{"client_id": "own-b", "client_secret": "own-b-secret"}})
+	has("b", "client_secret = own-b-secret")
+	// an empty id on an account with the default key changes nothing; a rename keeps the key
+	l.ok("remote.update", msg{"name": "c", "params": msg{"client_id": "", "client_secret": ""}})
+	has("c", "client_id = def-id", "client_secret = def-secret", "!tendrive_ownkey = ")
+	l.ok("remote.update", msg{"name": "b", "newName": "b2", "params": msg{}})
+	has("b2", "client_id = own-b", "client_secret = own-b-secret", "tendrive_ownkey = true")
+	if res = l.ok("remote.get", msg{"name": "b2"}); res["ownKey"] != true {
+		t.Fatalf("get b2: %v", res)
+	}
+	l.fails("bad_request", "remote.update", msg{"name": "a", "params": msg{"tendrive_ownkey": "false"}})
+
+	// An empty id drops the key; the default comes at the next sign-in, not before.
+	l.ok("remote.update", msg{"name": "a", "params": msg{"client_id": "", "client_secret": ""}})
+	has("a", "!client_id = ", "!client_secret = ", "!tendrive_ownkey = ")
+	if res = l.ok("remote.get", msg{"name": "a"}); res["ownKey"] != false || fmt.Sprint(res["saved"]) != "[]" {
+		t.Fatalf("get a after clearing: %v", res)
+	}
+	signin("a", "client_id = def-id2", "client_secret = def-secret2", "!tendrive_ownkey = ")
+	p.stop()
+
+	b, _ := os.ReadFile(filepath.Join(data, "logs", "tendrived.log"))
+	for _, s := range []string{"own1-secret", "own-a-secret", "own-b-secret", "def-secret", "def-secret2", "stray"} {
+		if strings.Contains(string(b), s) {
+			t.Fatalf("the log has %q", s)
+		}
+	}
+}

@@ -170,6 +170,10 @@
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
+    <message>
+        <source>This account&apos;s own key</source>
+        <translation>Власний ключ цього облікового запису</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -224,16 +228,16 @@
         <translation>Зберегти</translation>
     </message>
     <message>
-        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
-        <translation>Збережено. Уже додані облікові записи цього сервісу почнуть використовувати його після «Увійти знову».</translation>
-    </message>
-    <message>
         <source>Clear</source>
         <translation>Очистити</translation>
     </message>
     <message>
         <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
         <translation>Очищено. Уже додані облікові записи продовжать працювати; для «Увійти знову» знадобиться ключ.</translation>
+    </message>
+    <message>
+        <source>Saved. Accounts of this service that use this key take it at Sign in again.</source>
+        <translation>Збережено. Облікові записи цього сервісу, що використовують цей ключ, застосують його після «Увійти знову».</translation>
     </message>
 </context>
 <context>
@@ -469,6 +473,18 @@
     <message>
         <source>How to create your key</source>
         <translation>Як створити свій ключ</translation>
+    </message>
+    <message>
+        <source>%1 is saved. Sign in again to use the new key.</source>
+        <translation>%1 збережено. Увійдіть знову, щоб використовувати новий ключ.</translation>
+    </message>
+    <message>
+        <source>Leave the Client ID empty to use the key from Settings.</source>
+        <translation>Залиште Client ID порожнім, щоб використовувати ключ із Налаштувань.</translation>
+    </message>
+    <message>
+        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
+        <translation>Щоб використовувати для цього облікового запису інший ключ (наприклад, для другого облікового запису Google), введіть його тут. Залиште порожнім, щоб використовувати ключ із Налаштувань.</translation>
     </message>
 </context>
 <context>
@@ -1073,6 +1089,14 @@
     <message>
         <source>No key</source>
         <translation>Немає ключа</translation>
+    </message>
+    <message>
+        <source>Client ID for this account only (optional)</source>
+        <translation>Client ID лише для цього облікового запису (необов’язково)</translation>
+    </message>
+    <message>
+        <source>Client secret for this account only (optional)</source>
+        <translation>Client secret лише для цього облікового запису (необов’язково)</translation>
     </message>
 </context>
 </TS>

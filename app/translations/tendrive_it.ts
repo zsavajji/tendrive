@@ -170,6 +170,10 @@
         <source>Free up space</source>
         <translation>Libera spazio</translation>
     </message>
+    <message>
+        <source>This account&apos;s own key</source>
+        <translation>La chiave di questo account</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -228,12 +232,12 @@
         <translation>Cancella</translation>
     </message>
     <message>
-        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
-        <translation>Salvata. Gli account di questo servizio già aggiunti la useranno dopo «Accedi di nuovo».</translation>
-    </message>
-    <message>
         <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
         <translation>Cancellata. Gli account già aggiunti continuano a funzionare; «Accedi di nuovo» richiederà una chiave.</translation>
+    </message>
+    <message>
+        <source>Saved. Accounts of this service that use this key take it at Sign in again.</source>
+        <translation>Salvata. Gli account di questo servizio che usano questa chiave la useranno dopo «Accedi di nuovo».</translation>
     </message>
 </context>
 <context>
@@ -469,6 +473,18 @@
     <message>
         <source>How to create your key</source>
         <translation>Come creare la tua chiave</translation>
+    </message>
+    <message>
+        <source>%1 is saved. Sign in again to use the new key.</source>
+        <translation>%1 è salvato. Accedi di nuovo per usare la nuova chiave.</translation>
+    </message>
+    <message>
+        <source>Leave the Client ID empty to use the key from Settings.</source>
+        <translation>Lascia vuoto il Client ID per usare la chiave delle Impostazioni.</translation>
+    </message>
+    <message>
+        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
+        <translation>Per usare una chiave diversa per questo account (per esempio un secondo account Google), inseriscila qui. Lascia vuoto per usare la chiave delle Impostazioni.</translation>
     </message>
 </context>
 <context>
@@ -1073,6 +1089,14 @@
     <message>
         <source>No key</source>
         <translation>Nessuna chiave</translation>
+    </message>
+    <message>
+        <source>Client ID for this account only (optional)</source>
+        <translation>Client ID solo per questo account (facoltativo)</translation>
+    </message>
+    <message>
+        <source>Client secret for this account only (optional)</source>
+        <translation>Client secret solo per questo account (facoltativo)</translation>
     </message>
 </context>
 </TS>

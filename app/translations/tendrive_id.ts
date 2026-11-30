@@ -170,6 +170,10 @@
         <source>Free up space</source>
         <translation>Kosongkan ruang</translation>
     </message>
+    <message>
+        <source>This account&apos;s own key</source>
+        <translation>Kunci milik akun ini</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -228,12 +232,12 @@
         <translation>Hapus</translation>
     </message>
     <message>
-        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
-        <translation>Tersimpan. Akun layanan ini yang sudah ditambahkan memakainya setelah Masuk lagi.</translation>
-    </message>
-    <message>
         <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
         <translation>Dihapus. Akun yang sudah ditambahkan tetap berfungsi; Masuk lagi akan memerlukan kunci.</translation>
+    </message>
+    <message>
+        <source>Saved. Accounts of this service that use this key take it at Sign in again.</source>
+        <translation>Tersimpan. Akun layanan ini yang memakai kunci ini akan menerimanya saat Masuk lagi.</translation>
     </message>
 </context>
 <context>
@@ -469,6 +473,18 @@
     <message>
         <source>How to create your key</source>
         <translation>Cara membuat kunci Anda</translation>
+    </message>
+    <message>
+        <source>%1 is saved. Sign in again to use the new key.</source>
+        <translation>%1 tersimpan. Masuk lagi untuk memakai kunci baru.</translation>
+    </message>
+    <message>
+        <source>Leave the Client ID empty to use the key from Settings.</source>
+        <translation>Biarkan Client ID kosong untuk memakai kunci dari Pengaturan.</translation>
+    </message>
+    <message>
+        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
+        <translation>Untuk memakai kunci yang berbeda untuk akun ini (misalnya akun Google kedua), masukkan di sini. Biarkan kosong untuk memakai kunci dari Pengaturan.</translation>
     </message>
 </context>
 <context>
@@ -1073,6 +1089,14 @@
     <message>
         <source>No key</source>
         <translation>Tanpa kunci</translation>
+    </message>
+    <message>
+        <source>Client ID for this account only (optional)</source>
+        <translation>Client ID khusus akun ini (opsional)</translation>
+    </message>
+    <message>
+        <source>Client secret for this account only (optional)</source>
+        <translation>Client secret khusus akun ini (opsional)</translation>
     </message>
 </context>
 </TS>

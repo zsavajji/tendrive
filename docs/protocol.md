@@ -58,11 +58,11 @@ reason an enabled account is not serving (English), else empty.
 | `status` | | `{"version":…,"rclone":…,"memMB":…,"secret":"…","remotes":[Remote…],"uploads":[Upload…],"signin":{"name":…,"url":…},"locked":false}` (`signin` is `null` when none is waiting) |
 | `remote.create` | `name`, `type`, `params` (an object of strings), `advanced` (optional boolean, not in `params`) | a `Step` |
 | `remote.answer` | `name`, `state`, `result` (a string) | a `Step` |
-| `remote.signin` | `name` | a `Step`: signs an existing OAuth account in again |
+| `remote.signin` | `name` | a `Step`: signs an existing OAuth account in again (with its own key if it has one, else the default's: section 8) |
 | `signin.cancel` | | `{}`; the waiting `remote.create`, `remote.answer` or `remote.signin` fails with `cancelled` |
 | `remote.set` | `name`, `enabled` | the `Remote` |
 | `remote.delete` | `name` | `{}` |
-| `remote.get` | `name` | `{"name":"s","params":{"host":"example.com","port":"22"},"saved":["pass"],"icon":"service"}`: the login details for an edit form (see below) and the File Manager icon choice (section 11) |
+| `remote.get` | `name` | `{"name":"s","params":{"host":"example.com","port":"22"},"saved":["pass"],"icon":"service"}`: the login details for an edit form (see below) and the File Manager icon choice (section 11); an OAuth account adds `"ownKey":true|false` (section 8) |
 | `remote.about` | `name` | `{"supported":true,"total":n,"used":n,"free":n,"trashed":n}` (bytes; a number the service does not give is left out) or `{"supported":false}` (see below) |
 | `remote.update` | `name`, `newName` (optional), `params` (an object of strings, optional), `icon` (optional: `service`, `tendrive` or `system`) | the `Remote` (under its new name) |
 | `remote.order` | `names` (an array: every account's name, once, in the new order) | `{"remotes":[Remote…]}`, in the new order; also sent as a `remotes` event. Any other list of names is `bad_request` |
@@ -126,7 +126,8 @@ A `remote.create` that fails or is cancelled leaves no account behind. A new acc
 `port`, `access_key_id`, …). Passwords are sent plain; the engine obscures them as rclone expects.
 
 The engine adds what the phone needs: Drive's `scope` and export formats, Dropbox's chunk size, and for an OAuth
-type the client of the chain in section 8 (`client_id`, `client_secret`).
+type the default client of the chain in section 8 (`client_id`, `client_secret`). An OAuth `params` with a non-empty
+`client_id` (and optionally `client_secret`) gives the account a key of its own instead (section 8).
 
 `sftp` only: `key_file` is a path on the phone (a private key picked by the user). The engine reads the
 file once and keeps its text in the account as rclone's `key_pem`; the path is not kept.
@@ -148,6 +149,7 @@ names as in `remote.create`, and only the ones given change:
 - an sftp change of `host` or `port` to a new value drops the pinned host key and pins the server's key
   again at the next connection. Nothing else re-pins: to accept a changed host key of the same host and
   port, remove the account and add it again;
+- an OAuth account's `client_id` and `client_secret` set, replace or drop the account's own key as section 8 says;
 - `icon` is the account's File Manager icon (section 11), a field of its own because `tendrive_*` keys are refused in `params`;
   omitted keeps it, anything but the three values is `bad_request`;
 - everything is checked before anything changes. `bad_name`, `exists` (the new name is taken),
@@ -165,7 +167,7 @@ server for `statvfs@openssh.com` and falls back to running `df`; a server with n
 
 `remote.get` gives `params` (every stored option as a string, none of the engine's keys, no secret) and
 `saved`, the names of the secrets that are set but never given back: password options (`pass`,
-`key_file_pass`, ...) and `key_file` when a key is kept. The OAuth token is not shown. For `sftp` with a pinned key it also gives `"hostKey"`: the fingerprint
+`key_file_pass`, ...), `key_file` when a key is kept, and `client_secret` when an OAuth account has its own key and a secret. The OAuth token is not shown. For `sftp` with a pinned key it also gives `"hostKey"`: the fingerprint
 of each pinned key (rclone's `host_keys`, `<algo> <base64>` entries), as `<algo> SHA256:<base64>` (what `ssh-keygen -l`
 shows), joined with `, `; absent until the key is pinned.
 
@@ -194,7 +196,7 @@ finished and the last 20 finished ones (kept in memory only).
 
 `auth`, `proto`, `bad_request` (a field is missing or wrong), `unknown_cmd`, `bad_name` (does not match
 the pattern), `exists`, `not_found`, `no_port` (32 accounts already), `busy`, `cancelled`, `timeout`,
-`no_key` (an OAuth service with no key of the user: `remote.create`, `remote.signin`; see section 8), `rclone` (rclone refused; its text is in `message`), `io` (a local file could not be read), `locked` (the
+`no_key` (an OAuth service with no default key of the user, for an account with no key of its own: `remote.create`, `remote.signin`; see section 8), `rclone` (rclone refused; its text is in `message`), `io` (a local file could not be read), `locked` (the
 vault is locked: `vault.unlock` first), `bad_passphrase` (`vault.unlock` with a wrong passphrase).
 
 ## 7. The engine's command line
@@ -231,11 +233,31 @@ chosen by a chain, first hit wins (`engine/clients.go`, `clientSources`):
 2. (a system-wide source, shared by every app on the phone, would go here: one more `clientSource` before the next)
 3. none: `source` is `none`. rclone's shared client ids are never used.
 
-`remote.create` of an OAuth type puts the chain's `client_id` and `client_secret` in the account's section; with source
-`none` it answers `no_key` and makes nothing. An account made before takes a changed key at `remote.signin` ("Sign in again"):
-the engine rewrites its `client_id` and `client_secret` from the chain before it signs in; with source `none` it answers
-`no_key` and leaves the account's config as it is. Saving or clearing a key does not touch existing accounts by itself (one
-made with rclone's shared client keeps working).
+The chain gives the **default** key of a service. An account may have a **key of its own** instead (Google's "Personal" apps
+admit only the account that created them, so a second Google account needs its own app). It is marked in the account's section
+by the engine-owned key `tendrive_ownkey = true`; the account's `client_id` and `client_secret` are then its own, and the default
+is never copied over them. `tendrive_ownkey` is not in `remote.get`'s `params` and `params` cannot set it (like the other
+`tendrive_*` keys), and a rename keeps it.
+
+- `remote.create` of an OAuth type with a non-empty `client_id` in `params` makes an account with its own key: that id, the
+  `client_secret` of `params` if given (else none: the default's secret is never kept with another id), and `tendrive_ownkey`.
+  It needs no default key. A `client_secret` with no `client_id` is ignored. Without a `client_id` the account takes the
+  chain's `client_id` and `client_secret`; with source `none` the answer is `no_key` and nothing is made.
+- `remote.signin` of an account with its own key keeps its `client_id` and `client_secret` (no `no_key` check). Of any other
+  OAuth account it takes the changed default at "Sign in again": the engine rewrites `client_id` and `client_secret` from the chain
+  before it signs in; with source `none` it answers `no_key` and leaves the account's config as it is.
+- `remote.update` of an OAuth account takes `client_id` and `client_secret` in `params` (the token stays; the UI tells the user to
+  sign in again):
+  - a non-empty `client_id` sets it and `tendrive_ownkey`. A non-empty `client_secret` replaces the saved one; an empty or absent
+    one keeps it, except that if the id changed on an account that was on the default key, the default's secret is deleted;
+  - an empty `client_id` on an account with its own key removes `client_id`, `client_secret` and `tendrive_ownkey`: the account takes
+    the default at its next `remote.signin` (nothing is applied now);
+  - an empty `client_id` on an account without its own key changes nothing about the key.
+- `remote.get` of an OAuth account gives `"ownKey": true|false`. `params.client_id` is there only when it has its own key; a
+  `client_secret` is never in `params`: it is in `saved` when the account has its own key and a secret. The default's id and secret
+  are never given.
+
+Saving or clearing a default key does not touch existing accounts by itself (one made with rclone's shared client keeps working).
 
 `Client`, as `clients.get` lists the five types in this order, always:
 

@@ -359,6 +359,7 @@ obscured `drive_secret`. Change the key, Save, open the account, Sign in again: 
 Clear: the line goes back to "No key"; Add service, Google Drive, says it needs your own key and Add stays disabled; Sign in again on an account answers that it needs your key and leaves its `client_id`.
 Pass if the Google consent page shows your app's name. Record whether Google accepted `http://127.0.0.1:53682/` as a
 redirect with a "Desktop app" client (it should: a Desktop app client).
+A key saved here is the service's default: an account can use its own instead (T24), and "Sign in again" on such an account does not take this key.
 
 **T19. Encrypted config and passphrase.** (a) Upgrade from 0.1.0.6 or 0.1.0.7 with an SFTP account: after the first start
 `rclone.conf` has the line `RCLONE_ENCRYPT_V0:` (second non-blank line, after a `#` comment), no readable `host` or `user`,
@@ -419,6 +420,28 @@ with a passphrase, after the unlock. (e) Rename an account and add a new one: th
 it (the records watcher), and the choice survives the rename. (f) Check the engine does not poll: at idle the log has no icon lines,
 and `pidin` shows no CPU use from the watchers. (g) If something else keeps rewriting `icon_path`, the engine backs off after 5
 corrections in a minute (`keeps being rewritten; waiting a minute`): check by pushing the wrong value in a loop from a root shell.
+
+**T24. One key per account.** (Q10; needs two Google accounts, A and B. Google's "Personal" apps admit only the account that created them,
+so A and B need two apps.) (a) Settings, OAuth keys, Google Drive: save A's Personal-app client id and secret (the default).
+Add service, Google Drive, name it `GoogleA`: under the name, a grey line says to enter a different key here to use one for this
+account, and the two fields "Client ID for this account only (optional)" and "Client secret for this account only (optional)"
+are empty; leave them empty, Add, sign in with account A. (b) Add service, Google Drive again, name `GoogleB`: enter B's Personal-app
+client id and secret in those two fields, Add, sign in with account B (the consent page shows B's app name). Both accounts list
+their files in the File Manager. (c) Open GoogleA, Details: "Sign-in key" says "Your key" and no Client ID row is listed; open GoogleB:
+"Sign-in key" says "This account's own key". (d) Sign in again on GoogleB (its consent page still shows B's app): the key is B's, not
+the default. Read `tendrived rclone config show --config <data>/rclone.conf` (mask the secrets before you paste): `[GoogleB]` has B's
+`client_id`, `client_secret` and `tendrive_ownkey = true`; `[GoogleA]` has the default's `client_id`, `client_secret` and no
+`tendrive_ownkey`. (e) Edit GoogleB: the Client ID shows B's id and the secret field says "Saved — leave empty to keep". Change only the
+name, Save: the toast is "GoogleB2 is saved." (no sign-in hint) and `tendrive_ownkey` is still there under the new name. (f) Edit
+it again, clear the Client ID, Save: the toast says "... is saved. Sign in again to use the new key." and `[GoogleB2]` has no
+`client_id`, `client_secret` or `tendrive_ownkey` (the token is still there; the account keeps working until it is signed in again).
+Sign in again: the consent page now shows A's app (the default) and `[GoogleB2]` has the default's `client_id` and `client_secret`.
+(g) Edit GoogleA, type a new Client ID with no secret, Save: the toast asks to sign in again; `[GoogleA]` has the new id, `tendrive_ownkey = true`
+and no `client_secret` (the default's secret does not stay with another id). (h) With no default key (Settings, Clear): Add service,
+Google Drive still asks for the default key and Add stays disabled, and the own-key fields are hidden; save a default again and they come
+back. (i) Log (`tendrived.log`): `account "GoogleB" (drive): creating`, `account "GoogleB": signing in again`; no client secret anywhere in
+it. Pass if each account signs in with its own key, the Details say which, clearing the Client ID returns an account to the default
+at its next sign-in, and no secret appears in the log or in `remote.get`.
 
 ## 8. Known open points and risks (unverified unless said)
 

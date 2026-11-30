@@ -706,6 +706,7 @@ func (e *engine) get(req json.RawMessage) (any, error) {
 		return nil, notFound(r.Name)
 	}
 	opts := backendOptions(a.Type)
+	own := hasOwnKey(r.Name)
 	params, saved := map[string]string{}, []string{}
 	for _, k := range config.LoadedData().GetKeyList(r.Name) {
 		v, _ := config.FileGetValue(r.Name, k)
@@ -715,6 +716,14 @@ func (e *engine) get(req json.RawMessage) (any, error) {
 				saved = append(saved, "key_file")
 			}
 		case reservedKey(k):
+		case isOAuth(a.Type) && (k == "client_id" || k == "client_secret") && !own:
+			// the default's key is Settings', not the account's
+		case isOAuth(a.Type) && k == "client_id":
+			params[k] = v
+		case isOAuth(a.Type) && k == "client_secret":
+			if v != "" { // never given back
+				saved = append(saved, k)
+			}
 		case opts[k].IsPassword:
 			if v != "" {
 				saved = append(saved, k)
@@ -724,6 +733,9 @@ func (e *engine) get(req json.RawMessage) (any, error) {
 		}
 	}
 	res := map[string]any{"name": r.Name, "params": params, "saved": saved, "icon": iconChoice(a.icon)}
+	if isOAuth(a.Type) {
+		res["ownKey"] = own
+	}
 	if a.Type == "sftp" {
 		if k := hostKeyFingerprints(hostKeys(r.Name)); k != "" {
 			res["hostKey"] = k
@@ -885,6 +897,11 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 			}
 		}
 	}
+	if isOAuth(old.Type) {
+		updateOwnKey(name, r.Params)
+		delete(r.Params, "client_id")
+		delete(r.Params, "client_secret")
+	}
 	for k, v := range r.Params {
 		switch {
 		case k == "key_file":
@@ -1045,13 +1062,24 @@ func (e *engine) create(req json.RawMessage) (any, error) {
 	if !types[r.Type] {
 		return nil, badRequest("unknown type " + strconv.Quote(r.Type))
 	}
-	if err := needKey(r.Type); err != nil {
-		return nil, err
+	// An OAuth account may bring its own key (client_id, and a client_secret that goes with it).
+	own := isOAuth(r.Type) && r.Params["client_id"] != ""
+	if !own {
+		if err := needKey(r.Type); err != nil {
+			return nil, err
+		}
 	}
 	kv := presets(r.Type)
+	if own {
+		delete(kv, "client_secret") // the default's secret does not go with this id
+		kv["tendrive_ownkey"] = "true"
+	}
 	for k, v := range r.Params {
 		if k == "type" || strings.HasPrefix(k, "tendrive_") {
 			return nil, badRequest("params cannot set " + k)
+		}
+		if isOAuth(r.Type) && !own && (k == "client_id" || k == "client_secret") {
+			continue // a secret with no id: the default key is used
 		}
 		kv[k] = v
 	}
@@ -1133,7 +1161,8 @@ func (e *engine) signinAgain(req json.RawMessage) (any, error) {
 		return nil, notFound(r.Name)
 	}
 	// A changed key applies here: the account takes the chain's client; with none it is left as it is.
-	if a, _ := e.account(r.Name); isOAuth(a.Type) {
+	// An account with its own key keeps it.
+	if a, _ := e.account(r.Name); isOAuth(a.Type) && !hasOwnKey(r.Name) {
 		if err := needKey(a.Type); err != nil {
 			return nil, err
 		}

@@ -170,6 +170,10 @@
         <source>Free up space</source>
         <translation>Speicher freigeben</translation>
     </message>
+    <message>
+        <source>This account&apos;s own key</source>
+        <translation>Eigener Schlüssel dieses Kontos</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -228,12 +232,12 @@
         <translation>Zurücksetzen</translation>
     </message>
     <message>
-        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
-        <translation>Gespeichert. Bereits hinzugefügte Konten dieses Dienstes übernehmen ihn bei „Erneut anmelden“.</translation>
-    </message>
-    <message>
         <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
         <translation>Gelöscht. Bereits hinzugefügte Konten funktionieren weiter; „Erneut anmelden“ braucht dann einen Schlüssel.</translation>
+    </message>
+    <message>
+        <source>Saved. Accounts of this service that use this key take it at Sign in again.</source>
+        <translation>Gespeichert. Konten dieses Dienstes, die diesen Schlüssel verwenden, übernehmen ihn bei „Erneut anmelden“.</translation>
     </message>
 </context>
 <context>
@@ -469,6 +473,18 @@
     <message>
         <source>How to create your key</source>
         <translation>So erstellst du deinen Schlüssel</translation>
+    </message>
+    <message>
+        <source>%1 is saved. Sign in again to use the new key.</source>
+        <translation>%1 ist gespeichert. Melde dich erneut an, um den neuen Schlüssel zu verwenden.</translation>
+    </message>
+    <message>
+        <source>Leave the Client ID empty to use the key from Settings.</source>
+        <translation>Lass die Client-ID leer, um den Schlüssel aus den Einstellungen zu verwenden.</translation>
+    </message>
+    <message>
+        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
+        <translation>Um für dieses Konto einen anderen Schlüssel zu verwenden (zum Beispiel für ein zweites Google-Konto), gib ihn hier ein. Leer lassen, um den Schlüssel aus den Einstellungen zu verwenden.</translation>
     </message>
 </context>
 <context>
@@ -1073,6 +1089,14 @@
     <message>
         <source>No key</source>
         <translation>Kein Schlüssel</translation>
+    </message>
+    <message>
+        <source>Client ID for this account only (optional)</source>
+        <translation>Client-ID nur für dieses Konto (optional)</translation>
+    </message>
+    <message>
+        <source>Client secret for this account only (optional)</source>
+        <translation>Client-Secret nur für dieses Konto (optional)</translation>
     </message>
 </context>
 </TS>
