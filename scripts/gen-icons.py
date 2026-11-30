@@ -9,7 +9,8 @@
   ic_*.png                       action bar glyphs, 81 x 81, white on transparent
   svc_{webdav,ftp,sftp}.png      service glyphs for the protocols, 81 x 81, white on transparent
   ../../public/icons/<choice>/   the File Manager's icon of a source (one folder per service and `tendrive`): the
-                                 four files it reads, 81 x 81, a light grey glyph on transparent under each name (see FM_NAMES)
+                                 four files it reads, 81 x 81, a grey glyph on transparent: dark grey under the colour
+                                 names, light grey under the grayscale ones (see FM_NAMES)
 
 and turns the owner's logos, art/services/svc_*.svg (black for ink, white for the gaps between parts), into
 svc_*.png of the same kind. That step needs ImageMagick's `magick`.
@@ -305,27 +306,23 @@ def drawn(fn, f=1.0):
     return p.mask()
 
 
-# ---- the File Manager's icon of a source: the service's glyph in light grey on transparent ---------------------
-# The File Manager reads icon_path::<folder>/ of the source's record and takes four files from it by fixed name; in
-# the sources list it uses the grayscale-named one. Its own sources' icons are a light grey glyph on transparent
-# (todtm's: (220, 222, 223), no tile), so ours are the same, under all four names.
-FM_NAMES = ["81x81-color-transparent.png", "81x81-color-transparent-etched.png",
-            "81x81-grayscale-transparent.png", "81x81-grayscale-transparent-balance.png"]
-FM_GREY = (220, 222, 223)
+# ---- the File Manager's icon of a source: the service's glyph in grey on transparent ---------------------------
+# The File Manager reads icon_path::<folder>/ of the source's record and takes four files from it by fixed name. The
+# sources list (dark) uses the grayscale-named ones: light grey like its own sources' (todtm's: (220, 222, 223), no
+# tile). The active frame (white) uses the colour-named ones: dark grey, so the glyph shows there.
+FM_NAMES = {"81x81-color-transparent.png": "dark", "81x81-color-transparent-etched.png": "dark",
+            "81x81-grayscale-transparent.png": "light", "81x81-grayscale-transparent-balance.png": "light"}
+FM_GREY = {"light": (220, 222, 223), "dark": (80, 80, 80)}
 FM_SHRINK = (SVC - 5) / SVC   # 5 px smaller than the app's service glyphs: they looked too big in the list (owner)
 FM_TYPES = ["drive", "onedrive", "dropbox", "box", "yandex", "mega", "webdav", "ftp", "sftp", "s3"]
 
 
-def grey(mask):
-    img = Image.new("RGBA", mask.size, FM_GREY + (0,))
-    img.putalpha(mask)
-    return img
-
-
-def fm_icon(name, img):
+def fm_icon(name, mask):
     d = PUBLIC / name
     d.mkdir(parents=True, exist_ok=True)
-    for f in FM_NAMES:
+    for f, shade in FM_NAMES.items():
+        img = Image.new("RGBA", mask.size, FM_GREY[shade] + (0,))
+        img.putalpha(mask)
         img.save(d / f, optimize=True)
 
 
@@ -333,11 +330,11 @@ def fm_icons():
     drawn_by_name = {f.__name__: f for f in SERVICES}
     for t in FM_TYPES:
         svg = ART / f"svc_{t}.svg"
-        fm_icon(t, grey(logo(svg, FM_SHRINK) if svg.exists() else drawn(drawn_by_name[f"svc_{t}"], FM_SHRINK)))
+        fm_icon(t, logo(svg, FM_SHRINK) if svg.exists() else drawn(drawn_by_name[f"svc_{t}"], FM_SHRINK))
     sym = Pen(81)
     cw = 0.80 * 81 - 5                            # the app's cloud alone, 5 px narrower like the glyphs
     cloud(sym, (81 - cw) / 2, (81 - CLOUD_H * cw) / 2, cw)
-    fm_icon("tendrive", grey(sym.mask()))
+    fm_icon("tendrive", sym.mask())
 
 
 ACTIONS = [ic_add, ic_clear, ic_info, ic_signin, ic_delete, ic_browser, ic_upload, ic_cancel, ic_folder, ic_edit, ic_ok]
