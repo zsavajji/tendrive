@@ -15,7 +15,7 @@ import (
 	"github.com/rclone/rclone/fs/config/configfile"
 )
 
-// The chain: user beats builtin, clearing falls back, and with neither it is rclone's own client.
+// The chain: the user's own key wins, clearing it leaves none.
 // This runs on a config of its own in the test process.
 func TestClientChain(t *testing.T) {
 	config.ClearConfigPassword()
@@ -23,22 +23,17 @@ func TestClientChain(t *testing.T) {
 		t.Fatal(err)
 	}
 	configfile.Install()
-	defer func(id, secret string) { googleClientID, googleClientSecret = id, secret }(googleClientID, googleClientSecret)
 	e := &engine{}
 	chain := func(typ string) string {
 		id, secret, source := clientFor(typ)
 		return fmt.Sprint(source, " ", id, " ", secret)
 	}
 
-	if got := chain("drive"); got != "rclone  " {
+	if got := chain("drive"); got != "none  " {
 		t.Fatalf("no client: %q", got)
 	}
-	googleClientID, googleClientSecret = "built-id", "built-secret"
-	if got := chain("drive"); got != "builtin built-id built-secret" {
-		t.Fatalf("builtin: %q", got)
-	}
-	if got := chain("onedrive"); got != "rclone  " { // the built-in client is Google's only
-		t.Fatalf("builtin for onedrive: %q", got)
+	if got := chain("onedrive"); got != "none  " {
+		t.Fatalf("no client for onedrive: %q", got)
 	}
 	set := func(typ, id, secret string) {
 		t.Helper()
@@ -49,7 +44,7 @@ func TestClientChain(t *testing.T) {
 	set("drive", "user-id", "user-secret")
 	set("onedrive", "od-id", "")
 	if got := chain("drive"); got != "user user-id user-secret" {
-		t.Fatalf("user beats builtin: %q", got)
+		t.Fatalf("user: %q", got)
 	}
 	if got := chain("onedrive"); got != "user od-id " {
 		t.Fatalf("user without a secret: %q", got)
@@ -59,8 +54,8 @@ func TestClientChain(t *testing.T) {
 		t.Fatalf("secret kept: %q", got)
 	}
 	set("drive", "", "")
-	if got := chain("drive"); got != "builtin built-id built-secret" {
-		t.Fatalf("cleared falls back to builtin: %q", got)
+	if got := chain("drive"); got != "none  " {
+		t.Fatalf("cleared is none: %q", got)
 	}
 	if hasValue(clientsSection, "drive_secret") {
 		t.Fatal("cleared client kept its secret")
@@ -70,7 +65,7 @@ func TestClientChain(t *testing.T) {
 	}
 
 	// The accounts' presets and the section of the clients are not accounts.
-	if p := presets("drive"); p["client_id"] != "built-id" || p["scope"] != "drive" {
+	if p := presets("drive"); p["client_id"] != nil || p["scope"] != "drive" {
 		t.Fatalf("presets: %v", p)
 	}
 	if p := presets("onedrive"); p["client_id"] != "od-id" || p["client_secret"] != nil {
@@ -101,9 +96,13 @@ func TestClients(t *testing.T) {
 		{"box", "http://127.0.0.1:53682/"}, {"yandex", "http://127.0.0.1:53682/"},
 	} {
 		c := list[i].(map[string]any)
-		if c["type"] != want.typ || c["redirect"] != want.redirect || c["source"] != "rclone" || c["id"] != nil || c["hasSecret"] != nil {
+		if c["type"] != want.typ || c["redirect"] != want.redirect || c["source"] != "none" || c["id"] != nil || c["hasSecret"] != nil {
 			t.Fatalf("client %d: %v", i, c)
 		}
+	}
+	l.fails("no_key", "remote.create", msg{"name": "g0", "type": "drive", "params": msg{}}) // no key, no account
+	if section(t, data, "g0") != "" {
+		t.Fatal("a create with no key left a section")
 	}
 	l.fails("bad_request", "clients.set", msg{"type": "mega", "id": "x", "secret": "y"})
 	l.fails("bad_request", "clients.set", msg{"id": "x"})
@@ -156,15 +155,14 @@ func TestClients(t *testing.T) {
 	l.ok("signin.cancel", nil)
 	l.wait(signin, 20*time.Second)
 
-	// Cleared: rclone's own client, so the keys go from the account.
+	// Cleared: no key, so no sign-in again; the account is left as it was.
 	l.ok("clients.set", msg{"type": "drive", "id": ""})
-	if c := get()[0].(map[string]any); c["source"] != "rclone" || section(t, data, clientsSection) != "" {
+	if c := get()[0].(map[string]any); c["source"] != "none" || section(t, data, clientsSection) != "" {
 		t.Fatalf("cleared: %v\n%s", c, section(t, data, clientsSection))
 	}
-	signin = l.start("remote.signin", msg{"name": "d"})
-	l.wait(signin, 20*time.Second) // rclone asks about its shared client: a question, not a sign-in
-	if s := section(t, data, "d"); strings.Contains(s, "client_id") || strings.Contains(s, "client_secret") {
-		t.Fatalf("[d] with rclone's client:\n%s", s)
+	l.fails("no_key", "remote.signin", msg{"name": "d"})
+	if s := section(t, data, "d"); !strings.Contains(s, "client_id = newer-id\n") {
+		t.Fatalf("[d] after a refused sign-in:\n%s", s)
 	}
 	p.stop()
 	if b, _ := os.ReadFile(filepath.Join(data, "logs", "tendrived.log")); strings.Contains(string(b), secret) {

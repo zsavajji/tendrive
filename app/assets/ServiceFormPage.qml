@@ -12,6 +12,8 @@ Page {
     property bool busy: false
     property bool valid: false
     property bool iconKnown: false
+    property bool needsKey: false
+    property variant token: null
     property variant fieldList: []
 
     // Drive and OneDrive only: rclone's own extra questions (a Shared Drive, a SharePoint site) are asked.
@@ -29,7 +31,7 @@ Page {
         title: root.editName != "" ? qsTr("Save") : qsTr("Add")
         imageSource: root.editName != "" ? "asset:///images/ic_ok.png" : "asset:///images/ic_add.png"
         ActionBar.placement: ActionBarPlacement.Signature
-        enabled: root.valid && !root.busy
+        enabled: root.valid && !root.busy && !root.needsKey
         onTriggered: {
             root.submit();
         }
@@ -50,7 +52,21 @@ Page {
         if (root.editName != "") {
             root.load();
         } else if (service.oauth) {
+            keyEntry.serviceType = service.type;
+            root.token = Hub.on("clients", root.gotClients);
             root.showClient();
+        }
+    }
+
+    function cleanup() {
+        Hub.off(root.token);
+    }
+
+    function gotClients(list) {
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].type == root.service.type) {
+                root.showKey(list[i]);
+            }
         }
     }
 
@@ -60,13 +76,15 @@ Page {
             if (!ok) {
                 return;
             }
-            for (var i = 0; i < result.clients.length; i++) {
-                if (result.clients[i].type == root.service.type) {
-                    var source = result.clients[i].source;
-                    clientLine.text = source == "user" ? qsTr("Uses your own key") : (source == "builtin" ? qsTr("Uses the built-in key") : qsTr("Uses rclone's shared key (may be slow or limited)"));
-                }
-            }
+            root.gotClients(result.clients);
         });
+    }
+
+    // Without the user's key the account cannot be added: the key is entered here.
+    function showKey(client) {
+        root.needsKey = client.source != "user";
+        clientLine.text = root.needsKey ? qsTr("%1 needs your own app key. Create one with the guide below, then enter it here.").arg(root.service.title) : qsTr("Uses your own key");
+        keyEntry.show(client);
     }
 
     // Edit mode: the account's saved details go into the fields; secrets only say they are saved.
@@ -284,6 +302,15 @@ Page {
                 multiline: true
                 textStyle.base: SystemDefaults.TextStyles.SmallText
                 textStyle.color: Color.create("#969696")
+            }
+            LinkRow {
+                text: qsTr("How to create your key")
+                url: Services.keysGuideUrl(root.service ? root.service.type : "")
+                visible: root.needsKey
+            }
+            KeyEntry {
+                id: keyEntry
+                visible: root.needsKey
             }
             ActivityIndicator {
                 running: root.busy

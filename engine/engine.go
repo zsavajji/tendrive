@@ -38,10 +38,6 @@ import (
 
 const version = "0.1.0"
 
-// The app's Google client, set at link time by scripts/build-engine.sh from .google-client
-// (git-ignored); empty without it, and Drive then asks about rclone's shared client.
-var googleClientID, googleClientSecret string
-
 const (
 	firstPort     = 47811
 	maxAccounts   = 32 // ports 47811 to 47842
@@ -65,6 +61,8 @@ func reservedName(n string) bool {
 	}
 	return false
 }
+
+var errNoKey = &Error{"no_key", "this service needs your own OAuth key: Settings, OAuth keys"}
 
 var errReserved = &Error{"bad_name", "the File Manager refuses names that start with OneDrive, Dropbox or Box: choose another"}
 
@@ -983,7 +981,7 @@ type choice struct {
 }
 
 // presets are what the phone needs, before the UI's own params: the OAuth client of the chain
-// (clients.go; none means rclone's own), and the settings of a few types.
+// (clients.go; an OAuth type has one, remote.create checks), and the settings of a few types.
 func presets(typ string) rc.Params {
 	p := rc.Params{}
 	switch typ {
@@ -995,7 +993,7 @@ func presets(typ string) rc.Params {
 		p["pin_host_key"] = "true" // trust on first use; unpin ends it
 	}
 	if isOAuth(typ) {
-		if id, secret, source := clientFor(typ); source != "rclone" {
+		if id, secret, source := clientFor(typ); source == "user" {
 			p["client_id"] = id
 			if secret != "" {
 				p["client_secret"] = secret
@@ -1046,6 +1044,9 @@ func (e *engine) create(req json.RawMessage) (any, error) {
 	}
 	if !types[r.Type] {
 		return nil, badRequest("unknown type " + strconv.Quote(r.Type))
+	}
+	if err := needKey(r.Type); err != nil {
+		return nil, err
 	}
 	kv := presets(r.Type)
 	for k, v := range r.Params {
@@ -1131,8 +1132,11 @@ func (e *engine) signinAgain(req json.RawMessage) (any, error) {
 	if _, ok := e.account(r.Name); !ok {
 		return nil, notFound(r.Name)
 	}
-	// A changed key applies here: the account takes the chain's client (or none, rclone's own).
+	// A changed key applies here: the account takes the chain's client; with none it is left as it is.
 	if a, _ := e.account(r.Name); isOAuth(a.Type) {
+		if err := needKey(a.Type); err != nil {
+			return nil, err
+		}
 		applyClient(r.Name, a.Type)
 		config.SaveConfig()
 	}

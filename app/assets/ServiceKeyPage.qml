@@ -1,10 +1,11 @@
 import bb.cascades 1.4
 import "hub.js" as Hub
 import "errors.js" as Errors
+import "services.js" as Services
 
 // The own OAuth client key of one service (`service`, a row of services.js, set before the page is pushed):
-// KeyEntry holds the fields. The engine takes the first key it finds: the user's, then the one built into
-// the app, then rclone's shared one (docs/protocol.md, "OAuth keys").
+// KeyEntry holds the fields. The engine uses only the user's key; without one the service cannot be added
+// (docs/protocol.md, "OAuth keys").
 Page {
     id: root
     property variant service
@@ -53,7 +54,11 @@ Page {
                 multiline: true
                 textStyle.base: SystemDefaults.TextStyles.SmallText
                 textStyle.color: Color.create("#969696")
-                text: qsTr("Use your own app registration for a service instead of the shared one. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.")
+                text: qsTr("Each of these services needs your own app registration. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.")
+            }
+            LinkRow {
+                text: qsTr("How to create your key")
+                url: Services.keysGuideUrl(root.service ? root.service.type : "")
             }
             KeyEntry {
                 id: entry

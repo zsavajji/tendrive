@@ -24,6 +24,8 @@ function errorText(code, message) {
         return qsTr("The engine did not accept the request.")
     case "locked":
         return qsTr("Tendrive is locked. Unlock it first.")
+    case "no_key":
+        return qsTr("This service needs your own key. Add it in Settings, OAuth keys.")
     case "bad_passphrase":
         return qsTr("Wrong passphrase")
     case "rclone":

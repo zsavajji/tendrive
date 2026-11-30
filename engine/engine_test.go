@@ -456,13 +456,11 @@ func TestService(t *testing.T) {
 	l.ok("upload.cancel", msg{"id": ids[0]}) // running: it ends when rclone gives up on the remote
 	l.ok("remote.delete", msg{"name": "slow"})
 
-	// Sign-in: the questions rclone asks, the signin event, status meanwhile, busy, and cancel.
-	step = l.ok("remote.create", msg{"name": "g", "type": "drive", "params": msg{}})
-	q, _ := step["question"].(map[string]any)
-	if step["done"] != false || q["name"] != "config_shared_client_id" || q["type"] != "bool" || q["exclusive"] != true || len(q["choices"].([]any)) != 2 {
-		t.Fatalf("drive create: %v", step)
-	}
-	answer := l.start("remote.answer", msg{"name": "g", "state": q["state"], "result": "true"})
+	// Sign-in: the signin event, status meanwhile, busy, and cancel. An OAuth type needs the user's
+	// key, then goes straight to the sign-in.
+	l.fails("no_key", "remote.create", msg{"name": "g", "type": "drive", "params": msg{}})
+	l.ok("clients.set", msg{"type": "drive", "id": "test-id", "secret": "test-secret"})
+	create := l.start("remote.create", msg{"name": "g", "type": "drive", "params": msg{}})
 	ev := l.event(20*time.Second, func(m msg) bool { return m["ev"] == "signin" })
 	if url, _ := ev["url"].(string); ev["name"] != "g" || !strings.HasPrefix(url, "http://127.0.0.1:53682/auth?state=") {
 		t.Fatalf("signin event: %v", ev)
@@ -470,18 +468,16 @@ func TestService(t *testing.T) {
 	if s := l.ok("status", nil)["signin"].(map[string]any); s["name"] != "g" || s["url"] != ev["url"] {
 		t.Fatalf("status during the sign-in: %v", s)
 	}
+	if s := section(t, data, "g"); !strings.Contains(s, "scope = drive") || !strings.Contains(s, "export_formats = docx,xlsx,pptx") {
+		t.Fatalf("drive presets: %q", s)
+	}
 	l.fails("busy", "remote.create", msg{"name": "g2", "type": "drive", "params": msg{}})
 	l.ok("signin.cancel", nil)
-	if r := l.wait(answer, 20*time.Second); r["error"].(map[string]any)["code"] != "cancelled" {
+	if r := l.wait(create, 20*time.Second); r["error"].(map[string]any)["code"] != "cancelled" {
 		t.Fatalf("cancelled sign-in: %v", r)
 	}
 	if s := section(t, data, "g"); s != "" || l.ok("status", nil)["signin"] != nil {
 		t.Fatalf("a cancelled create left %q", s)
-	}
-	// A create left half way (a question not answered): removed at the next start.
-	l.ok("remote.create", msg{"name": "h", "type": "drive", "params": msg{}})
-	if s := section(t, data, "h"); !strings.Contains(s, "scope = drive") || !strings.Contains(s, "export_formats = docx,xlsx,pptx") {
-		t.Fatalf("drive presets: %q", s)
 	}
 
 	// Off closes the port, keeps the keys through rclone's own save (remote.signin of a local
@@ -504,8 +500,9 @@ func TestService(t *testing.T) {
 	p.stop()
 
 	// A Drive account (off: no network here) without its hidden combine remote gets one at the
-	// start; a combine remote with no account goes.
-	writeConfText(t, data, append(confText(t, data), "\n[d]\ntype = drive\ntendrive_port = 47813\ntendrive_off = true\n\n[gone.all]\ntype = combine\n"...))
+	// start; a combine remote with no account goes, and so does a create left half way (no port:
+	// the engine was killed at its sign-in; a stop cancels it and removes it itself).
+	writeConfText(t, data, append(confText(t, data), "\n[d]\ntype = drive\ntendrive_port = 47813\ntendrive_off = true\n\n[gone.all]\ntype = combine\n\n[h]\ntype = drive\nscope = drive\n"...))
 	p = startEngine(t, data, root)
 	l = p.connect()
 	rs := l.ok("status", nil)["remotes"].([]any)

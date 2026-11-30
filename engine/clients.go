@@ -9,7 +9,8 @@ import (
 )
 
 // OAuth client keys (docs/protocol.md, "OAuth keys"). An account of an OAuth type is made with the
-// first client the chain finds; none finds one: rclone's own shared client.
+// first client the chain finds; none finds one: the account cannot be made or signed in again
+// (no_key). rclone's own shared clients are never used.
 
 // clientsSection holds the user's keys in rclone.conf. Its name is outside nameRe, so load() never
 // takes it for an account: keys <type>_id and <type>_secret (the secret obscured).
@@ -44,8 +45,8 @@ type clientSource struct {
 }
 
 // clientSources is the chain, first hit wins. A system-wide source (a client shared by every app on
-// the phone, say) is one more clientSource, put between userClient and builtinClient.
-var clientSources = []clientSource{userClient, builtinClient}
+// the phone, say) is one more clientSource, put after userClient.
+var clientSources = []clientSource{userClient}
 
 // userClient is what the user saved with clients.set.
 var userClient = clientSource{"user", func(typ string) (string, string, bool) {
@@ -58,35 +59,33 @@ var userClient = clientSource{"user", func(typ string) (string, string, bool) {
 	return id, secret, true
 }}
 
-// builtinClient is the app's Google client, set at link time (drive only).
-var builtinClient = clientSource{"builtin", func(typ string) (string, string, bool) {
-	return googleClientID, googleClientSecret, typ == "drive" && googleClientID != ""
-}}
-
-// clientFor runs the chain; the source is "rclone" when nothing has a client.
+// clientFor runs the chain; the source is "none" when nothing has a client.
 func clientFor(typ string) (id, secret, source string) {
 	for _, s := range clientSources {
 		if id, secret, ok := s.get(typ); ok {
 			return id, secret, s.name
 		}
 	}
-	return "", "", "rclone"
+	return "", "", "none"
 }
 
-// applyClient puts the chain's client into an account's section; rclone's own client is no keys.
+// applyClient puts the chain's client into an account's section; call it only when a key exists.
 func applyClient(name, typ string) {
-	id, secret, source := clientFor(typ)
-	if source == "rclone" {
-		config.FileDeleteKey(name, "client_id")
-		config.FileDeleteKey(name, "client_secret")
-		return
-	}
+	id, secret, _ := clientFor(typ)
 	config.FileSetValue(name, "client_id", id)
 	if secret != "" {
 		config.FileSetValue(name, "client_secret", secret)
 	} else {
 		config.FileDeleteKey(name, "client_secret")
 	}
+}
+
+// needKey says an OAuth type has no key of the user: its account cannot be made or signed in again.
+func needKey(typ string) error {
+	if _, _, source := clientFor(typ); isOAuth(typ) && source != "user" {
+		return errNoKey
+	}
+	return nil
 }
 
 // clientsGet says where each OAuth type's client comes from. Never a secret.

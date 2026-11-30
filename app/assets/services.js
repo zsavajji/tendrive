@@ -1,3 +1,13 @@
+// The guide to registering an OAuth app (site/, on GitHub Pages), for the "How to create your key" rows: the
+// service's own page (site/<lang>/keys/<type>.md) in the phone's language (uiLanguage, from main.cpp) when the
+// guide has it, else English.
+var guideLanguages = ["it", "fr", "pl", "ru", "uk", "vi", "hi", "id"];
+
+function keysGuideUrl(type) {
+    var lang = typeof uiLanguage != "undefined" && guideLanguages.indexOf(uiLanguage) >= 0 ? uiLanguage + "/" : "";
+    return "https://zsavajji.github.io/tendrive/" + lang + "keys/" + type;
+}
+
 // The ten services Tendrive can add: one table. The fields are rclone's own option names (docs/protocol.md,
 // "What remote.create takes"); an OAuth service has none, only the account name. Not a library (no
 // .pragma): lupdate cannot read those, and qsTr needs the importing document.
@@ -78,7 +88,7 @@ function keySourceText(source) {
     if (source == "user") {
         return qsTr("Your key");
     }
-    return source == "builtin" ? qsTr("Built-in key") : qsTr("rclone's shared key");
+    return qsTr("No key");
 }
 
 // The name of an account of this type that is not taken: GoogleDrive, GoogleDrive2, ...

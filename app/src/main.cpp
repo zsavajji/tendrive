@@ -104,6 +104,7 @@ Q_DECL_EXPORT int main(int argc, char **argv)
     // The root context, not the document's: every page made later descends from it.
     QDeclarativeContext *shared = QmlDocument::defaultDeclarativeEngine()->rootContext();
     shared->setContextProperty("link", &link);
+    shared->setContextProperty("uiLanguage", language); // services.js picks the guide's language from it
     QObject::connect(&app, SIGNAL(fullscreen()), &link, SLOT(resume()));
 
     Source *source = 0;

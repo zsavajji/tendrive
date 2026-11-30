@@ -194,7 +194,7 @@ finished and the last 20 finished ones (kept in memory only).
 
 `auth`, `proto`, `bad_request` (a field is missing or wrong), `unknown_cmd`, `bad_name` (does not match
 the pattern), `exists`, `not_found`, `no_port` (32 accounts already), `busy`, `cancelled`, `timeout`,
-`rclone` (rclone refused; its text is in `message`), `io` (a local file could not be read), `locked` (the
+`no_key` (an OAuth service with no key of the user: `remote.create`, `remote.signin`; see section 8), `rclone` (rclone refused; its text is in `message`), `io` (a local file could not be read), `locked` (the
 vault is locked: `vault.unlock` first), `bad_passphrase` (`vault.unlock` with a wrong passphrase).
 
 ## 7. The engine's command line
@@ -229,18 +229,18 @@ chosen by a chain, first hit wins (`engine/clients.go`, `clientSources`):
 1. `user`: the keys the user saved with `clients.set`, in the `rclone.conf` section `tendrive.clients` (`<type>_id`,
    `<type>_secret`; the secret obscured like a password). The name is not a valid account name, so it is never an account.
 2. (a system-wide source, shared by every app on the phone, would go here: one more `clientSource` before the next)
-3. `builtin`: the app's Google client set at link time (`.google-client`), `drive` only, when it is not empty.
-4. none: rclone's own shared client (`source` `rclone`).
+3. none: `source` is `none`. rclone's shared client ids are never used.
 
-`remote.create` of an OAuth type puts the chain's `client_id` and `client_secret` in the account's section. An account made
-before takes a changed key at `remote.signin` ("Sign in again"): the engine rewrites its `client_id` and `client_secret` from
-the chain (and deletes both when the source is `rclone`) before it signs in. Saving a key does not touch existing accounts
-by itself.
+`remote.create` of an OAuth type puts the chain's `client_id` and `client_secret` in the account's section; with source
+`none` it answers `no_key` and makes nothing. An account made before takes a changed key at `remote.signin` ("Sign in again"):
+the engine rewrites its `client_id` and `client_secret` from the chain before it signs in; with source `none` it answers
+`no_key` and leaves the account's config as it is. Saving or clearing a key does not touch existing accounts by itself (one
+made with rclone's shared client keeps working).
 
 `Client`, as `clients.get` lists the five types in this order, always:
 
 ```
-{"type":"drive","source":"user"|"builtin"|"rclone","redirect":"http://127.0.0.1:53682/"}
+{"type":"drive","source":"user"|"none","redirect":"http://127.0.0.1:53682/"}
 {"type":"drive","source":"user","id":"…","hasSecret":true,"redirect":"…"}   # id and hasSecret only for source "user"
 ```
 
@@ -306,7 +306,8 @@ The uploads of the Share card (`upload`) are not counted: they are the engine's 
 The File Manager draws a source's icon from the `icon_path::<folder>/` attribute of its record
 `/pps/system/filesystem/remote/<name>`. The folder holds four files by fixed name (`81x81-color-transparent.png`,
 `81x81-color-transparent-etched.png`, `81x81-grayscale-transparent.png`, `81x81-grayscale-transparent-balance.png`);
-the sources list uses the grayscale-named one; ours are a light grey glyph on transparent, like the system's own, under all four names. todtm sets `icon_path`
+the sources list uses the grayscale-named ones, the white active frame the colour-named ones; ours are the glyph on
+transparent, light grey under the grayscale names (like the system's own) and dark grey under the colour names. todtm sets `icon_path`
 to its own folder (a computer icon) in the record and in its `data/cfs/<name>/PROPS.ini` each time it attaches a source
 (each todtm start, so after a reboot); editing PROPS.ini does not help. The records are world-writable and the File
 Manager follows a change of `icon_path` at once.
@@ -316,7 +317,7 @@ set with `remote.update`'s `icon`, given by `remote.get`, kept by a rename:
 
 | `icon` | `icon_path` |
 |---|---|
-| `service` (default; also when the key is missing) | `<icons>/<type>/` (`drive`, `onedrive`, ..., `s3`): the service's glyph, light grey on transparent |
+| `service` (default; also when the key is missing) | `<icons>/<type>/` (`drive`, `onedrive`, ..., `s3`): the service's glyph, grey on transparent |
 | `tendrive` | `<icons>/tendrive/`: the app's icon |
 | `system` | not touched: todtm's own icon, which comes back at todtm's next attach (it does not come back at once) |
 

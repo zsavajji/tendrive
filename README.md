@@ -56,7 +56,7 @@ can use your cloud.
 **BlackBerry 10 integration**
 - The engine starts at boot, and your sources come back by themselves after a restart
 - Settings in the swipe-down menu, dialogs that wait for you when you come back from the browser
-- English, German, French, Hindi, Indonesian, Italian, Polish, Russian, Vietnamese
+- English, German, French, Hindi, Indonesian, Italian, Polish, Russian, Ukrainian, Vietnamese
 
 ## How it works
 
@@ -108,8 +108,7 @@ You need Docker and the local image `yamsergey/bb10-ndk:0.6`.
 ```
 
 `build-app.sh` also needs [authman-rlimit](https://github.com/zsavajji/authman-rlimit) cloned beside this
-repo as `../rlimit-patch`: the app bundles its `headless-mem` addon. An optional `.google-client` file
-(the client id on line 1, the secret on line 2; git-ignored) builds a Google client into the engine.
+repo as `../rlimit-patch`: the app bundles its `headless-mem` addon.
 The resulting `.bar` is unsigned: install it on a rooted BB10 phone ([`docs/TESTING.md`](docs/TESTING.md),
 section 6).
 

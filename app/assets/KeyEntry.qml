@@ -3,7 +3,7 @@ import "hub.js" as Hub
 import "services.js" as Services
 import "errors.js" as Errors
 
-// One OAuth service on ServiceKeyPage: where its key comes from now, the user's own client id and secret, the
+// One OAuth service on ServiceKeyPage and ServiceFormPage: where its key comes from now, the user's own client id and secret, the
 // redirect URL to register in the user's app, and Save and Clear (clients.set). The page sets
 // serviceType, then calls show() with the service's row of clients.get.
 Container {
@@ -101,7 +101,7 @@ Container {
                 spaceQuota: 1
             }
             onClicked: {
-                root.change(root.idText, root.secretText, qsTr("Saved. Accounts you already added use it after Sign in again."));
+                root.change(root.idText, root.secretText, qsTr("Saved. Accounts of this service you already added take it at Sign in again."));
             }
         }
         Button {
@@ -111,7 +111,7 @@ Container {
                 spaceQuota: 1
             }
             onClicked: {
-                root.change("", "", qsTr("Cleared. Accounts you already added switch after Sign in again."));
+                root.change("", "", qsTr("Cleared. Accounts you already added keep working; Sign in again will need a key."));
             }
         }
     }
