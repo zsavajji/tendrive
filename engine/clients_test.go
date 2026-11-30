@@ -41,6 +41,14 @@ func TestClientChain(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	set("drive", " user\u200b-id\n", "\ufeffuser-secret ") // a paste's invisible characters go
+	if got := chain("drive"); got != "user user-id user-secret" {
+		t.Fatalf("cleaned: %q", got)
+	}
+	set("drive", "HTTP://user-id.apps.googleusercontent.com/", "") // the phone's paste of a link
+	if got := chain("drive"); got != "user user-id.apps.googleusercontent.com user-secret" {
+		t.Fatalf("scheme dropped: %q", got)
+	}
 	set("drive", "user-id", "user-secret")
 	set("onedrive", "od-id", "")
 	if got := chain("drive"); got != "user user-id user-secret" {

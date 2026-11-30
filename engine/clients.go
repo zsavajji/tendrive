@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"strings"
+	"unicode"
 
 	"github.com/rclone/rclone/fs/config"
 	"github.com/rclone/rclone/fs/config/obscure"
@@ -114,6 +116,7 @@ func (e *engine) clientsSet(req json.RawMessage) (any, error) {
 	if json.Unmarshal(req, &r) != nil || !isOAuth(r.Type) {
 		return nil, badRequest("clients.set needs type (drive, onedrive, dropbox, box or yandex), id and secret")
 	}
+	r.ID, r.Secret = cleanID(r.ID), cleanKey(r.Secret)
 	switch {
 	case r.ID == "":
 		config.FileDeleteKey(clientsSection, r.Type+"_id")
@@ -133,6 +136,31 @@ func (e *engine) clientsSet(req json.RawMessage) (any, error) {
 	return e.clientsGet(nil)
 }
 
+// cleanKey drops what a paste can bring along with a client id or secret: spaces, line breaks and invisible
+// characters (a zero-width space, a byte order mark). No provider's id or secret contains any.
+func cleanKey(s string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsSpace(r) || unicode.IsControl(r) || unicode.Is(unicode.Cf, r) {
+			return -1
+		}
+		return r
+	}, s)
+}
+
+// cleanID is cleanKey for a client id, which also loses a leading http:// or https:// and a trailing slash: the
+// phone's copy turns an id that looks like an address into a link, and its paste brings the scheme along. No
+// provider's id is an address.
+func cleanID(s string) string {
+	s = cleanKey(s)
+	for _, p := range []string{"https://", "http://"} {
+		if len(s) > len(p) && strings.EqualFold(s[:len(p)], p) {
+			s = s[len(p):]
+			break
+		}
+	}
+	return strings.TrimSuffix(s, "/")
+}
+
 // hasOwnKey says an OAuth account has a client of its own (tendrive_ownkey), not the default's.
 func hasOwnKey(name string) bool {
 	v, _ := config.FileGetValue(name, "tendrive_ownkey")
@@ -145,7 +173,7 @@ func hasOwnKey(name string) bool {
 // the default at its next remote.signin. The token is not touched.
 func updateOwnKey(name string, p map[string]string) {
 	id, hasID := p["client_id"]
-	secret := p["client_secret"]
+	id, secret := cleanID(id), cleanKey(p["client_secret"])
 	own := hasOwnKey(name)
 	switch {
 	case id != "":

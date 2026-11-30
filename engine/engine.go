@@ -1063,6 +1063,14 @@ func (e *engine) create(req json.RawMessage) (any, error) {
 		return nil, badRequest("unknown type " + strconv.Quote(r.Type))
 	}
 	// An OAuth account may bring its own key (client_id, and a client_secret that goes with it).
+	if isOAuth(r.Type) {
+		if v, ok := r.Params["client_id"]; ok {
+			r.Params["client_id"] = cleanID(v)
+		}
+		if v, ok := r.Params["client_secret"]; ok {
+			r.Params["client_secret"] = cleanKey(v)
+		}
+	}
 	own := isOAuth(r.Type) && r.Params["client_id"] != ""
 	if !own {
 		if err := needKey(r.Type); err != nil {

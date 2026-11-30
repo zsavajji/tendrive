@@ -252,6 +252,7 @@ def ic_folder(p):           # solid, for a list row: the back with its tab, a 3 
 # (about 6..75) with heavier lines than the action glyphs -----------------------------------------------
 WS = 6.5
 SVC = 69     # the side of the square a service glyph keeps to
+LIST_SHRINK = 0.78   # the service glyphs in lists (svc_*.png): a margin so they do not touch the row's edges (owner)
 
 
 def svc_webdav(p):          # a globe: the web
@@ -347,9 +348,11 @@ def main():
     for w, h in ((720, 720), (720, 1280), (768, 1280), (1440, 1440)):   # Q10 Q5 Classic, Z30, Z10, Passport
         splash(w, h)
     for svg in sorted(ART.glob("svc_*.svg")):
-        white(logo(svg), OUT / (svg.stem + ".png"))
-    for f in ACTIONS + SERVICES:
+        white(logo(svg, LIST_SHRINK), OUT / (svg.stem + ".png"))
+    for f in ACTIONS:
         white(drawn(f), OUT / f"{f.__name__}.png")
+    for f in SERVICES:
+        white(drawn(f, LIST_SHRINK), OUT / f"{f.__name__}.png")
     fm_icons()
     print(OUT)
     print(PUBLIC)
