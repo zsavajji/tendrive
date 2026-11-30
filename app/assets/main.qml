@@ -488,12 +488,14 @@ NavigationPane {
                                 ActionSet {
                                     ActionItem {
                                         title: qsTr("Move up")
+                                        imageSource: "asset:///images/ic_up.png"
                                         onTriggered: {
                                             accountItem.ListItem.view.moved(ListItemData.name, -1);
                                         }
                                     }
                                     ActionItem {
                                         title: qsTr("Move down")
+                                        imageSource: "asset:///images/ic_down.png"
                                         onTriggered: {
                                             accountItem.ListItem.view.moved(ListItemData.name, 1);
                                         }

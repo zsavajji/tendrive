@@ -214,6 +214,14 @@ def ic_browser(p):          # a ring and an arrow leaving it, upper right, as th
     p.arrow(38.5, 42.5, 64, 17, 16, W)
 
 
+def ic_up(p):               # Move up: a plain arrow
+    p.arrow(C, 64, C, 16, 18, W)
+
+
+def ic_down(p):             # Move down
+    p.arrow(C, 17, C, 65, 18, W)
+
+
 def ic_upload(p):           # an arrow rising out of a tray
     p.line([(15.5, 49), (15.5, 65.5), (65.5, 65.5), (65.5, 49)], W)
     p.arrow(C, 56, C, 13, 17, W)
@@ -338,7 +346,8 @@ def fm_icons():
     fm_icon("tendrive", sym.mask())
 
 
-ACTIONS = [ic_add, ic_clear, ic_info, ic_signin, ic_delete, ic_browser, ic_upload, ic_cancel, ic_folder, ic_edit, ic_ok]
+ACTIONS = [ic_add, ic_clear, ic_info, ic_signin, ic_delete, ic_browser, ic_upload, ic_cancel, ic_folder, ic_edit, ic_ok,
+           ic_up, ic_down]
 
 
 def main():
