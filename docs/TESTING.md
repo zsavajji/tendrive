@@ -443,6 +443,22 @@ back. (i) Log (`tendrived.log`): `account "GoogleB" (drive): creating`, `account
 it. Pass if each account signs in with its own key, the Details say which, clearing the Client ID returns an account to the default
 at its next sign-in, and no secret appears in the log or in `remote.get`.
 
+**T25. Folder of an FTP/SFTP account.** (Q10 and Classic; needs an SFTP server and, if possible, an FTP one, each with a folder that
+holds a few files and one subfolder, and a different folder beside it, e.g. `/srv/files` and `/srv/other`.) (a) Add service, SFTP: the form has
+"Folder (optional)" after the key fields, with the grey hint `/srv/files`. Fill in the login, type ` /srv/files/ ` (spaces and a trailing
+slash), Add. Open the File Manager source: it shows the content of `/srv/files`, not the login's home. `tendrived rclone config show --config <data>/rclone.conf`
+(mask the secrets) shows `tendrive_folder = /srv/files` in the account's section (no space, no trailing `/`). (b) Details lists
+"Folder (optional)" with `/srv/files`; an account with no folder has no such row. (c) Share a file from another app into the account:
+the Share card lists the subfolders of `/srv/files` (not of the root), and the uploaded file appears in the chosen subfolder on the server.
+(d) Edit the account, change the folder to `/srv/other`, Save: the File Manager source (close it and open it again) shows `/srv/other` at once; clear the
+field, Save: the source shows the login's home again, Details has no folder row, and `tendrive_folder` is gone from the section.
+A relative value (`files/phone`) is read from the login's home (SFTP) or the server's start folder (FTP). (e) Rename the account:
+the folder stays. Kill and start the engine: it stays. (f) Type `../x` as the folder, Add (or Save when editing): the toast says
+the engine did not accept the request, and no account is added (or changed). (g) Details, "Free up space" and the cache size work as
+for any account. (h) Repeat (a) and (d) with an FTP account. Pass if the source, the Share card and the uploads work inside the folder
+and nowhere else, the folder can be changed, cleared and renamed with the account, and a `..` is refused. Not covered by the engine
+tests, which use a test SFTP server on the host: a real FTP server, and a real phone's File Manager.
+
 ## 8. Known open points and risks (unverified unless said)
 
 - **PPS is empty after a reboot** (`/pps/system/filesystem/remote/*`, the `servers` list of `/pps/system/cfs/webdav/status`):

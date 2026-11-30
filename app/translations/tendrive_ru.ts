@@ -1122,5 +1122,9 @@
         <source>Client secret for this account only (optional)</source>
         <translation>Client secret только для этого аккаунта (необязательно)</translation>
     </message>
+    <message>
+        <source>Folder (optional)</source>
+        <translation>Папка (необязательно)</translation>
+    </message>
 </context>
 </TS>

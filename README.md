@@ -50,6 +50,7 @@ app's **Guide** menu opens it in the phone's language. Its source is in [`site/`
   FTP, SFTP (password or private key) and S3-compatible storage
 - Sign in through the browser you pick on the phone; Tendrive's page tells you when you can go back
 - Edit an account's login details, rename it, reorder the list, switch it on and off
+- An FTP or SFTP account can serve a folder of the server instead of its root
 - Account details: the connection, the storage used and free, the SFTP server's key, the File
   Manager's cache
 

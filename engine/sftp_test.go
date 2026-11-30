@@ -5,6 +5,8 @@ import (
 	"crypto/rand"
 	"fmt"
 	"net"
+	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -202,4 +204,132 @@ func TestSFTPAboutAndHostKey(t *testing.T) {
 	if l.ok("status", nil)["remotes"] == nil { // the engine still answers
 		t.Fatal("status")
 	}
+}
+
+// An SFTP account with a folder serves, lists and takes uploads inside it; remote.update changes or
+// clears it, a rename and a restart keep it, and a bad one is refused.
+func TestSFTPFolder(t *testing.T) {
+	data, base := t.TempDir(), t.TempDir()
+	folder, other := filepath.Join(base, "sub"), filepath.Join(base, "other")
+	os.MkdirAll(filepath.Join(folder, "Docs"), 0o755)
+	os.MkdirAll(other, 0o755)
+	os.WriteFile(filepath.Join(folder, "hello.txt"), []byte("hi"), 0o644)
+	os.WriteFile(filepath.Join(other, "other.txt"), []byte("x"), 0o644)
+	ln := sshServer(t, "127.0.0.1:0")
+	login := msg{"host": "127.0.0.1", "port": strconv.Itoa(ln.Addr().(*net.TCPAddr).Port), "user": "u", "pass": "p"}
+	withFolder := func(f string) msg {
+		m := msg{"folder": f}
+		for k, v := range login {
+			m[k] = v
+		}
+		return m
+	}
+	serving := func(r map[string]any) bool { return r["serving"] == true }
+
+	p := startEngine(t, data, t.TempDir())
+	l := p.connect()
+	secret := l.ok("status", nil)["secret"].(string)
+
+	// Refused: a .. element, a line break, and a folder on a type that has none.
+	for _, f := range []string{"../x", "a/../b", "..", "a\nb"} {
+		l.fails("bad_request", "remote.create", msg{"name": "s", "type": "sftp", "params": withFolder(f)})
+	}
+	l.fails("bad_request", "remote.create", msg{"name": "t", "type": "local", "params": msg{"folder": "x"}})
+	l.fails("bad_request", "remote.create", msg{"name": "g", "type": "drive", "params": msg{"folder": "x"}})
+	if section(t, data, "s") != "" || section(t, data, "t") != "" {
+		t.Fatal("a refused create left an account")
+	}
+
+	// Created with spaces and a trailing slash around the folder: stored clean.
+	step := l.ok("remote.create", msg{"name": "s", "type": "sftp", "params": withFolder(" " + folder + "/ ")})
+	port := int(step["remote"].(map[string]any)["port"].(float64))
+	waitRemote(t, l, "a new account", serving)
+	if s := section(t, data, "s"); !strings.Contains(s, "tendrive_folder = "+folder+"\n") || strings.Contains(s, "folder = "+folder+"/") {
+		t.Fatalf("section:\n%s", s)
+	}
+	params := l.ok("remote.get", msg{"name": "s"})["params"].(map[string]any)
+	if params["folder"] != folder || params["tendrive_folder"] != nil || params["host"] != "127.0.0.1" {
+		t.Fatalf("get: %v", params)
+	}
+	if _, body := propfind(t, port, secret, ""); !strings.Contains(body, "hello.txt") || !strings.Contains(body, "Docs") || strings.Contains(body, "other") {
+		t.Fatalf("PROPFIND in the folder:\n%s", body)
+	}
+	if res := l.ok("list", msg{"name": "s", "path": ""}); fmt.Sprint(res["dirs"]) != "[Docs]" {
+		t.Fatalf("list: %v", res)
+	}
+
+	// An upload lands in the folder.
+	file := filepath.Join(t.TempDir(), "up.txt")
+	os.WriteFile(file, []byte("uploaded"), 0o644)
+	ids := l.ok("upload", msg{"name": "s", "dir": "Docs", "files": []string{file}})["ids"].([]any)
+	l.event(30*time.Second, func(m msg) bool { return m["ev"] == "upload" && m["id"] == ids[0] && m["state"] == "done" })
+	if b, _ := os.ReadFile(filepath.Join(folder, "Docs", "up.txt")); string(b) != "uploaded" {
+		t.Fatalf("the upload is not in the folder: %q", b)
+	}
+
+	// Update: refused values change nothing; another folder applies at once.
+	l.fails("bad_request", "remote.update", msg{"name": "s", "params": msg{"folder": "../x"}})
+	l.fails("bad_request", "remote.update", msg{"name": "s", "params": msg{"folder": "a\nb"}})
+	if res := l.ok("remote.get", msg{"name": "s"})["params"].(map[string]any); res["folder"] != folder {
+		t.Fatalf("a refused update changed the folder: %v", res)
+	}
+	cached := func(name, dir string) bool {
+		_, err := os.Stat(filepath.Join(data, "cache", "vfs", name, dir))
+		return err == nil
+	}
+	if !cached("s", folder) {
+		t.Fatal("no VFS cache of the folder")
+	}
+	l.ok("remote.update", msg{"name": "s", "params": msg{"folder": other + "/"}})
+	waitRemote(t, l, "another folder", serving)
+	if cached("s", folder) || !cached("s", other) {
+		t.Fatalf("VFS cache after a folder change: old %v, new %v", cached("s", folder), cached("s", other))
+	}
+	if _, body := propfind(t, port, secret, ""); !strings.Contains(body, "other.txt") || strings.Contains(body, "hello.txt") {
+		t.Fatalf("PROPFIND in the other folder:\n%s", body)
+	}
+	if res := l.ok("list", msg{"name": "s", "path": ""}); fmt.Sprint(res["dirs"]) != "[]" {
+		t.Fatalf("list in the other folder: %v", res)
+	}
+	if params = l.ok("remote.get", msg{"name": "s"})["params"].(map[string]any); params["folder"] != other {
+		t.Fatalf("get: %v", params)
+	}
+
+	// A rename and a restart keep the folder.
+	l.ok("remote.update", msg{"name": "s", "newName": "r"})
+	l.serving("r", true)
+	if cached("s", other) || !cached("r", other) {
+		t.Fatal("the VFS cache did not follow the rename")
+	}
+	if s := section(t, data, "r"); !strings.Contains(s, "tendrive_folder = "+other+"\n") {
+		t.Fatalf("renamed section:\n%s", s)
+	}
+	if _, body := propfind(t, port, secret, ""); !strings.Contains(body, "other.txt") {
+		t.Fatalf("PROPFIND after the rename:\n%s", body)
+	}
+	p.stop()
+	p = startEngine(t, data, t.TempDir())
+	l = p.connect()
+	secret = l.ok("status", nil)["secret"].(string)
+	l.serving("r", true)
+	if _, body := propfind(t, port, secret, ""); !strings.Contains(body, "other.txt") {
+		t.Fatalf("PROPFIND after a restart:\n%s", body)
+	}
+
+	// Cleared: no key, nothing in get, the server is on the login's root again.
+	l.ok("remote.update", msg{"name": "r", "params": msg{"folder": ""}})
+	l.serving("r", true)
+	if s := section(t, data, "r"); strings.Contains(s, "folder") {
+		t.Fatalf("a cleared folder is kept:\n%s", s)
+	}
+	if params = l.ok("remote.get", msg{"name": "r"})["params"].(map[string]any); params["folder"] != nil {
+		t.Fatalf("get after clearing: %v", params)
+	}
+	if _, body := propfind(t, port, secret, ""); strings.Contains(body, "other.txt") {
+		t.Fatalf("PROPFIND after clearing:\n%s", body)
+	}
+
+	// A local account takes no folder either.
+	l.ok("remote.create", msg{"name": "t", "type": "local", "params": msg{}})
+	l.fails("bad_request", "remote.update", msg{"name": "t", "params": msg{"folder": "x"}})
 }

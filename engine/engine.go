@@ -84,6 +84,7 @@ type account struct {
 	Remote
 	order    int    // the user's order (tendrive_order); not in the JSON
 	icon     string // the File Manager icon (tendrive_icon): iconService (or ""), iconTendrive or iconSystem
+	folder   string // the folder of an ftp or sftp server the account serves (tendrive_folder), "" for its root
 	serveID  string // rclone's id of the running WebDAV server
 	starting bool
 	gen      int // bumped by every stop, so a start that ends after it is dropped
@@ -321,7 +322,8 @@ func (e *engine) load() {
 		}
 		e.mu.Lock() // unlock runs beside status
 		ic, _ := config.FileGetValue(s, "tendrive_icon")
-		e.accounts[s] = &account{Remote: Remote{Name: s, Type: typ, Enabled: off != "true", Port: port}, order: order, icon: iconChoice(ic)}
+		folder, _ := config.FileGetValue(s, "tendrive_folder")
+		e.accounts[s] = &account{Remote: Remote{Name: s, Type: typ, Enabled: off != "true", Port: port}, order: order, icon: iconChoice(ic), folder: folder}
 		e.mu.Unlock()
 		if typ == "drive" && !config.LoadedData().HasSection(s+".all") {
 			addCombine(s)
@@ -378,13 +380,44 @@ func unpin(name string) bool {
 	return true
 }
 
-// served is the rclone remote an account's WebDAV server serves.
+// served is the rclone remote an account's WebDAV server serves, listings and uploads work in: the
+// account's folder (ftp and sftp) or its root.
 func served(a *account) string {
 	if a.Type == "drive" {
 		return a.Name + ".all:"
 	}
-	return a.Name + ":"
+	return a.Name + ":" + a.folder
 }
+
+// vfsName is the name of the account's folders in rclone's VFS cache (<data>/cache/vfs/<name>/<root>
+// and vfsMeta): the remote's name, whatever folder it serves, because rclone puts the root below it.
+func vfsName(a *account) string {
+	if a.Type == "drive" {
+		return a.Name + ".all"
+	}
+	return a.Name
+}
+
+// cleanFolder checks the folder of an ftp or sftp account: spaces trimmed, a trailing / dropped
+// (but not a lone one); a line break or a .. element is refused. "" is no folder.
+func cleanFolder(v string) (string, error) {
+	v = strings.TrimSpace(v)
+	if strings.ContainsAny(v, "\r\n") {
+		return "", badRequest("folder cannot hold a line break")
+	}
+	for len(v) > 1 && strings.HasSuffix(v, "/") {
+		v = v[:len(v)-1]
+	}
+	for _, el := range strings.Split(v, "/") {
+		if el == ".." {
+			return "", badRequest("folder cannot hold ..")
+		}
+	}
+	return v, nil
+}
+
+// folderType says which account types can serve a folder.
+func folderType(typ string) bool { return typ == "ftp" || typ == "sftp" }
 
 func (e *engine) handlers() {
 	s := e.srv
@@ -661,9 +694,8 @@ func (e *engine) remove(req json.RawMessage) (any, error) {
 	cache.ClearConfig(r.Name)
 	cache.ClearConfig(r.Name + ".all")
 	// The VFS cache of the remote it served: uploads still waiting there are lost with the account.
-	vfsName := strings.TrimSuffix(served(&a), ":")
 	for _, d := range []string{"vfs", "vfsMeta"} {
-		if err := os.RemoveAll(filepath.Join(e.data, "cache", d, vfsName)); err != nil {
+		if err := os.RemoveAll(filepath.Join(e.data, "cache", d, vfsName(&a))); err != nil {
 			fs.Errorf(nil, "account %q: %v", r.Name, err)
 		}
 	}
@@ -716,6 +748,8 @@ func (e *engine) get(req json.RawMessage) (any, error) {
 			if v != "" {
 				saved = append(saved, "key_file")
 			}
+		case k == "tendrive_folder":
+			params["folder"] = v
 		case reservedKey(k):
 		case isOAuth(a.Type) && (k == "client_id" || k == "client_secret") && !own:
 			// the default's key is Settings', not the account's
@@ -841,7 +875,8 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 		}
 	}
 	opts := backendOptions(old.Type)
-	pem := ""
+	pem, folder := "", ""
+	_, folderGiven := r.Params["folder"]
 	for k, v := range r.Params {
 		switch {
 		case k == "key_file" && old.Type == "sftp":
@@ -850,6 +885,14 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 				if pem, err = keyPEM(v); err != nil {
 					return nil, err
 				}
+			}
+		case k == "folder":
+			if !folderType(old.Type) {
+				return nil, badRequest("folder is for ftp and sftp accounts")
+			}
+			var err error
+			if folder, err = cleanFolder(v); err != nil {
+				return nil, err
 			}
 		case reservedKey(k):
 			return nil, badRequest("params cannot set " + k)
@@ -903,8 +946,26 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 		delete(r.Params, "client_id")
 		delete(r.Params, "client_secret")
 	}
+	if folderGiven {
+		if folder != old.folder { // the cache of the old folder is of no use to the new one
+			for _, d := range []string{"vfs", "vfsMeta"} {
+				if err := os.RemoveAll(filepath.Join(e.data, "cache", d, vfsName(&old))); err != nil {
+					fs.Errorf(nil, "account %q: %v", name, err)
+				}
+			}
+		}
+		if folder == "" {
+			config.FileDeleteKey(name, "tendrive_folder")
+		} else {
+			config.FileSetValue(name, "tendrive_folder", folder)
+		}
+		e.mu.Lock()
+		e.accounts[name].folder = folder
+		e.mu.Unlock()
+	}
 	for k, v := range r.Params {
 		switch {
+		case k == "folder":
 		case k == "key_file":
 			if pem != "" {
 				config.FileSetValue(name, "key_pem", pem)
@@ -945,7 +1006,7 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 		}
 		moved := old
 		moved.Name = newName
-		from, to := strings.TrimSuffix(served(&old), ":"), strings.TrimSuffix(served(&moved), ":")
+		from, to := vfsName(&old), vfsName(&moved)
 		for _, d := range []string{"vfs", "vfsMeta"} {
 			if err := os.Rename(filepath.Join(e.data, "cache", d, from), filepath.Join(e.data, "cache", d, to)); err != nil && !os.IsNotExist(err) {
 				fs.Errorf(nil, "account %q: %v", name, err)
@@ -1063,6 +1124,16 @@ func (e *engine) create(req json.RawMessage) (any, error) {
 	if !types[r.Type] {
 		return nil, badRequest("unknown type " + strconv.Quote(r.Type))
 	}
+	folder, hasFolder := r.Params["folder"]
+	if hasFolder {
+		if !folderType(r.Type) {
+			return nil, badRequest("folder is for ftp and sftp accounts")
+		}
+		var err error
+		if folder, err = cleanFolder(folder); err != nil {
+			return nil, err
+		}
+	}
 	// An OAuth account may bring its own key (client_id, and a client_secret that goes with it).
 	if isOAuth(r.Type) {
 		if v, ok := r.Params["client_id"]; ok {
@@ -1079,6 +1150,9 @@ func (e *engine) create(req json.RawMessage) (any, error) {
 		}
 	}
 	kv := presets(r.Type)
+	if folder != "" {
+		kv["tendrive_folder"] = folder
+	}
 	if own {
 		delete(kv, "client_secret") // the default's secret does not go with this id
 		kv["tendrive_ownkey"] = "true"
@@ -1086,6 +1160,9 @@ func (e *engine) create(req json.RawMessage) (any, error) {
 	for k, v := range r.Params {
 		if k == "type" || strings.HasPrefix(k, "tendrive_") {
 			return nil, badRequest("params cannot set " + k)
+		}
+		if k == "folder" {
+			continue
 		}
 		if isOAuth(r.Type) && !own && (k == "client_id" || k == "client_secret") {
 			continue // a secret with no id: the default key is used
@@ -1360,7 +1437,8 @@ func (e *engine) addAccount(name string) (any, error) {
 		addCombine(name)
 	}
 	config.SaveConfig()
-	a := &account{Remote: Remote{Name: name, Type: typ, Enabled: true, Port: port}, order: order}
+	folder, _ := config.FileGetValue(name, "tendrive_folder")
+	a := &account{Remote: Remote{Name: name, Type: typ, Enabled: true, Port: port}, order: order, folder: folder}
 	e.mu.Lock()
 	e.accounts[name] = a
 	r := a.Remote

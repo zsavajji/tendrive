@@ -135,6 +135,13 @@ file once and keeps its text in the account as rclone's `key_pem`; the path is n
 (rclone's `host_keys`); a different key later fails the account with "host key mismatch" in its `error`.
 To accept a new key, remove the account and add it again.
 
+`ftp` and `sftp` only: `folder` (not a rclone option) is a folder of the server the account serves instead of its root:
+the File Manager source, `list` and `upload` all work inside it. It is rclone's own `remote:path`, so `/srv/files` is
+absolute and `files/phone` is relative to the login's home (SFTP) or the server's start folder (FTP). The engine trims
+spaces and a trailing `/` (a lone `/` stays), and refuses a value with a `..` element or a line break; any other type with a
+`folder` param, even an empty one, is `bad_request`. It is kept as the engine-owned key `tendrive_folder` in the account's
+section; empty means none.
+
 ### What `remote.update` takes
 
 `newName` renames the account; `""` or absent keeps the name. A rename keeps the port, the account's
@@ -146,6 +153,8 @@ names as in `remote.create`, and only the ones given change:
   on the phone, read once into `key_pem` as in create;
 - `type`, `token`, `key_pem`, `host_keys`, `pin_host_key` and keys starting with `tendrive_` or `config_`
   are refused (`bad_request`), as is a name that is not an option of the backend;
+- `folder` (ftp and sftp, as in create) sets the folder, or removes `tendrive_folder` when empty; omitted keeps it.
+  Any other type is `bad_request`. A changed folder clears the account's VFS cache (the old folder's files are of no use to the new one);
 - an sftp change of `host` or `port` to a new value drops the pinned host key and pins the server's key
   again at the next connection. Nothing else re-pins: to accept a changed host key of the same host and
   port, remove the account and add it again;
@@ -159,7 +168,7 @@ The account's server stops and starts again with the new details; `remote.update
 been told to start (the `remotes` event says when it serves).
 
 `remote.about` asks the service for its quota, as rclone's `About`, on the account's own remote (for a Drive account
-not the `<name>.all` combine, which would add "My Drive" and "Shared with me" up). A service that has no quota
+not the `<name>.all` combine, which would add "My Drive" and "Shared with me" up; and of the whole server, not the account's `folder`). A service that has no quota
 (`supported` false: rclone's `Features().About` is nil or answers "not implemented") is not an error. A failure
 (offline, the service refused) is the error `rclone` with the text in `message`; it gives up after 30 s. SFTP asks the
 server for `statvfs@openssh.com` and falls back to running `df`; a server with neither gives an `rclone` error or
@@ -169,7 +178,8 @@ server for `statvfs@openssh.com` and falls back to running `df`; a server with n
 `saved`, the names of the secrets that are set but never given back: password options (`pass`,
 `key_file_pass`, ...), `key_file` when a key is kept, and `client_secret` when an OAuth account has its own key and a secret. The OAuth token is not shown. For `sftp` with a pinned key it also gives `"hostKey"`: the fingerprint
 of each pinned key (rclone's `host_keys`, `<algo> <base64>` entries), as `<algo> SHA256:<base64>` (what `ssh-keygen -l`
-shows), joined with `, `; absent until the key is pinned.
+shows), joined with `, `; absent until the key is pinned. `params.folder` is the stored `tendrive_folder` of an ftp or sftp account
+that has one (no key when there is none).
 
 ## 4. Uploads (the Share target)
 

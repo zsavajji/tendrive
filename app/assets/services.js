@@ -58,6 +58,7 @@ function list() {
             { key: "port", label: qsTr("Port"), kind: "number", hint: "21" },
             { key: "user", label: qsTr("User name"), kind: "text" },
             { key: "pass", label: qsTr("Password"), kind: "password" },
+            { key: "folder", label: qsTr("Folder (optional)"), kind: "text", hint: "/srv/files" },
             { key: "tls", label: qsTr("Encrypt the whole connection (implicit TLS)"), kind: "switch" },
             { key: "explicit_tls", label: qsTr("Encrypt with explicit TLS (FTPS)"), kind: "switch" }
         ] },
@@ -67,7 +68,8 @@ function list() {
             { key: "user", label: qsTr("User name"), kind: "text" },
             { key: "pass", label: qsTr("Password"), kind: "password" },
             { key: "key_file", label: qsTr("Private key file"), kind: "file" },
-            { key: "key_file_pass", label: qsTr("Key passphrase"), kind: "password" }
+            { key: "key_file_pass", label: qsTr("Key passphrase"), kind: "password" },
+            { key: "folder", label: qsTr("Folder (optional)"), kind: "text", hint: "/srv/files" }
         ] },
         { type: "s3", icon: "asset:///images/svc_s3.png", base: "S3", title: qsTr("S3 storage"), oauth: false, fields: [
             { key: "provider", label: qsTr("Provider"), kind: "choice", options: [

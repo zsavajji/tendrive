@@ -1122,5 +1122,9 @@
         <source>Client secret for this account only (optional)</source>
         <translation>Secret client pour ce compte seulement (facultatif)</translation>
     </message>
+    <message>
+        <source>Folder (optional)</source>
+        <translation>Dossier (facultatif)</translation>
+    </message>
 </context>
 </TS>

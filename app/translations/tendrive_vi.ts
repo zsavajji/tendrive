@@ -1122,5 +1122,9 @@
         <source>Client secret for this account only (optional)</source>
         <translation>Client secret chỉ cho tài khoản này (không bắt buộc)</translation>
     </message>
+    <message>
+        <source>Folder (optional)</source>
+        <translation>Thư mục (không bắt buộc)</translation>
+    </message>
 </context>
 </TS>

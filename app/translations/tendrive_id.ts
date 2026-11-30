@@ -1122,5 +1122,9 @@
         <source>Client secret for this account only (optional)</source>
         <translation>Client secret khusus akun ini (opsional)</translation>
     </message>
+    <message>
+        <source>Folder (optional)</source>
+        <translation>Folder (opsional)</translation>
+    </message>
 </context>
 </TS>
