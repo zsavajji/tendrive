@@ -293,10 +293,15 @@ Page {
                     textStyle.fontSize: FontSize.Medium
                     textStyle.color: Color.create("#969696")
                 }
-                LinkRow {
+                // The service's page of the guide, in the app the user picks ("Open with").
+                Button {
                     text: qsTr("How to create your key")
-                    url: Services.keysGuideUrl(root.service ? root.service.type : "")
                     visible: root.needsKey
+                    horizontalAlignment: HorizontalAlignment.Fill
+                    topMargin: ui.du(1)
+                    onClicked: {
+                        source.findBrowsers(Services.keysGuideUrl(root.service ? root.service.type : ""), true);
+                    }
                 }
                 // No default key yet: the key to save as the service's default.
                 Container {

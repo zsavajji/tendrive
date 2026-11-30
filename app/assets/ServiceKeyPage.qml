@@ -57,9 +57,14 @@ Page {
                 textStyle.color: Color.create("#969696")
                 text: qsTr("Each of these services needs your own app registration. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.")
             }
-            LinkRow {
+            // The service's page of the guide, in the app the user picks ("Open with").
+            Button {
                 text: qsTr("How to create your key")
-                url: Services.keysGuideUrl(root.service ? root.service.type : "")
+                horizontalAlignment: HorizontalAlignment.Fill
+                topMargin: ui.du(1)
+                onClicked: {
+                    source.findBrowsers(Services.keysGuideUrl(root.service ? root.service.type : ""), true);
+                }
             }
             KeyEntry {
                 id: entry
