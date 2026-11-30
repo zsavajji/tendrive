@@ -483,8 +483,24 @@
         <translation>सेटिंग्स की कुंजी इस्तेमाल करने के लिए क्लाइंट ID खाली छोड़ें।</translation>
     </message>
     <message>
-        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
-        <translation>इस खाते के लिए अलग कुंजी इस्तेमाल करने के लिए (जैसे दूसरे Google खाते के लिए), उसे यहाँ दर्ज करें। सेटिंग्स की कुंजी इस्तेमाल करने के लिए खाली छोड़ें।</translation>
+        <source>Client ID</source>
+        <translation>क्लाइंट ID</translation>
+    </message>
+    <message>
+        <source>Client secret</source>
+        <translation>क्लाइंट सीक्रेट</translation>
+    </message>
+    <message>
+        <source>Redirect URL to register in your app</source>
+        <translation>आपके ऐप में पंजीकृत करने के लिए रीडायरेक्ट URL</translation>
+    </message>
+    <message>
+        <source>Use a different key for this account</source>
+        <translation>इस खाते के लिए अलग कुंजी इस्तेमाल करें</translation>
+    </message>
+    <message>
+        <source>For example a second Google account: each Google account needs its own app.</source>
+        <translation>उदाहरण के लिए दूसरे Google खाते के लिए: हर Google खाते को अपनी ऐप चाहिए।</translation>
     </message>
 </context>
 <context>

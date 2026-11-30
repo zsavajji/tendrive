@@ -53,8 +53,8 @@ Each Google account needs its own Personal app, and Tendrive can give each accou
 1. In the browser, sign in to Google with the **other** account (or use a private window), and do steps 1 and 2
    again with it: you get a second app, in a second project, with its own Client ID and secret.
 2. In Tendrive, **Add service → Google Drive**. Leave the key in Settings as it is: it belongs to your first account.
-3. Fill **Client ID for this account only** and **Client secret for this account only** with the second app's
-   values, then tap **Add**.
+3. Turn on **Use a different key for this account**, fill **Client ID for this account only** and
+   **Client secret for this account only** with the second app's values, then tap **Add**.
 4. Sign in with the second account.
 
 The account's **Details** then say **This account's own key**. To go back to the key in Settings, open the account,

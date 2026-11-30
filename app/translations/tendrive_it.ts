@@ -483,8 +483,24 @@
         <translation>Lascia vuoto il Client ID per usare la chiave delle Impostazioni.</translation>
     </message>
     <message>
-        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
-        <translation>Per usare una chiave diversa per questo account (per esempio un secondo account Google), inseriscila qui. Lascia vuoto per usare la chiave delle Impostazioni.</translation>
+        <source>Client ID</source>
+        <translation>Client ID</translation>
+    </message>
+    <message>
+        <source>Client secret</source>
+        <translation>Client secret</translation>
+    </message>
+    <message>
+        <source>Redirect URL to register in your app</source>
+        <translation>URL di reindirizzamento da registrare nella tua app</translation>
+    </message>
+    <message>
+        <source>Use a different key for this account</source>
+        <translation>Usa una chiave diversa per questo account</translation>
+    </message>
+    <message>
+        <source>For example a second Google account: each Google account needs its own app.</source>
+        <translation>Per esempio per un secondo account Google: ogni account Google ha bisogno della propria app.</translation>
     </message>
 </context>
 <context>

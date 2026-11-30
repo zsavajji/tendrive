@@ -483,8 +483,24 @@
         <translation>Biarkan Client ID kosong untuk memakai kunci dari Pengaturan.</translation>
     </message>
     <message>
-        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
-        <translation>Untuk memakai kunci yang berbeda untuk akun ini (misalnya akun Google kedua), masukkan di sini. Biarkan kosong untuk memakai kunci dari Pengaturan.</translation>
+        <source>Client ID</source>
+        <translation>Client ID</translation>
+    </message>
+    <message>
+        <source>Client secret</source>
+        <translation>Client secret</translation>
+    </message>
+    <message>
+        <source>Redirect URL to register in your app</source>
+        <translation>URL pengalihan yang didaftarkan di aplikasi Anda</translation>
+    </message>
+    <message>
+        <source>Use a different key for this account</source>
+        <translation>Pakai kunci yang berbeda untuk akun ini</translation>
+    </message>
+    <message>
+        <source>For example a second Google account: each Google account needs its own app.</source>
+        <translation>Misalnya untuk akun Google kedua: setiap akun Google memerlukan aplikasinya sendiri.</translation>
     </message>
 </context>
 <context>

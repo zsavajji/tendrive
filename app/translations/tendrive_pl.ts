@@ -483,8 +483,24 @@
         <translation>Zostaw identyfikator klienta pusty, aby użyć klucza z Ustawień.</translation>
     </message>
     <message>
-        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
-        <translation>Aby użyć innego klucza dla tego konta (na przykład dla drugiego konta Google), wpisz go tutaj. Zostaw puste, aby użyć klucza z Ustawień.</translation>
+        <source>Client ID</source>
+        <translation>Identyfikator klienta</translation>
+    </message>
+    <message>
+        <source>Client secret</source>
+        <translation>Sekret klienta</translation>
+    </message>
+    <message>
+        <source>Redirect URL to register in your app</source>
+        <translation>Adres przekierowania do zarejestrowania w aplikacji</translation>
+    </message>
+    <message>
+        <source>Use a different key for this account</source>
+        <translation>Użyj innego klucza dla tego konta</translation>
+    </message>
+    <message>
+        <source>For example a second Google account: each Google account needs its own app.</source>
+        <translation>Na przykład dla drugiego konta Google: każde konto Google potrzebuje własnej aplikacji.</translation>
     </message>
 </context>
 <context>

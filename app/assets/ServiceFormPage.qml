@@ -14,10 +14,13 @@ Page {
     property bool iconKnown: false
     property bool needsKey: false
     property bool keyKnown: false // clients.get has answered (a new OAuth account)
-    property bool ownId: false // the account's own Client ID is filled
+    property string keyId: "" // a new account without a default key: the Client ID typed for it
+    property string keySecret: ""
     property string loadedId: "" // edit mode: the Client ID the account has now
-    // The account's own key fields show in edit mode, and in a new account once the default key exists.
-    property bool ownKeyShown: root.service ? (root.service.oauth && (root.editName != "" || (root.keyKnown && !root.needsKey))) : false
+    // The account's own key fields show in edit mode, and in a new account when its toggle is on (there is a default key).
+    property bool ownKeyShown: root.service ? (root.service.oauth && (root.editName != "" || (root.keyKnown && !root.needsKey && ownKeyToggle.checked))) : false
+    // The sign-in section: the service's fields, or the key of a new OAuth account once clients.get has answered.
+    property bool keySectionShown: root.service ? (!root.service.oauth || root.editName != "" || root.keyKnown) : false
     property variant token: null
     property variant fieldList: []
 
@@ -36,7 +39,7 @@ Page {
         title: root.editName != "" ? qsTr("Save") : qsTr("Add")
         imageSource: root.editName != "" ? "asset:///images/ic_ok.png" : "asset:///images/ic_add.png"
         ActionBar.placement: ActionBarPlacement.Signature
-        enabled: root.valid && !root.busy && (!root.needsKey || root.ownId)
+        enabled: root.valid && !root.busy && (!root.needsKey || root.keyId != "")
         onTriggered: {
             root.submit();
         }
@@ -57,7 +60,6 @@ Page {
         if (root.editName != "") {
             root.load();
         } else if (service.oauth) {
-            keyEntry.serviceType = service.type;
             root.token = Hub.on("clients", root.gotClients);
             root.showClient();
         }
@@ -90,7 +92,7 @@ Page {
         root.needsKey = client.source != "user";
         root.keyKnown = true;
         clientLine.text = root.needsKey ? qsTr("%1 needs your own app key. Create one with the guide below, then enter it here.").arg(root.service.title) : qsTr("Uses your own key");
-        keyEntry.show(client);
+        keyRedirect.text = client.redirect;
     }
 
     // Edit mode: the account's saved details go into the fields; secrets only say they are saved.
@@ -144,7 +146,6 @@ Page {
             }
         }
         root.valid = ok;
-        root.ownId = root.fieldValue("client_id") != "";
     }
 
     // The value of the field with this option name, "" if there is none.
@@ -202,12 +203,31 @@ Page {
         var name = nameField.text;
         var params = {};
         for (var i = 0; i < root.fieldList.length; i++) {
-            var value = root.fieldList[i].value();
-            if (value != "") {
-                params[root.fieldList[i].spec.key] = value;
+            var field = root.fieldList[i];
+            var value = field.value();
+            // The account's own key counts only while its toggle is on: what was typed before is not sent.
+            if (value != "" && (!field.spec.ownKey || root.ownKeyShown)) {
+                params[field.spec.key] = value;
             }
         }
         root.busy = true;
+        if (!root.needsKey) {
+            root.create(name, params);
+            return;
+        }
+        // No default key yet: what was typed in the key inputs is saved as the service's default key first.
+        Hub.call({ cmd: "clients.set", type: root.service.type, id: root.keyId, secret: root.keySecret }, function (ok, result, code, message) {
+            if (!ok) {
+                root.busy = false;
+                Hub.ops.say(Errors.errorText(code, message));
+                return;
+            }
+            Hub.emit("clients", result.clients); // Settings, if it is under this page, refreshes its list
+            root.create(name, params);
+        });
+    }
+
+    function create(name, params) {
         var request = { cmd: "remote.create", name: name, type: root.service.type, params: params };
         if (root.hasAdvanced() && advancedFlag.checked) {
             request.advanced = true;
@@ -230,6 +250,7 @@ Page {
             Label {
                 text: qsTr("Name in the File Manager")
                 textStyle.base: SystemDefaults.TextStyles.SmallText
+                textStyle.fontSize: FontSize.Medium
                 textStyle.color: Color.create("#969696")
                 bottomMargin: 0
             }
@@ -245,26 +266,160 @@ Page {
                 id: nameError
                 multiline: true
                 textStyle.base: SystemDefaults.TextStyles.SmallText
+                textStyle.fontSize: FontSize.Medium
                 textStyle.color: Color.create("#D60000")
             }
-            Label {
-                visible: root.ownKeyShown
-                multiline: true
-                topMargin: ui.du(2)
-                textStyle.base: SystemDefaults.TextStyles.SmallText
-                textStyle.color: Color.create("#969696")
-                text: root.editName != "" ? qsTr("Leave the Client ID empty to use the key from Settings.") : qsTr("To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.")
+            Divider {
+                visible: root.keySectionShown
+                topMargin: ui.du(1)
+                bottomMargin: ui.du(1)
+            }
+            // The service's fields, or the sign-in key of an OAuth account.
+            Container {
+                visible: root.keySectionShown
+                Label {
+                    visible: root.editName != ""
+                    multiline: true
+                    textStyle.base: SystemDefaults.TextStyles.SmallText
+                    textStyle.fontSize: FontSize.Medium
+                    textStyle.color: Color.create("#969696")
+                    text: qsTr("Leave the Client ID empty to use the key from Settings.")
+                }
+                Label {
+                    id: clientLine
+                    visible: text != ""
+                    multiline: true
+                    textStyle.base: SystemDefaults.TextStyles.SmallText
+                    textStyle.fontSize: FontSize.Medium
+                    textStyle.color: Color.create("#969696")
+                }
+                LinkRow {
+                    text: qsTr("How to create your key")
+                    url: Services.keysGuideUrl(root.service ? root.service.type : "")
+                    visible: root.needsKey
+                }
+                // No default key yet: the key to save as the service's default.
+                Container {
+                    visible: root.needsKey
+                    Label {
+                        text: qsTr("Client ID")
+                        topMargin: ui.du(1)
+                        textStyle.base: SystemDefaults.TextStyles.SmallText
+                        textStyle.fontSize: FontSize.Medium
+                        textStyle.color: Color.create("#969696")
+                        bottomMargin: 0
+                    }
+                    TextField {
+                        id: keyIdField
+                        input.flags: TextInputFlag.AutoCapitalizationOff | TextInputFlag.AutoCorrectionOff | TextInputFlag.SpellCheckOff | TextInputFlag.PredictionOff
+                        onTextChanging: {
+                            root.keyId = text.replace(/^\s+|\s+$/g, "");
+                        }
+                    }
+                    Label {
+                        text: qsTr("Client secret")
+                        textStyle.base: SystemDefaults.TextStyles.SmallText
+                        textStyle.fontSize: FontSize.Medium
+                        textStyle.color: Color.create("#969696")
+                        bottomMargin: 0
+                    }
+                    TextField {
+                        id: keySecretField
+                        inputMode: TextFieldInputMode.Password
+                        input.flags: TextInputFlag.AutoCapitalizationOff | TextInputFlag.AutoCorrectionOff | TextInputFlag.SpellCheckOff | TextInputFlag.PredictionOff
+                        onTextChanging: {
+                            root.keySecret = text;
+                        }
+                    }
+                    Label {
+                        text: qsTr("Redirect URL to register in your app")
+                        textStyle.base: SystemDefaults.TextStyles.SmallText
+                        textStyle.fontSize: FontSize.Medium
+                        textStyle.color: Color.create("#969696")
+                        bottomMargin: 0
+                    }
+                    TextArea {
+                        id: keyRedirect
+                        editable: false
+                        backgroundVisible: false
+                        topMargin: 0
+                    }
+                }
+                // A default key exists: a different key for this account only if the user asks.
+                Container {
+                    visible: root.keyKnown && !root.needsKey && root.editName == ""
+                    topMargin: ui.du(1)
+                    layout: StackLayout {
+                        orientation: LayoutOrientation.LeftToRight
+                    }
+                    Label {
+                        text: qsTr("Use a different key for this account")
+                        multiline: true
+                        verticalAlignment: VerticalAlignment.Center
+                        layoutProperties: StackLayoutProperties {
+                            spaceQuota: 1
+                        }
+                    }
+                    ToggleButton {
+                        id: ownKeyToggle
+                        verticalAlignment: VerticalAlignment.Center
+                    }
+                }
+                Label {
+                    visible: root.ownKeyShown && root.editName == ""
+                    multiline: true
+                    textStyle.base: SystemDefaults.TextStyles.SmallText
+                    textStyle.fontSize: FontSize.Medium
+                    textStyle.color: Color.create("#969696")
+                    text: qsTr("For example a second Google account: each Google account needs its own app.")
+                }
+                Container {
+                    id: fields
+                    visible: root.service && root.service.oauth ? root.ownKeyShown : true
+                }
+            }
+            Divider {
+                visible: root.hasAdvanced()
+                topMargin: ui.du(1)
+                bottomMargin: ui.du(1)
             }
             Container {
-                id: fields
-                visible: root.service && root.service.oauth ? root.ownKeyShown : true
+                visible: root.hasAdvanced()
+                layout: StackLayout {
+                    orientation: LayoutOrientation.LeftToRight
+                }
+                Label {
+                    text: qsTr("Advanced setup")
+                    multiline: true
+                    verticalAlignment: VerticalAlignment.Center
+                    layoutProperties: StackLayoutProperties {
+                        spaceQuota: 1
+                    }
+                }
+                ToggleButton {
+                    id: advancedFlag
+                    verticalAlignment: VerticalAlignment.Center
+                }
+            }
+            Label {
+                visible: root.hasAdvanced()
+                multiline: true
+                textStyle.base: SystemDefaults.TextStyles.SmallText
+                textStyle.fontSize: FontSize.Medium
+                textStyle.color: Color.create("#969696")
+                text: root.service && root.service.type == "drive" ? qsTr("Lets you pick a Shared Drive instead of My Drive.") : qsTr("Lets you pick a SharePoint site or another drive.")
+            }
+            Divider {
+                visible: root.editName != ""
+                topMargin: ui.du(1)
+                bottomMargin: ui.du(1)
             }
             Container {
                 visible: root.editName != ""
-                topMargin: ui.du(2)
                 Label {
                     text: qsTr("Icon in the File Manager")
                     textStyle.base: SystemDefaults.TextStyles.SmallText
+                    textStyle.fontSize: FontSize.Medium
                     textStyle.color: Color.create("#969696")
                     bottomMargin: 0
                 }
@@ -287,59 +442,23 @@ Page {
                 Label {
                     multiline: true
                     textStyle.base: SystemDefaults.TextStyles.SmallText
+                    textStyle.fontSize: FontSize.Medium
                     textStyle.color: Color.create("#969696")
                     text: qsTr("The BlackBerry default comes back when the File Manager's cloud service next restarts.")
                 }
             }
+            Divider {
+                visible: root.service ? root.service.oauth && root.editName == "" : false
+                topMargin: ui.du(1)
+                bottomMargin: ui.du(1)
+            }
             Label {
                 visible: root.service ? root.service.oauth && root.editName == "" : false
                 multiline: true
-                topMargin: ui.du(2)
                 textStyle.base: SystemDefaults.TextStyles.SmallText
+                textStyle.fontSize: FontSize.Medium
                 textStyle.color: Color.create("#969696")
                 text: qsTr("You will sign in to the service on the next page.")
-            }
-            Container {
-                visible: root.hasAdvanced()
-                topMargin: ui.du(2)
-                layout: StackLayout {
-                    orientation: LayoutOrientation.LeftToRight
-                }
-                Label {
-                    text: qsTr("Advanced setup")
-                    multiline: true
-                    verticalAlignment: VerticalAlignment.Center
-                    layoutProperties: StackLayoutProperties {
-                        spaceQuota: 1
-                    }
-                }
-                ToggleButton {
-                    id: advancedFlag
-                    verticalAlignment: VerticalAlignment.Center
-                }
-            }
-            Label {
-                visible: root.hasAdvanced()
-                multiline: true
-                textStyle.base: SystemDefaults.TextStyles.SmallText
-                textStyle.color: Color.create("#969696")
-                text: root.service && root.service.type == "drive" ? qsTr("Lets you pick a Shared Drive instead of My Drive.") : qsTr("Lets you pick a SharePoint site or another drive.")
-            }
-            Label {
-                id: clientLine
-                visible: text != ""
-                multiline: true
-                textStyle.base: SystemDefaults.TextStyles.SmallText
-                textStyle.color: Color.create("#969696")
-            }
-            LinkRow {
-                text: qsTr("How to create your key")
-                url: Services.keysGuideUrl(root.service ? root.service.type : "")
-                visible: root.needsKey
-            }
-            KeyEntry {
-                id: keyEntry
-                visible: root.needsKey
             }
             ActivityIndicator {
                 running: root.busy

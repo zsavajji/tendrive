@@ -77,6 +77,7 @@ Container {
     Label {
         text: root.spec && root.spec.kind != "switch" && root.spec.kind != "choice" ? root.spec.label : ""
         textStyle.base: SystemDefaults.TextStyles.SmallText
+        textStyle.fontSize: FontSize.Medium
         textStyle.color: Color.create("#969696")
         bottomMargin: 0
     }
@@ -136,12 +137,14 @@ Container {
             text: qsTr("A key is saved")
             visible: root.saved && root.filePath == ""
             textStyle.base: SystemDefaults.TextStyles.SmallText
+            textStyle.fontSize: FontSize.Medium
         }
         Label {
             text: root.filePath
             visible: root.filePath != ""
             multiline: true
             textStyle.base: SystemDefaults.TextStyles.SmallText
+            textStyle.fontSize: FontSize.Medium
         }
     }
     attachedObjects: [

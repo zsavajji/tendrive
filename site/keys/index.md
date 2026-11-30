@@ -30,8 +30,8 @@ MEGA, WebDAV, FTP, SFTP and S3 need no key: they sign in with their own user nam
    **Uses your own key**. Tap **Add**. A browser opens on the service's sign-in page: sign in and allow access. When
    the page says **Signed in**, go back to Tendrive. The account appears in the list and in the File Manager.
 
-If you add a service that has no key yet, the form shows the Client ID and Client secret fields itself: fill them
-there, tap **Save**, then **Add**.
+If you add a service that has no key yet, the form asks for the Client ID and Client secret itself: fill them and
+tap **Add**. Tendrive keeps them as the service's key, as if you had saved them in **Settings → OAuth keys**.
 
 ## Getting the keys onto the phone
 
@@ -51,8 +51,9 @@ the key; accounts keep working, but the next **Sign in again** needs a key.
 ## A key for one account only
 
 An account can also have a key of its own, for example a second Google account (each Google account needs its own
-app). When you add the account, fill **Client ID for this account only** and **Client secret for this account
-only**; on an existing account, use **Edit**, then **Sign in again**. Its **Details** say
+app). When you add the account, turn on **Use a different key for this account** and fill
+**Client ID for this account only** and **Client secret for this account only**; on an existing account, use
+**Edit**, then **Sign in again**. Its **Details** say
 **This account's own key**. Empty that Client ID to go back to the key in Settings.
 
 ## When the sign-in fails

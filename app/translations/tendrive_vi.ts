@@ -483,8 +483,24 @@
         <translation>Để trống Client ID để dùng khóa trong Cài đặt.</translation>
     </message>
     <message>
-        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
-        <translation>Để dùng một khóa khác cho tài khoản này (ví dụ tài khoản Google thứ hai), hãy nhập vào đây. Để trống để dùng khóa trong Cài đặt.</translation>
+        <source>Client ID</source>
+        <translation>Client ID</translation>
+    </message>
+    <message>
+        <source>Client secret</source>
+        <translation>Client secret</translation>
+    </message>
+    <message>
+        <source>Redirect URL to register in your app</source>
+        <translation>URL chuyển hướng cần đăng ký trong ứng dụng của bạn</translation>
+    </message>
+    <message>
+        <source>Use a different key for this account</source>
+        <translation>Dùng khóa khác cho tài khoản này</translation>
+    </message>
+    <message>
+        <source>For example a second Google account: each Google account needs its own app.</source>
+        <translation>Ví dụ cho tài khoản Google thứ hai: mỗi tài khoản Google cần ứng dụng riêng.</translation>
     </message>
 </context>
 <context>

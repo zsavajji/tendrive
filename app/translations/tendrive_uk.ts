@@ -483,8 +483,24 @@
         <translation>Залиште Client ID порожнім, щоб використовувати ключ із Налаштувань.</translation>
     </message>
     <message>
-        <source>To use a different key for this account (for example a second Google account), enter it here. Leave empty to use the key from Settings.</source>
-        <translation>Щоб використовувати для цього облікового запису інший ключ (наприклад, для другого облікового запису Google), введіть його тут. Залиште порожнім, щоб використовувати ключ із Налаштувань.</translation>
+        <source>Client ID</source>
+        <translation>Client ID</translation>
+    </message>
+    <message>
+        <source>Client secret</source>
+        <translation>Client secret</translation>
+    </message>
+    <message>
+        <source>Redirect URL to register in your app</source>
+        <translation>URL переспрямування для реєстрації у вашому застосунку</translation>
+    </message>
+    <message>
+        <source>Use a different key for this account</source>
+        <translation>Використати інший ключ для цього облікового запису</translation>
+    </message>
+    <message>
+        <source>For example a second Google account: each Google account needs its own app.</source>
+        <translation>Наприклад, для другого облікового запису Google: кожному обліковому запису Google потрібен власний застосунок.</translation>
     </message>
 </context>
 <context>
