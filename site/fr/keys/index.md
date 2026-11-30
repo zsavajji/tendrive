@@ -36,8 +36,9 @@ de passe, ou un fichier de clé.
    service : connectez-vous et autorisez l'accès. Quand la page indique **Signed in**, revenez dans Tendrive. Le
    compte apparaît dans la liste et dans le Gestionnaire de fichiers.
 
-Si vous ajoutez un service qui n'a pas encore de clé, le formulaire affiche lui-même les champs Identifiant client et
-Secret client : remplissez-les là, touchez **Enregistrer**, puis **Ajouter**.
+Si vous ajoutez un service qui n'a pas encore de clé, le formulaire demande lui-même l'identifiant client et le secret
+client : remplissez-les et touchez **Ajouter**. Tendrive les garde comme clé du service, comme si vous les aviez
+enregistrés dans **Réglages → Clés OAuth**.
 
 ## Mettre les clés sur le téléphone
 
@@ -58,8 +59,8 @@ nouvelle clé. **Effacer** retire la clé ; les comptes continuent de fonctionne
 ## Une clé pour un seul compte
 
 Un compte peut aussi avoir sa propre clé, par exemple un deuxième compte Google (chaque compte Google a besoin de
-sa propre application). Quand vous ajoutez le compte, remplissez **Identifiant client pour ce compte seulement** et
-**Secret client pour ce compte seulement** ; sur un compte existant, utilisez **Modifier**, puis **Se reconnecter**.
+sa propre application). Quand vous ajoutez le compte, activez **Utiliser une autre clé pour ce compte** et remplissez
+**Identifiant client pour ce compte seulement** et **Secret client pour ce compte seulement** ; sur un compte existant, utilisez **Modifier**, puis **Se reconnecter**.
 Ses **Détails** indiquent **Clé propre à ce compte**. Videz cet identifiant client pour revenir à la clé des
 Réglages.
 

@@ -55,8 +55,8 @@ sendiri.
    dengannya: Anda mendapat aplikasi kedua, di proyek kedua, dengan Client ID dan secret sendiri.
 2. Di Tendrive, pilih **Tambah layanan → Google Drive**. Biarkan kunci di Pengaturan apa adanya: kunci itu milik akun
    pertama Anda.
-3. Isi **Client ID khusus akun ini** dan **Client secret khusus akun ini** dengan nilai aplikasi kedua, lalu ketuk
-   **Tambah**.
+3. Aktifkan **Pakai kunci yang berbeda untuk akun ini**, isi **Client ID khusus akun ini** dan
+   **Client secret khusus akun ini** dengan nilai aplikasi kedua, lalu ketuk **Tambah**.
 4. Masuk dengan akun kedua.
 
 **Detail** akun itu kemudian bertuliskan **Kunci milik akun ini**. Untuk kembali ke kunci di Pengaturan, buka akun,

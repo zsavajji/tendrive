@@ -34,8 +34,9 @@ di chiave.
    consenti l'accesso. Quando la pagina dice **Signed in**, torna a Tendrive. L'account compare nell'elenco e in
    File Manager.
 
-Se aggiungi un servizio che non ha ancora una chiave, il modulo mostra da sé i campi Client ID e Client secret:
-compilali lì, tocca **Salva**, poi **Aggiungi**.
+Se aggiungi un servizio che non ha ancora una chiave, il modulo chiede da sé il Client ID e il Client secret:
+compilali e tocca **Aggiungi**. Tendrive li tiene come chiave del servizio, come se li avessi salvati in
+**Impostazioni → Chiavi OAuth**.
 
 ## Portare le chiavi sul telefono
 
@@ -56,8 +57,8 @@ chiave.
 ## Una chiave per un solo account
 
 Un account può avere anche una chiave sua, per esempio un secondo account Google (ogni account Google ha bisogno
-di una propria app). Quando aggiungi l'account, compila **Client ID solo per questo account** e
-**Client secret solo per questo account**; su un account esistente usa **Modifica**, poi **Accedi di nuovo**. I suoi
+di una propria app). Quando aggiungi l'account, attiva **Usa una chiave diversa per questo account** e compila
+**Client ID solo per questo account** e **Client secret solo per questo account**; su un account esistente usa **Modifica**, poi **Accedi di nuovo**. I suoi
 **Dettagli** dicono **La chiave di questo account**. Svuota quel Client ID per tornare alla chiave nelle Impostazioni.
 
 ## Quando l'accesso non riesce

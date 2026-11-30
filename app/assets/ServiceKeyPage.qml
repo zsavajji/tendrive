@@ -53,6 +53,7 @@ Page {
             Label {
                 multiline: true
                 textStyle.base: SystemDefaults.TextStyles.SmallText
+                textStyle.fontSize: FontSize.Medium
                 textStyle.color: Color.create("#969696")
                 text: qsTr("Each of these services needs your own app registration. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.")
             }

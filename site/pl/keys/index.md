@@ -33,8 +33,9 @@ MEGA, WebDAV, FTP, SFTP i S3 nie potrzebują klucza: logują się własną nazw�
    zaloguj się i zezwól na dostęp. Gdy strona pokaże **Signed in**, wróć do Tendrive. Konto pojawi się na liście i
    w File Manager.
 
-Jeśli dodajesz usługę, która nie ma jeszcze klucza, formularz sam pokaże pola identyfikatora klienta i sekretu
-klienta: wypełnij je tam, dotknij **Zapisz**, potem **Dodaj**.
+Jeśli dodajesz usługę, która nie ma jeszcze klucza, formularz sam poprosi o identyfikator klienta i sekret klienta:
+wypełnij je i dotknij **Dodaj**. Tendrive zachowa je jako klucz usługi, tak jakbyś zapisał je w
+**Ustawienia → Klucze OAuth**.
 
 ## Jak przenieść klucze na telefon
 
@@ -54,8 +55,8 @@ potem otwórz każde konto, które go używa, i wybierz **Zaloguj się ponownie*
 ## Klucz tylko dla jednego konta
 
 Konto może też mieć własny klucz, na przykład drugie konto Google (każde konto Google potrzebuje własnej
-aplikacji). Gdy dodajesz konto, wypełnij **Identyfikator klienta tylko dla tego konta** i
-**Sekret klienta tylko dla tego konta**; przy istniejącym koncie użyj **Edytuj**, potem **Zaloguj się ponownie**.
+aplikacji). Gdy dodajesz konto, włącz **Użyj innego klucza dla tego konta** i wypełnij
+**Identyfikator klienta tylko dla tego konta** i **Sekret klienta tylko dla tego konta**; przy istniejącym koncie użyj **Edytuj**, potem **Zaloguj się ponownie**.
 Jego **Szczegóły** mówią **Własny klucz tego konta**. Opróżnij ten identyfikator klienta, aby wrócić do klucza
 z Ustawień.
 

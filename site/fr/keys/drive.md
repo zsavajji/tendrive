@@ -60,8 +60,8 @@ clé.
    identifiant client et son propre secret.
 2. Dans Tendrive, **Ajouter un service → Google Drive**. Laissez la clé des Réglages telle quelle : elle appartient
    à votre premier compte.
-3. Remplissez **Identifiant client pour ce compte seulement** et **Secret client pour ce compte seulement** avec les
-   valeurs de la deuxième application, puis touchez **Ajouter**.
+3. Activez **Utiliser une autre clé pour ce compte**, remplissez **Identifiant client pour ce compte seulement** et
+   **Secret client pour ce compte seulement** avec les valeurs de la deuxième application, puis touchez **Ajouter**.
 4. Connectez-vous avec le deuxième compte.
 
 Les **Détails** du compte indiquent alors **Clé propre à ce compte**. Pour revenir à la clé des Réglages, ouvrez le

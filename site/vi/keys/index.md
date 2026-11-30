@@ -31,8 +31,8 @@ MEGA, WebDAV, FTP, SFTP và S3 không cần khóa: chúng đăng nhập bằng t
    truy cập. Khi trang ghi **Signed in**, quay lại Tendrive. Tài khoản xuất hiện trong danh sách và trong
    File Manager.
 
-Nếu bạn thêm một dịch vụ chưa có khóa, biểu mẫu tự hiện các ô Client ID và Client secret: điền vào đó, chạm
-**Lưu**, rồi **Thêm**.
+Nếu bạn thêm một dịch vụ chưa có khóa, biểu mẫu tự hỏi Client ID và Client secret: điền vào rồi chạm **Thêm**.
+Tendrive giữ chúng làm khóa của dịch vụ, như thể bạn đã lưu chúng trong **Cài đặt → Khóa OAuth**.
 
 ## Đưa khóa vào điện thoại
 
@@ -52,7 +52,8 @@ tài khoản vẫn hoạt động, nhưng lần **Đăng nhập lại** tiếp t
 ## Khóa chỉ cho một tài khoản
 
 Một tài khoản cũng có thể có khóa riêng, ví dụ tài khoản Google thứ hai (mỗi tài khoản Google cần ứng dụng
-riêng). Khi thêm tài khoản, điền **Client ID chỉ cho tài khoản này** và **Client secret chỉ cho tài khoản này**; với
+riêng). Khi thêm tài khoản, bật **Dùng khóa khác cho tài khoản này** rồi điền **Client ID chỉ cho tài khoản này** và
+**Client secret chỉ cho tài khoản này**; với
 tài khoản đã có, dùng **Sửa**, rồi **Đăng nhập lại**. **Chi tiết** của nó ghi **Khóa riêng của tài khoản này**.
 Xóa trống Client ID đó để quay lại khóa trong Cài đặt.
 

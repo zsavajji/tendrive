@@ -54,8 +54,8 @@ Mỗi tài khoản Google cần ứng dụng Personal riêng của nó, và Tend
    với tài khoản đó: bạn có ứng dụng thứ hai, trong dự án thứ hai, với Client ID và secret riêng.
 2. Trong Tendrive, chọn **Thêm dịch vụ → Google Drive**. Giữ nguyên khóa trong Cài đặt: nó thuộc về tài khoản đầu
    tiên của bạn.
-3. Điền **Client ID chỉ cho tài khoản này** và **Client secret chỉ cho tài khoản này** bằng giá trị của ứng dụng thứ
-   hai, rồi chạm **Thêm**.
+3. Bật **Dùng khóa khác cho tài khoản này**, điền **Client ID chỉ cho tài khoản này** và
+   **Client secret chỉ cho tài khoản này** bằng giá trị của ứng dụng thứ hai, rồi chạm **Thêm**.
 4. Đăng nhập bằng tài khoản thứ hai.
 
 **Chi tiết** của tài khoản khi đó ghi **Khóa riêng của tài khoản này**. Để quay lại khóa trong Cài đặt, mở tài

@@ -56,8 +56,8 @@ Każde konto Google potrzebuje własnej aplikacji Personal, a Tendrive może da�
    kroki 1 i 2: dostaniesz drugą aplikację, w drugim projekcie, z własnym identyfikatorem klienta i sekretem.
 2. W Tendrive wybierz **Dodaj usługę → Google Drive**. Klucza w Ustawieniach nie zmieniaj: należy do Twojego
    pierwszego konta.
-3. Wypełnij **Identyfikator klienta tylko dla tego konta** i **Sekret klienta tylko dla tego konta** wartościami
-   drugiej aplikacji, potem dotknij **Dodaj**.
+3. Włącz **Użyj innego klucza dla tego konta**, wypełnij **Identyfikator klienta tylko dla tego konta** i
+   **Sekret klienta tylko dla tego konta** wartościami drugiej aplikacji, potem dotknij **Dodaj**.
 4. Zaloguj się drugim kontem.
 
 W **Szczegółach** konta zobaczysz wtedy napis **Własny klucz tego konta**. Aby wrócić do klucza z Ustawień, otwórz

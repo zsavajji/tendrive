@@ -55,8 +55,8 @@ Ogni account Google ha bisogno della propria app Personal, e Tendrive può dare 
    1 e 2: ottieni una seconda app, in un secondo progetto, con il proprio Client ID e il proprio secret.
 2. In Tendrive, **Aggiungi servizio → Google Drive**. Lascia com'è la chiave nelle Impostazioni: appartiene al tuo
    primo account.
-3. Compila **Client ID solo per questo account** e **Client secret solo per questo account** con i valori della
-   seconda app, poi tocca **Aggiungi**.
+3. Attiva **Usa una chiave diversa per questo account**, compila **Client ID solo per questo account** e
+   **Client secret solo per questo account** con i valori della seconda app, poi tocca **Aggiungi**.
 4. Accedi con il secondo account.
 
 I **Dettagli** dell'account dicono allora **La chiave di questo account**. Per tornare alla chiave nelle

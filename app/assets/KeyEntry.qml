@@ -47,12 +47,14 @@ Container {
     Label {
         id: sourceLabel
         textStyle.base: SystemDefaults.TextStyles.SmallText
+        textStyle.fontSize: FontSize.Medium
         textStyle.color: Color.create("#969696")
     }
     Label {
         text: qsTr("Client ID")
         topMargin: ui.du(1)
         textStyle.base: SystemDefaults.TextStyles.SmallText
+        textStyle.fontSize: FontSize.Medium
         textStyle.color: Color.create("#969696")
         bottomMargin: 0
     }
@@ -66,6 +68,7 @@ Container {
     Label {
         text: qsTr("Client secret")
         textStyle.base: SystemDefaults.TextStyles.SmallText
+        textStyle.fontSize: FontSize.Medium
         textStyle.color: Color.create("#969696")
         bottomMargin: 0
     }
@@ -81,6 +84,7 @@ Container {
     Label {
         text: qsTr("Redirect URL to register in your app")
         textStyle.base: SystemDefaults.TextStyles.SmallText
+        textStyle.fontSize: FontSize.Medium
         textStyle.color: Color.create("#969696")
         bottomMargin: 0
     }

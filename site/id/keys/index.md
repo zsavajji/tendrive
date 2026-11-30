@@ -33,8 +33,9 @@ berkas kunci.
    **Memakai kunci Anda sendiri**. Ketuk **Tambah**. Browser membuka halaman masuk layanan: masuklah dan izinkan
    akses. Saat halaman bertuliskan **Signed in**, kembali ke Tendrive. Akun muncul di daftar dan di File Manager.
 
-Jika Anda menambah layanan yang belum punya kunci, formulir sendiri menampilkan kolom Client ID dan Client secret:
-isi di sana, ketuk **Simpan**, lalu **Tambah**.
+Jika Anda menambah layanan yang belum punya kunci, formulir sendiri meminta Client ID dan Client secret: isi
+keduanya lalu ketuk **Tambah**. Tendrive menyimpannya sebagai kunci layanan, seolah-olah Anda menyimpannya di
+**Pengaturan → Kunci OAuth**.
 
 ## Memindahkan kunci ke ponsel
 
@@ -54,7 +55,8 @@ membuang kunci; akun tetap berfungsi, tetapi **Masuk lagi** berikutnya memerluka
 ## Kunci untuk satu akun saja
 
 Sebuah akun juga dapat memiliki kunci sendiri, misalnya akun Google kedua (setiap akun Google memerlukan
-aplikasinya sendiri). Saat menambahkan akun, isi **Client ID khusus akun ini** dan **Client secret khusus akun ini**;
+aplikasinya sendiri). Saat menambahkan akun, aktifkan **Pakai kunci yang berbeda untuk akun ini** lalu isi **Client ID khusus akun ini**
+dan **Client secret khusus akun ini**;
 pada akun yang sudah ada, pakai **Ubah**, lalu **Masuk lagi**. **Detail**-nya bertuliskan **Kunci milik akun ini**.
 Kosongkan Client ID itu untuk kembali ke kunci di Pengaturan.
 
