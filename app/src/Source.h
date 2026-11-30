@@ -50,8 +50,9 @@ public:
     Q_INVOKABLE void measureCache(const QString &name);
     // Hands an http(s) address to the phone's browser.
     Q_INVOKABLE void openBrowser(const QString &url);
-    // Asks which apps open an http(s) address; the answer is browsersFound.
-    Q_INVOKABLE void findBrowsers(const QString &url);
+    // Asks which apps open an http(s) address; the answer is browsersFound. For a sign-in (withSystem false) the
+    // phone's own Browser is left out when another app can open it; a plain link (withSystem true) keeps it.
+    Q_INVOKABLE void findBrowsers(const QString &url, bool withSystem = false);
     // Hands an http(s) address to the given target (a browsersFound key) and remembers the choice.
     Q_INVOKABLE void openWith(const QString &target, const QString &url);
     // The target last given to openWith, or an empty string.

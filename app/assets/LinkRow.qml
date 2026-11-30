@@ -1,7 +1,7 @@
 import bb.cascades 1.4
 
-// A row that opens a web address (About's links): the text in the primary colour, lit
-// while pressed. It opens in the browser last picked for a sign-in, else the phone's own.
+// A row that opens a web address (About's links, the guide): the text in the primary colour, lit
+// while pressed. The user picks the app that opens it (main.qml's "Open with", the last choice selected).
 Container {
     id: row
     property string text
@@ -21,12 +21,7 @@ Container {
     }
     gestureHandlers: TapHandler {
         onTapped: {
-            var browser = source.lastBrowser();
-            if (browser != "") {
-                source.openWith(browser, row.url);
-            } else {
-                source.openBrowser(row.url);
-            }
+            source.findBrowsers(row.url, true);
         }
     }
     onTouch: {

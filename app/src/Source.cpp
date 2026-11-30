@@ -254,7 +254,7 @@ void Source::invokeOpen(const QString &target, const QString &url)
 
 // The apps that take bb.action.OPEN for this address (the phone's Browser, and whatever else registered
 // for http: other browsers, Android apps). The URI alone selects them; the MIME type is inferred from it.
-void Source::findBrowsers(const QString &url)
+void Source::findBrowsers(const QString &url, bool withSystem)
 {
     bb::system::InvokeQueryTargetsRequest request;
     request.setAction("bb.action.OPEN");
@@ -268,6 +268,7 @@ void Source::findBrowsers(const QString &url)
     }
     answer->setParent(this);
     answer->setProperty("url", url);
+    answer->setProperty("withSystem", withSystem);
     connect(answer, SIGNAL(finished()), this, SLOT(browsersReplied()));
 }
 
@@ -292,7 +293,7 @@ void Source::browsersReplied()
             }
         }
         // The phone's own Browser is too old for the sign-ins: it is offered only when nothing else is.
-        if (found.size() > 1) {
+        if (found.size() > 1 && !answer->property("withSystem").toBool()) {
             for (int i = 0; i < found.size(); ++i) {
                 if (found.at(i).toMap().value("key").toString() == "sys.browser") {
                     found.removeAt(i);

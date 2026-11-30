@@ -33,18 +33,12 @@ NavigationPane {
             }
         }
         actions: [
-            // The guide on GitHub Pages (site/), in the phone's language; the browser as LinkRow picks it.
+            // The guide on GitHub Pages (site/), in the phone's language, in the app the user picks (as LinkRow).
             ActionItem {
                 title: qsTr("Guide")
                 imageSource: "asset:///images/ic_browser.png"
                 onTriggered: {
-                    var url = Services.guideUrl("introduction");
-                    var browser = source.lastBrowser();
-                    if (browser != "") {
-                        source.openWith(browser, url);
-                    } else {
-                        source.openBrowser(url);
-                    }
+                    source.findBrowsers(Services.guideUrl("introduction"), true);
                 }
             },
             ActionItem {
@@ -68,8 +62,9 @@ NavigationPane {
         Hub.emit("cache", { name: name, bytes: bytes });
     }
 
-    // The answer to source.findBrowsers (asked by the sign-in page): kept here, not on the page, because the page
-    // may be gone by now and this object lives on. None: the phone's Browser; one: it; several: ask.
+    // The answer to source.findBrowsers (asked by the sign-in page, a link or the Guide menu): kept here, not on the
+    // page, because the page may be gone by now and this object lives on. None: the phone's Browser; one: it;
+    // several: ask, the last choice selected.
     function offerBrowsers(targets, url) {
         if (targets.length == 0) {
             source.openBrowser(url);

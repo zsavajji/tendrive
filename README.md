@@ -18,6 +18,11 @@
   <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
+<p align="center">
+  <a href="https://zsavajji.github.io/tendrive/"><b>Guide</b></a> ·
+  <a href="https://zsavajji.github.io/tendrive/keys/">Service setup</a>
+</p>
+
 ---
 
 Tendrive puts Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP and S3
@@ -30,6 +35,13 @@ can use your cloud.
 > Tendrive is an independent project. It is not affiliated with or endorsed by Google, Microsoft,
 > Dropbox, Box, Yandex, MEGA or BlackBerry. It needs a **rooted** phone: registering File Manager
 > sources writes system objects only root may write. Use it at your own risk.
+
+## Guide
+
+**[zsavajji.github.io/tendrive](https://zsavajji.github.io/tendrive/)**: what Tendrive is, and how to set up
+each service, with step-by-step pages for creating your own sign-in keys for Google Drive, OneDrive, Dropbox, Box
+and Yandex Disk. In English, Italian, French, Polish, Russian, Ukrainian, Vietnamese, Hindi and Indonesian; the
+app's **Guide** menu opens it in the phone's language. Its source is in [`site/`](site/) (VitePress).
 
 ## Features
 
@@ -94,7 +106,8 @@ when it starts, so Tendrive offers to restart it after you add or rename an acco
 - The `headless-mem` addon, which raises BB10's 30 MB memory cap for background services to 128 MB.
   Tendrive offers to install it from the About page
 - A modern browser on the phone for OAuth sign-ins: Google refuses the built-in one
-- For OAuth services, your own client keys (swipe down → Settings → OAuth keys). Each service's page
+- For OAuth services, your own client keys (swipe down → Settings → OAuth keys), created as the
+  [Service setup](https://zsavajji.github.io/tendrive/keys/) guide shows. Each service's page in the app
   shows the redirect URL to register with the provider
 
 ## Building
