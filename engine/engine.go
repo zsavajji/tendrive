@@ -99,8 +99,9 @@ type engine struct {
 	memMB        int
 	srv          *Server
 	vault        *vault
-	iconRoot     string // the folder of the app's public icons (icons.go)
-	recordsDir   string // the File Manager's source records (ppsRemote; a temp folder in tests)
+	iconRoot     string            // the folder of the app's public icons (icons.go)
+	recordsDir   string            // the File Manager's source records (ppsRemote; a temp folder in tests)
+	iconErrs     map[string]string // the last icon write error per account, logged once (icons.go; under mu)
 
 	iconMu    sync.Mutex
 	iconWatch map[string]bool // the accounts whose record has a watcher (icons_qnx.go)

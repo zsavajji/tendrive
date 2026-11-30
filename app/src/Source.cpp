@@ -304,6 +304,10 @@ void Source::browsersReplied()
     } else {
         qWarning("browsers: failed, %d %d", int(answer->error()), answer->errorCode());
     }
+    QStringList keys;
+    foreach (const QVariant &item, found)
+        keys << item.toMap().value("key").toString();
+    qDebug("browsers: %s", qPrintable(keys.join(", ")));
     emit browsersFound(found, answer->property("url").toString());
     answer->deleteLater();
 }
@@ -411,7 +415,7 @@ void Source::maybeSync(bool forced)
         script += "if [ -e " + s + " ] && [ ! -L " + s + " ]; then echo \"taken " + entry.name + "\"\n"
             "elif [ -e " + r + " ] && ! grep -q \"app_name::sys.cfs.webdav.todtm\" " + r + "; then echo \"taken "
             + entry.name + "\"\n"
-            "elif [ -L " + s + " ] && [ -e " + r + " ]; then echo \"have " + entry.name + "\"; fi\n";
+            "elif [ -L " + s + " ] && [ -e " + r + " ]; then chmod 666 " + r + "; echo \"have " + entry.name + "\"; fi\n";
     }
     startRoot(Reading, script, QString());
 }
@@ -586,7 +590,7 @@ void Source::readFinished(const QString &text)
             "pinnable::false\n"
             "supports_extended_provider_data::false\n"
             "PPS_EOF\n"
-            "then echo \"ok " + n + "\"; else echo \"fail " + n + "\"; fi\n"
+            "then chmod 666 \"$R/" + n + "\"; echo \"ok " + n + "\"; else echo \"fail " + n + "\"; fi\n"
             "fi\n";
     }
     script += "if pidin arg | grep \"sys.cfs.webdav.todtm\" | grep -v grep >/dev/null; then echo \"todtm running\"; "

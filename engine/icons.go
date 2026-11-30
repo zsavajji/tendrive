@@ -128,8 +128,21 @@ func (e *engine) applyIcon(name string) bool {
 		return false
 	}
 	changed, err := setIcon(rec, want)
+	e.mu.Lock()
+	logIt := err != nil && e.iconErrs[name] != err.Error()
 	if err != nil {
+		if e.iconErrs == nil {
+			e.iconErrs = map[string]string{}
+		}
+		e.iconErrs[name] = err.Error()
+	} else {
+		delete(e.iconErrs, name)
+	}
+	e.mu.Unlock()
+	if logIt { // a record it cannot write stays so: logged once, not at every retry
 		fs.Errorf(nil, "icons: %s: %v", name, err)
+	}
+	if err != nil {
 		return false
 	}
 	if changed {

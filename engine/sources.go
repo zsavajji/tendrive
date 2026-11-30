@@ -93,7 +93,7 @@ func readScript(accts []sourceAcct) string {
 		script += "if [ -e " + s + " ] && [ ! -L " + s + " ]; then echo \"taken " + a.Name + "\"\n" +
 			"elif [ -e " + r + " ] && ! grep -q \"app_name::sys.cfs.webdav.todtm\" " + r + "; then echo \"taken " +
 			a.Name + "\"\n" +
-			"elif [ -L " + s + " ] && [ -e " + r + " ]; then echo \"have " + a.Name + "\"; fi\n"
+			"elif [ -L " + s + " ] && [ -e " + r + " ]; then chmod 666 " + r + "; echo \"have " + a.Name + "\"; fi\n"
 	}
 	return script
 }
@@ -209,7 +209,7 @@ func writeScript(accts []sourceAcct) string {
 			"pinnable::false\n" +
 			"supports_extended_provider_data::false\n" +
 			"PPS_EOF\n" +
-			"then echo \"ok " + n + "\"; else echo \"fail " + n + "\"; fi\n" +
+			"then chmod 666 \"$R/" + n + "\"; echo \"ok " + n + "\"; else echo \"fail " + n + "\"; fi\n" +
 			"fi\n"
 	}
 	return script + "if pidin arg | grep \"sys.cfs.webdav.todtm\" | grep -v grep >/dev/null; then echo \"todtm running\"; " +
