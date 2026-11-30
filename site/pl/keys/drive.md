@@ -1,0 +1,57 @@
+# Google Drive
+
+Aplikację rejestrujesz w konsoli Google Cloud na swoim koncie Google, w trybie **Personal** Google: aplikacja tylko
+dla Twojego konta. To nic nie kosztuje, Google jej nie sprawdza, a logowanie nie wygasa.
+
+| | |
+| --- | --- |
+| **Gdzie** | [console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal) (konsola Google Cloud) |
+| **Czas** | około 5 minut |
+| **Adres przekierowania** | nic do rejestrowania |
+| **Dostajesz** | Client ID kończący się na `.apps.googleusercontent.com` i Client secret zaczynający się od `GOCSPX-` |
+
+::: info Jedno konto Google
+Aplikacja Personal wpuszcza tylko konto Google, które ją utworzyło; każde inne jest odrzucane z
+`client_user_mismatch`. Utwórz ją, będąc zalogowanym na konto, którego Dysk chcesz mieć w Tendrive.
+:::
+
+## 1. Utwórz aplikację
+
+1. Otwórz [console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal),
+   stronę startową Google dla trybu Personal, i zaloguj się na konto Google, którego Dysk chcesz mieć w Tendrive.
+   Jeśli to pierwsza wizyta, zaakceptuj warunki.
+2. Wypełnij to, o co prosi (nazwa aplikacji `Tendrive`, Twój e-mail) i potwierdź. Jednym ruchem tworzy projekt,
+   konfiguruje aplikację i tworzy klienta OAuth.
+3. Skopiuj od razu pokazane **Client ID** i **Client secret**: Google pokazuje sekret **tylko ten jeden raz**, a
+   potem zachowuje tylko jego cztery ostatnie znaki.
+
+## 2. Włącz Google Drive API
+
+1. Otwórz [stronę Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com).
+2. Sprawdź, czy projekt widoczny u góry to ten, który właśnie utworzył tryb Personal (otwórz wybór projektu, żeby
+   go zmienić).
+3. Dotknij **Enable**. Strona zmieni się na szczegóły API z przyciskiem **Disable API**: to znaczy, że jest
+   włączone.
+
+## 3. W Tendrive
+
+1. Przeciągnij w dół, **Ustawienia → Klucze OAuth → Google Drive**. Wklej identyfikator klienta i sekret klienta,
+   **Zapisz**.
+2. **Dodaj usługę → Google Drive → Dodaj**. Przeglądarka otworzy logowanie Google.
+3. Wybierz konto, które utworzyło aplikację.
+4. Google wypisze, o co prosi Tendrive: zezwól na dostęp do plików na Google Drive i dotknij **Continue**.
+5. Strona pokaże **Signed in**. Wróć do Tendrive: konto pokazuje **My Drive** i **Shared with me**.
+
+::: tip Zgubiłeś sekret?
+Otwórz [Google Auth Platform → Clients](https://console.cloud.google.com/auth/clients) w projekcie aplikacji, otwórz
+klienta, dotknij **Add secret**, skopiuj nowy i zapisz go w Tendrive. Potem wyłącz i usuń stary.
+:::
+
+## Rozwiązywanie problemów
+
+| Co widzisz | Co zrobić |
+| --- | --- |
+| `client_user_mismatch` | Zalogowałeś się innym kontem Google niż to, które utworzyło aplikację. Wybierz to konto przy logowaniu. |
+| `invalid_client` | Client ID lub sekret został źle wklejony albo sekret usunięto. Utwórz nowy sekret (wskazówka wyżej). |
+| `Google Drive API has not been used in project … or it is disabled` | API nie jest włączone w projekcie aplikacji. Wykonaj krok 2, mając wybrany ten projekt. |
+| Tryb Personal nie jest oferowany albo strona prosi o organizację | Konto należy do organizacji Google Workspace, której administrator ogranicza aplikacje. Zapytaj go albo użyj osobistego konta Google. |

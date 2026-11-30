@@ -1,0 +1,55 @@
+# Google Drive
+
+You register the app in the Google Cloud console with your Google account, in Google's **Personal** mode: an app
+for your own account only. It is free, Google does not review it, and the sign-in does not expire.
+
+| | |
+| --- | --- |
+| **Where** | [console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal) (Google Cloud console) |
+| **Time** | about 5 minutes |
+| **Redirect URL** | nothing to register |
+| **You get** | a Client ID ending in `.apps.googleusercontent.com`, and a Client secret starting with `GOCSPX-` |
+
+::: info One Google account
+A Personal app lets in only the Google account that created it; any other is refused with `client_user_mismatch`.
+Create it while signed in with the account whose Drive you want in Tendrive.
+:::
+
+## 1. Create the app
+
+1. Open [console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal),
+   Google's onboarding page for Personal mode, and sign in with the Google account whose Drive you want in Tendrive.
+   Accept the terms if it is your first visit.
+2. Fill in what it asks (the app name `Tendrive`, your e-mail) and confirm. It creates the project, sets up the app
+   and creates the OAuth client in one go.
+3. Copy the **Client ID** and the **Client secret** it shows, now: Google shows the secret **only this once** and
+   afterwards keeps only its last four characters.
+
+## 2. Turn on the Google Drive API
+
+1. Open the [Google Drive API page](https://console.cloud.google.com/apis/library/drive.googleapis.com).
+2. Check that the project named at the top is the one Personal mode just created (open the project picker to
+   change it).
+3. Tap **Enable**. The page changes to the API's details, with a **Disable API** button: that means it is on.
+
+## 3. In Tendrive
+
+1. Swipe down, **Settings → OAuth keys → Google Drive**. Paste the Client ID and the Client secret, **Save**.
+2. **Add service → Google Drive → Add**. The browser opens Google's sign-in.
+3. Choose the account that created the app.
+4. Google lists what Tendrive asks for: allow access to your Google Drive files and tap **Continue**.
+5. The page says **Signed in**. Go back to Tendrive: the account shows **My Drive** and **Shared with me**.
+
+::: tip Lost the secret?
+Open [Google Auth Platform → Clients](https://console.cloud.google.com/auth/clients) in the app's project, open the
+client, tap **Add secret**, copy the new one and save it in Tendrive. Then disable and delete the old one.
+:::
+
+## Troubleshooting
+
+| You see | Do this |
+| --- | --- |
+| `client_user_mismatch` | You signed in with another Google account than the one that created the app. Choose that account at sign-in. |
+| `invalid_client` | The Client ID or secret was pasted wrong, or the secret was deleted. Make a new secret (tip above). |
+| `Google Drive API has not been used in project … or it is disabled` | The API is not on in the app's project. Do step 2 with that project selected. |
+| Personal mode is not offered, or the page asks for an organization | The account belongs to a Google Workspace organization whose administrator restricts apps. Ask them, or use a personal Google account. |
