@@ -606,6 +606,10 @@
         <source>Sign in to the service in your browser. Come back here when it says you are done.</source>
         <translation>Melden Sie sich im Browser beim Dienst an. Kehren Sie danach hierher zurück, wenn dort steht, dass Sie fertig sind.</translation>
     </message>
+    <message>
+        <source>Waiting for the sign-in to finish. If the browser did not say you are done, open it again.</source>
+        <translation>Die Anmeldung wird abgeschlossen. Hat der Browser nicht gemeldet, dass du fertig bist, öffne ihn erneut.</translation>
+    </message>
 </context>
 <context>
     <name>Source</name>

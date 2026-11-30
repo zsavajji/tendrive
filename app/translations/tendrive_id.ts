@@ -606,6 +606,10 @@
         <source>Sign in to the service in your browser. Come back here when it says you are done.</source>
         <translation>Masuk ke layanan di browser Anda. Kembali ke sini setelah browser menyatakan Anda selesai.</translation>
     </message>
+    <message>
+        <source>Waiting for the sign-in to finish. If the browser did not say you are done, open it again.</source>
+        <translation>Menunggu proses masuk selesai. Jika browser belum menyatakan selesai, buka lagi.</translation>
+    </message>
 </context>
 <context>
     <name>Source</name>

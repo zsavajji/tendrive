@@ -606,6 +606,10 @@
         <source>Sign in to the service in your browser. Come back here when it says you are done.</source>
         <translation>Hãy đăng nhập dịch vụ trong trình duyệt của bạn. Quay lại đây khi trình duyệt báo bạn đã xong.</translation>
     </message>
+    <message>
+        <source>Waiting for the sign-in to finish. If the browser did not say you are done, open it again.</source>
+        <translation>Đang chờ đăng nhập hoàn tất. Nếu trình duyệt chưa báo là xong, hãy mở lại.</translation>
+    </message>
 </context>
 <context>
     <name>Source</name>

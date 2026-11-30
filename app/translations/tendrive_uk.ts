@@ -606,6 +606,10 @@
         <source>Sign in to the service in your browser. Come back here when it says you are done.</source>
         <translation>Увійдіть у сервіс у браузері. Поверніться сюди, коли браузер повідомить, що все готово.</translation>
     </message>
+    <message>
+        <source>Waiting for the sign-in to finish. If the browser did not say you are done, open it again.</source>
+        <translation>Очікування завершення входу. Якщо браузер не повідомив, що все готово, відкрийте його знову.</translation>
+    </message>
 </context>
 <context>
     <name>Source</name>

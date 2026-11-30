@@ -325,6 +325,9 @@ NavigationPane {
 
     onNavigateToTransitionEnded: {
         for (var i = 0; i < pages.length; i++) {
+            if (!pages[i] || typeof pages[i].destroy != "function") {
+                continue; // already gone (removed from the stack before this transition ended)
+            }
             if (pages[i].cleanup) {
                 pages[i].cleanup();
             }
