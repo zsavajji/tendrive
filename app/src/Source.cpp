@@ -304,10 +304,6 @@ void Source::browsersReplied()
     } else {
         qWarning("browsers: failed, %d %d", int(answer->error()), answer->errorCode());
     }
-    QStringList keys;
-    foreach (const QVariant &item, found)
-        keys << item.toMap().value("key").toString();
-    qDebug("browsers: %s", qPrintable(keys.join(", ")));
     emit browsersFound(found, answer->property("url").toString());
     answer->deleteLater();
 }
