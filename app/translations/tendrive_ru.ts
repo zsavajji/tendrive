@@ -228,12 +228,12 @@
         <translation>Очистить</translation>
     </message>
     <message>
-        <source>Saved. Accounts you already added use it after Sign in again.</source>
-        <translation>Сохранено. Уже добавленные аккаунты начнут использовать его после «Войти снова».</translation>
+        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
+        <translation>Сохранено. Уже добавленные аккаунты этого сервиса начнут использовать его после «Войти снова».</translation>
     </message>
     <message>
-        <source>Cleared. Accounts you already added switch after Sign in again.</source>
-        <translation>Очищено. Уже добавленные аккаунты переключатся после «Войти снова».</translation>
+        <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
+        <translation>Очищено. Уже добавленные аккаунты продолжат работать; для «Войти снова» понадобится ключ.</translation>
     </message>
 </context>
 <context>
@@ -447,14 +447,6 @@
         <translation>Используется ваш собственный ключ</translation>
     </message>
     <message>
-        <source>Uses the built-in key</source>
-        <translation>Используется встроенный ключ</translation>
-    </message>
-    <message>
-        <source>Uses rclone&apos;s shared key (may be slow or limited)</source>
-        <translation>Используется общий ключ rclone (может быть медленным или ограниченным)</translation>
-    </message>
-    <message>
         <source>Advanced setup</source>
         <translation>Расширенная настройка</translation>
     </message>
@@ -470,12 +462,24 @@
         <source>The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.</source>
         <translation>File Manager не принимает имена, начинающиеся с OneDrive, Dropbox или Box. Выберите другое.</translation>
     </message>
+    <message>
+        <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
+        <translation>Для %1 нужен ваш собственный ключ приложения. Создайте его по руководству ниже и введите здесь.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>Как создать свой ключ</translation>
+    </message>
 </context>
 <context>
     <name>ServiceKeyPage</name>
     <message>
-        <source>Use your own app registration for a service instead of the shared one. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
-        <translation>Используйте для сервиса собственную регистрацию приложения вместо общей. Создайте приложение в сервисе, зарегистрируйте показанный ниже URL перенаправления и вставьте сюда его Client ID и секрет.</translation>
+        <source>Each of these services needs your own app registration. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
+        <translation>Каждому из этих сервисов нужна собственная регистрация приложения. Создайте приложение в сервисе, зарегистрируйте показанный ниже URL перенаправления и вставьте сюда его Client ID и секрет.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>Как создать свой ключ</translation>
     </message>
 </context>
 <context>
@@ -788,6 +792,10 @@
         <source>There was no sign-in within 10 minutes.</source>
         <translation>Вход не выполнен в течение 10 минут.</translation>
     </message>
+    <message>
+        <source>This service needs your own key. Add it in Settings, OAuth keys.</source>
+        <translation>Для этого сервиса нужен ваш собственный ключ. Добавьте его в Настройках, Ключи OAuth.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -1063,12 +1071,8 @@
         <translation>Ваш ключ</translation>
     </message>
     <message>
-        <source>Built-in key</source>
-        <translation>Встроенный ключ</translation>
-    </message>
-    <message>
-        <source>rclone&apos;s shared key</source>
-        <translation>Общий ключ rclone</translation>
+        <source>No key</source>
+        <translation>Нет ключа</translation>
     </message>
 </context>
 </TS>

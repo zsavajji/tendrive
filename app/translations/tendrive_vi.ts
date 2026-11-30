@@ -228,12 +228,12 @@
         <translation>Xóa</translation>
     </message>
     <message>
-        <source>Saved. Accounts you already added use it after Sign in again.</source>
-        <translation>Đã lưu. Các tài khoản đã thêm sẽ dùng nó sau khi Đăng nhập lại.</translation>
+        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
+        <translation>Đã lưu. Các tài khoản của dịch vụ này đã thêm sẽ nhận nó sau khi Đăng nhập lại.</translation>
     </message>
     <message>
-        <source>Cleared. Accounts you already added switch after Sign in again.</source>
-        <translation>Đã xóa. Các tài khoản đã thêm sẽ chuyển sau khi Đăng nhập lại.</translation>
+        <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
+        <translation>Đã xóa. Các tài khoản đã thêm vẫn hoạt động; Đăng nhập lại sẽ cần một khóa.</translation>
     </message>
 </context>
 <context>
@@ -447,14 +447,6 @@
         <translation>Dùng khóa của chính bạn</translation>
     </message>
     <message>
-        <source>Uses the built-in key</source>
-        <translation>Dùng khóa tích hợp sẵn</translation>
-    </message>
-    <message>
-        <source>Uses rclone&apos;s shared key (may be slow or limited)</source>
-        <translation>Dùng khóa dùng chung của rclone (có thể chậm hoặc bị giới hạn)</translation>
-    </message>
-    <message>
         <source>Advanced setup</source>
         <translation>Thiết lập nâng cao</translation>
     </message>
@@ -470,12 +462,24 @@
         <source>The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.</source>
         <translation>File Manager từ chối các tên bắt đầu bằng OneDrive, Dropbox hoặc Box. Hãy chọn tên khác.</translation>
     </message>
+    <message>
+        <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
+        <translation>%1 cần khóa ứng dụng của chính bạn. Hãy tạo một khóa theo hướng dẫn bên dưới rồi nhập vào đây.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>Cách tạo khóa của bạn</translation>
+    </message>
 </context>
 <context>
     <name>ServiceKeyPage</name>
     <message>
-        <source>Use your own app registration for a service instead of the shared one. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
-        <translation>Dùng ứng dụng do chính bạn đăng ký cho dịch vụ thay vì khóa dùng chung. Hãy tạo ứng dụng tại dịch vụ, đăng ký URL chuyển hướng hiển thị bên dưới rồi dán Client ID và secret của nó vào đây.</translation>
+        <source>Each of these services needs your own app registration. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
+        <translation>Mỗi dịch vụ này cần ứng dụng do chính bạn đăng ký. Hãy tạo ứng dụng tại dịch vụ, đăng ký URL chuyển hướng hiển thị bên dưới rồi dán Client ID và secret của nó vào đây.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>Cách tạo khóa của bạn</translation>
     </message>
 </context>
 <context>
@@ -788,6 +792,10 @@
         <source>There was no sign-in within 10 minutes.</source>
         <translation>Không có đăng nhập nào trong 10 phút.</translation>
     </message>
+    <message>
+        <source>This service needs your own key. Add it in Settings, OAuth keys.</source>
+        <translation>Dịch vụ này cần khóa của chính bạn. Hãy thêm trong Cài đặt, Khóa OAuth.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -1063,12 +1071,8 @@
         <translation>Khóa của bạn</translation>
     </message>
     <message>
-        <source>Built-in key</source>
-        <translation>Khóa tích hợp sẵn</translation>
-    </message>
-    <message>
-        <source>rclone&apos;s shared key</source>
-        <translation>Khóa dùng chung của rclone</translation>
+        <source>No key</source>
+        <translation>Không có khóa</translation>
     </message>
 </context>
 </TS>

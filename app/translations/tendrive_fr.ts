@@ -37,7 +37,7 @@
     </message>
     <message>
         <source>The patch applies once Tendrive has closed. Close it once, then open it again.</source>
-        <translation>Le correctif s'applique une fois Tendrive fermé. Fermez-le une fois, puis rouvrez-le.</translation>
+        <translation>Le correctif s&apos;applique une fois Tendrive fermé. Fermez-le une fois, puis rouvrez-le.</translation>
     </message>
     <message>
         <source>Close Tendrive</source>
@@ -228,12 +228,12 @@
         <translation>Effacer</translation>
     </message>
     <message>
-        <source>Saved. Accounts you already added use it after Sign in again.</source>
-        <translation>Enregistré. Les comptes déjà ajoutés l&apos;utiliseront après « Se reconnecter ».</translation>
+        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
+        <translation>Enregistré. Les comptes de ce service déjà ajoutés l&apos;utiliseront après « Se reconnecter ».</translation>
     </message>
     <message>
-        <source>Cleared. Accounts you already added switch after Sign in again.</source>
-        <translation>Effacé. Les comptes déjà ajoutés changeront après « Se reconnecter ».</translation>
+        <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
+        <translation>Effacé. Les comptes déjà ajoutés continuent de fonctionner ; « Se reconnecter » demandera une clé.</translation>
     </message>
 </context>
 <context>
@@ -248,11 +248,11 @@
     </message>
     <message>
         <source>The helper td-install-patcher is missing from this app.</source>
-        <translation>L'assistant td-install-patcher est absent de cette application.</translation>
+        <translation>L&apos;assistant td-install-patcher est absent de cette application.</translation>
     </message>
     <message>
         <source>The root helper gave no output. Is root enabled in AutoRoot (/var/rootdata/use.root)?</source>
-        <translation>L'assistant root n'a rien renvoyé. La racine est-elle activée dans AutoRoot (/var/rootdata/use.root) ?</translation>
+        <translation>L&apos;assistant root n&apos;a rien renvoyé. La racine est-elle activée dans AutoRoot (/var/rootdata/use.root) ?</translation>
     </message>
     <message>
         <source>Installed. Tendrive has to close once to use the new memory limit: open it again afterwards.</source>
@@ -260,7 +260,7 @@
     </message>
     <message>
         <source>The install did not finish. The output is in Documents, tendrive-memory-patch.txt.</source>
-        <translation>L'installation ne s'est pas terminée. Le résultat se trouve dans Documents, tendrive-memory-patch.txt.</translation>
+        <translation>L&apos;installation ne s&apos;est pas terminée. Le résultat se trouve dans Documents, tendrive-memory-patch.txt.</translation>
     </message>
     <message>
         <source>Could not start the root helper %1.</source>
@@ -447,14 +447,6 @@
         <translation>Utilise votre propre clé</translation>
     </message>
     <message>
-        <source>Uses the built-in key</source>
-        <translation>Utilise la clé intégrée</translation>
-    </message>
-    <message>
-        <source>Uses rclone&apos;s shared key (may be slow or limited)</source>
-        <translation>Utilise la clé partagée de rclone (peut être lente ou limitée)</translation>
-    </message>
-    <message>
         <source>Advanced setup</source>
         <translation>Configuration avancée</translation>
     </message>
@@ -470,12 +462,24 @@
         <source>The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.</source>
         <translation>Le Gestionnaire de fichiers refuse les noms qui commencent par OneDrive, Dropbox ou Box. Choisissez-en un autre.</translation>
     </message>
+    <message>
+        <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
+        <translation>%1 nécessite votre propre clé d&apos;application. Créez-en une avec le guide ci-dessous, puis saisissez-la ici.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>Comment créer votre clé</translation>
+    </message>
 </context>
 <context>
     <name>ServiceKeyPage</name>
     <message>
-        <source>Use your own app registration for a service instead of the shared one. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
-        <translation>Utilisez votre propre enregistrement d&apos;application pour un service au lieu de celui qui est partagé. Créez l&apos;application chez le service, enregistrez l&apos;URL de redirection indiquée ci-dessous et collez ici son identifiant client et son secret.</translation>
+        <source>Each of these services needs your own app registration. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
+        <translation>Chacun de ces services nécessite votre propre enregistrement d&apos;application. Créez l&apos;application chez le service, enregistrez l&apos;URL de redirection indiquée ci-dessous et collez ici son identifiant client et son secret.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>Comment créer votre clé</translation>
     </message>
 </context>
 <context>
@@ -788,6 +792,10 @@
         <source>There was no sign-in within 10 minutes.</source>
         <translation>Aucune connexion en 10 minutes.</translation>
     </message>
+    <message>
+        <source>This service needs your own key. Add it in Settings, OAuth keys.</source>
+        <translation>Ce service nécessite votre propre clé. Ajoutez-la dans Réglages, Clés OAuth.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -1063,12 +1071,8 @@
         <translation>Votre clé</translation>
     </message>
     <message>
-        <source>Built-in key</source>
-        <translation>Clé intégrée</translation>
-    </message>
-    <message>
-        <source>rclone&apos;s shared key</source>
-        <translation>Clé partagée de rclone</translation>
+        <source>No key</source>
+        <translation>Aucune clé</translation>
     </message>
 </context>
 </TS>

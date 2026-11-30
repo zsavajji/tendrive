@@ -228,12 +228,12 @@
         <translation>Zurücksetzen</translation>
     </message>
     <message>
-        <source>Saved. Accounts you already added use it after Sign in again.</source>
-        <translation>Gespeichert. Bereits hinzugefügte Konten nutzen ihn nach „Erneut anmelden“.</translation>
+        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
+        <translation>Gespeichert. Bereits hinzugefügte Konten dieses Dienstes übernehmen ihn bei „Erneut anmelden“.</translation>
     </message>
     <message>
-        <source>Cleared. Accounts you already added switch after Sign in again.</source>
-        <translation>Gelöscht. Bereits hinzugefügte Konten wechseln nach „Erneut anmelden“.</translation>
+        <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
+        <translation>Gelöscht. Bereits hinzugefügte Konten funktionieren weiter; „Erneut anmelden“ braucht dann einen Schlüssel.</translation>
     </message>
 </context>
 <context>
@@ -447,14 +447,6 @@
         <translation>Verwendet deinen eigenen Schlüssel</translation>
     </message>
     <message>
-        <source>Uses the built-in key</source>
-        <translation>Verwendet den eingebauten Schlüssel</translation>
-    </message>
-    <message>
-        <source>Uses rclone&apos;s shared key (may be slow or limited)</source>
-        <translation>Verwendet den gemeinsamen Schlüssel von rclone (kann langsam oder eingeschränkt sein)</translation>
-    </message>
-    <message>
         <source>Advanced setup</source>
         <translation>Erweiterte Einrichtung</translation>
     </message>
@@ -470,12 +462,24 @@
         <source>The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.</source>
         <translation>Der Dateimanager lehnt Namen ab, die mit OneDrive, Dropbox oder Box beginnen. Wählen Sie einen anderen.</translation>
     </message>
+    <message>
+        <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
+        <translation>%1 braucht deinen eigenen App-Schlüssel. Erstelle einen mit der Anleitung unten und gib ihn dann hier ein.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>So erstellst du deinen Schlüssel</translation>
+    </message>
 </context>
 <context>
     <name>ServiceKeyPage</name>
     <message>
-        <source>Use your own app registration for a service instead of the shared one. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
-        <translation>Verwende für einen Dienst deine eigene App-Registrierung statt der gemeinsamen. Lege die App beim Dienst an, trage die unten angezeigte Weiterleitungs-URL ein und füge die Client-ID und das Secret hier ein.</translation>
+        <source>Each of these services needs your own app registration. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
+        <translation>Jeder dieser Dienste braucht deine eigene App-Registrierung. Lege die App beim Dienst an, trage die unten angezeigte Weiterleitungs-URL ein und füge die Client-ID und das Secret hier ein.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>So erstellst du deinen Schlüssel</translation>
     </message>
 </context>
 <context>
@@ -788,6 +792,10 @@
         <source>There was no sign-in within 10 minutes.</source>
         <translation>Innerhalb von 10 Minuten gab es keine Anmeldung.</translation>
     </message>
+    <message>
+        <source>This service needs your own key. Add it in Settings, OAuth keys.</source>
+        <translation>Dieser Dienst braucht deinen eigenen Schlüssel. Füge ihn in den Einstellungen unter OAuth-Schlüssel hinzu.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -1063,12 +1071,8 @@
         <translation>Dein Schlüssel</translation>
     </message>
     <message>
-        <source>Built-in key</source>
-        <translation>Eingebauter Schlüssel</translation>
-    </message>
-    <message>
-        <source>rclone&apos;s shared key</source>
-        <translation>Gemeinsamer Schlüssel von rclone</translation>
+        <source>No key</source>
+        <translation>Kein Schlüssel</translation>
     </message>
 </context>
 </TS>

@@ -228,12 +228,12 @@
         <translation>साफ़ करें</translation>
     </message>
     <message>
-        <source>Saved. Accounts you already added use it after Sign in again.</source>
-        <translation>सहेजा गया। पहले से जोड़े गए खाते इसे “फिर से साइन इन करें” के बाद इस्तेमाल करेंगे।</translation>
+        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
+        <translation>सहेजा गया। इस सेवा के पहले से जोड़े गए खाते इसे “फिर से साइन इन करें” के बाद इस्तेमाल करेंगे।</translation>
     </message>
     <message>
-        <source>Cleared. Accounts you already added switch after Sign in again.</source>
-        <translation>साफ़ किया गया। पहले से जोड़े गए खाते “फिर से साइन इन करें” के बाद बदल जाएँगे।</translation>
+        <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
+        <translation>साफ़ किया गया। पहले से जोड़े गए खाते चलते रहेंगे; “फिर से साइन इन करें” के लिए कुंजी चाहिए होगी।</translation>
     </message>
 </context>
 <context>
@@ -447,14 +447,6 @@
         <translation>आपकी अपनी कुंजी इस्तेमाल होगी</translation>
     </message>
     <message>
-        <source>Uses the built-in key</source>
-        <translation>अंतर्निहित कुंजी इस्तेमाल होगी</translation>
-    </message>
-    <message>
-        <source>Uses rclone&apos;s shared key (may be slow or limited)</source>
-        <translation>rclone की साझा कुंजी इस्तेमाल होगी (धीमी या सीमित हो सकती है)</translation>
-    </message>
-    <message>
         <source>Advanced setup</source>
         <translation>उन्नत सेटअप</translation>
     </message>
@@ -470,12 +462,24 @@
         <source>The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.</source>
         <translation>File Manager OneDrive, Dropbox या Box से शुरू होने वाले नाम स्वीकार नहीं करता। कोई दूसरा नाम चुनें।</translation>
     </message>
+    <message>
+        <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
+        <translation>%1 के लिए आपकी अपनी ऐप कुंजी चाहिए। नीचे दी गई गाइड से एक बनाएँ, फिर उसे यहाँ दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>अपनी कुंजी कैसे बनाएँ</translation>
+    </message>
 </context>
 <context>
     <name>ServiceKeyPage</name>
     <message>
-        <source>Use your own app registration for a service instead of the shared one. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
-        <translation>किसी सेवा के लिए साझा कुंजी की जगह अपना ऐप पंजीकरण इस्तेमाल करें। सेवा पर ऐप बनाएँ, नीचे दिखाया गया रीडायरेक्ट URL पंजीकृत करें, और उसकी क्लाइंट ID और सीक्रेट यहाँ चिपकाएँ।</translation>
+        <source>Each of these services needs your own app registration. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
+        <translation>इनमें से हर सेवा के लिए आपका अपना ऐप पंजीकरण चाहिए। सेवा पर ऐप बनाएँ, नीचे दिखाया गया रीडायरेक्ट URL पंजीकृत करें, और उसकी क्लाइंट ID और सीक्रेट यहाँ चिपकाएँ।</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>अपनी कुंजी कैसे बनाएँ</translation>
     </message>
 </context>
 <context>
@@ -788,6 +792,10 @@
         <source>There was no sign-in within 10 minutes.</source>
         <translation>10 मिनट में कोई साइन-इन नहीं हुआ।</translation>
     </message>
+    <message>
+        <source>This service needs your own key. Add it in Settings, OAuth keys.</source>
+        <translation>इस सेवा के लिए आपकी अपनी कुंजी चाहिए। इसे सेटिंग्स, OAuth कुंजियाँ में जोड़ें।</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -1063,12 +1071,8 @@
         <translation>आपकी कुंजी</translation>
     </message>
     <message>
-        <source>Built-in key</source>
-        <translation>अंतर्निहित कुंजी</translation>
-    </message>
-    <message>
-        <source>rclone&apos;s shared key</source>
-        <translation>rclone की साझा कुंजी</translation>
+        <source>No key</source>
+        <translation>कोई कुंजी नहीं</translation>
     </message>
 </context>
 </TS>

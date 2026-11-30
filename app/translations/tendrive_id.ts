@@ -228,12 +228,12 @@
         <translation>Hapus</translation>
     </message>
     <message>
-        <source>Saved. Accounts you already added use it after Sign in again.</source>
-        <translation>Tersimpan. Akun yang sudah ditambahkan memakainya setelah Masuk lagi.</translation>
+        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
+        <translation>Tersimpan. Akun layanan ini yang sudah ditambahkan memakainya setelah Masuk lagi.</translation>
     </message>
     <message>
-        <source>Cleared. Accounts you already added switch after Sign in again.</source>
-        <translation>Dihapus. Akun yang sudah ditambahkan beralih setelah Masuk lagi.</translation>
+        <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
+        <translation>Dihapus. Akun yang sudah ditambahkan tetap berfungsi; Masuk lagi akan memerlukan kunci.</translation>
     </message>
 </context>
 <context>
@@ -447,14 +447,6 @@
         <translation>Memakai kunci Anda sendiri</translation>
     </message>
     <message>
-        <source>Uses the built-in key</source>
-        <translation>Memakai kunci bawaan</translation>
-    </message>
-    <message>
-        <source>Uses rclone&apos;s shared key (may be slow or limited)</source>
-        <translation>Memakai kunci bersama rclone (bisa lambat atau terbatas)</translation>
-    </message>
-    <message>
         <source>Advanced setup</source>
         <translation>Pengaturan lanjutan</translation>
     </message>
@@ -470,12 +462,24 @@
         <source>The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.</source>
         <translation>File Manager menolak nama yang diawali OneDrive, Dropbox, atau Box. Pilih nama lain.</translation>
     </message>
+    <message>
+        <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
+        <translation>%1 memerlukan kunci aplikasi Anda sendiri. Buat satu dengan panduan di bawah, lalu masukkan di sini.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>Cara membuat kunci Anda</translation>
+    </message>
 </context>
 <context>
     <name>ServiceKeyPage</name>
     <message>
-        <source>Use your own app registration for a service instead of the shared one. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
-        <translation>Gunakan pendaftaran aplikasi Anda sendiri untuk suatu layanan, bukan yang dipakai bersama. Buat aplikasi di layanan tersebut, daftarkan URL pengalihan yang ditampilkan di bawah, lalu tempel client ID dan secret-nya di sini.</translation>
+        <source>Each of these services needs your own app registration. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
+        <translation>Setiap layanan ini memerlukan pendaftaran aplikasi Anda sendiri. Buat aplikasi di layanan tersebut, daftarkan URL pengalihan yang ditampilkan di bawah, lalu tempel client ID dan secret-nya di sini.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>Cara membuat kunci Anda</translation>
     </message>
 </context>
 <context>
@@ -788,6 +792,10 @@
         <source>There was no sign-in within 10 minutes.</source>
         <translation>Tidak ada proses masuk dalam 10 menit.</translation>
     </message>
+    <message>
+        <source>This service needs your own key. Add it in Settings, OAuth keys.</source>
+        <translation>Layanan ini memerlukan kunci Anda sendiri. Tambahkan di Pengaturan, Kunci OAuth.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -1063,12 +1071,8 @@
         <translation>Kunci Anda</translation>
     </message>
     <message>
-        <source>Built-in key</source>
-        <translation>Kunci bawaan</translation>
-    </message>
-    <message>
-        <source>rclone&apos;s shared key</source>
-        <translation>Kunci bersama rclone</translation>
+        <source>No key</source>
+        <translation>Tanpa kunci</translation>
     </message>
 </context>
 </TS>

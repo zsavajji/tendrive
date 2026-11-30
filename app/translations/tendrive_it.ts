@@ -228,12 +228,12 @@
         <translation>Cancella</translation>
     </message>
     <message>
-        <source>Saved. Accounts you already added use it after Sign in again.</source>
-        <translation>Salvata. Gli account già aggiunti la useranno dopo «Accedi di nuovo».</translation>
+        <source>Saved. Accounts of this service you already added take it at Sign in again.</source>
+        <translation>Salvata. Gli account di questo servizio già aggiunti la useranno dopo «Accedi di nuovo».</translation>
     </message>
     <message>
-        <source>Cleared. Accounts you already added switch after Sign in again.</source>
-        <translation>Cancellata. Gli account già aggiunti cambiano dopo «Accedi di nuovo».</translation>
+        <source>Cleared. Accounts you already added keep working; Sign in again will need a key.</source>
+        <translation>Cancellata. Gli account già aggiunti continuano a funzionare; «Accedi di nuovo» richiederà una chiave.</translation>
     </message>
 </context>
 <context>
@@ -244,15 +244,15 @@
     </message>
     <message>
         <source>The memory addon (headless-mem.zip) is missing from this app.</source>
-        <translation>Manca l'add-on per la memoria (headless-mem.zip) in questa app.</translation>
+        <translation>Manca l&apos;add-on per la memoria (headless-mem.zip) in questa app.</translation>
     </message>
     <message>
         <source>The helper td-install-patcher is missing from this app.</source>
-        <translation>Manca l'helper td-install-patcher in questa app.</translation>
+        <translation>Manca l&apos;helper td-install-patcher in questa app.</translation>
     </message>
     <message>
         <source>The root helper gave no output. Is root enabled in AutoRoot (/var/rootdata/use.root)?</source>
-        <translation>L'helper root non ha prodotto output. Il root è attivo in AutoRoot (/var/rootdata/use.root)?</translation>
+        <translation>L&apos;helper root non ha prodotto output. Il root è attivo in AutoRoot (/var/rootdata/use.root)?</translation>
     </message>
     <message>
         <source>Installed. Tendrive has to close once to use the new memory limit: open it again afterwards.</source>
@@ -260,7 +260,7 @@
     </message>
     <message>
         <source>The install did not finish. The output is in Documents, tendrive-memory-patch.txt.</source>
-        <translation>L'installazione non è terminata. L'output è in Documenti, tendrive-memory-patch.txt.</translation>
+        <translation>L&apos;installazione non è terminata. L&apos;output è in Documenti, tendrive-memory-patch.txt.</translation>
     </message>
     <message>
         <source>Could not start the root helper %1.</source>
@@ -447,14 +447,6 @@
         <translation>Usa la tua chiave</translation>
     </message>
     <message>
-        <source>Uses the built-in key</source>
-        <translation>Usa la chiave integrata</translation>
-    </message>
-    <message>
-        <source>Uses rclone&apos;s shared key (may be slow or limited)</source>
-        <translation>Usa la chiave condivisa di rclone (può essere lenta o limitata)</translation>
-    </message>
-    <message>
         <source>Advanced setup</source>
         <translation>Configurazione avanzata</translation>
     </message>
@@ -470,12 +462,24 @@
         <source>The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.</source>
         <translation>Il File Manager rifiuta i nomi che iniziano con OneDrive, Dropbox o Box. Scegline un altro.</translation>
     </message>
+    <message>
+        <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
+        <translation>%1 richiede una tua chiave dell&apos;app. Creane una con la guida qui sotto, poi inseriscila qui.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>Come creare la tua chiave</translation>
+    </message>
 </context>
 <context>
     <name>ServiceKeyPage</name>
     <message>
-        <source>Use your own app registration for a service instead of the shared one. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
-        <translation>Usa la tua registrazione dell&apos;app per un servizio, al posto di quella condivisa. Crea l&apos;app presso il servizio, registra l&apos;URL di reindirizzamento mostrato qui sotto e incolla qui il suo client ID e il secret.</translation>
+        <source>Each of these services needs your own app registration. Create the app at the service, register the redirect URL shown below, and paste its client ID and secret here.</source>
+        <translation>Ognuno di questi servizi richiede una tua registrazione dell&apos;app. Crea l&apos;app presso il servizio, registra l&apos;URL di reindirizzamento mostrato qui sotto e incolla qui il suo client ID e il secret.</translation>
+    </message>
+    <message>
+        <source>How to create your key</source>
+        <translation>Come creare la tua chiave</translation>
     </message>
 </context>
 <context>
@@ -788,6 +792,10 @@
         <source>There was no sign-in within 10 minutes.</source>
         <translation>Nessun accesso entro 10 minuti.</translation>
     </message>
+    <message>
+        <source>This service needs your own key. Add it in Settings, OAuth keys.</source>
+        <translation>Questo servizio richiede una tua chiave. Aggiungila in Impostazioni, Chiavi OAuth.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -1063,12 +1071,8 @@
         <translation>La tua chiave</translation>
     </message>
     <message>
-        <source>Built-in key</source>
-        <translation>Chiave integrata</translation>
-    </message>
-    <message>
-        <source>rclone&apos;s shared key</source>
-        <translation>Chiave condivisa di rclone</translation>
+        <source>No key</source>
+        <translation>Nessuna chiave</translation>
     </message>
 </context>
 </TS>
