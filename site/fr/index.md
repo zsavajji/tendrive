@@ -6,7 +6,10 @@ hero:
   tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP et S3, ouverts comme n'importe quel dossier.
   actions:
     - theme: brand
-      text: Créer vos clés
+      text: Qu'est-ce que Tendrive
+      link: /fr/introduction
+    - theme: alt
+      text: Configuration des services
       link: /fr/keys/
     - theme: alt
       text: Code source sur GitHub

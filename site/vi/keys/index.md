@@ -45,9 +45,16 @@ Client ID dài từ 15 đến 80 ký tự; không ai muốn gõ nó. Chọn mộ
 
 ## Đổi hoặc gỡ khóa
 
-Lưu khóa mới trong **Cài đặt → Khóa OAuth**, rồi mở từng tài khoản của dịch vụ đó và chọn **Đăng nhập lại**: tài
-khoản sẽ chuyển sang khóa mới. **Xóa** sẽ gỡ khóa; các tài khoản vẫn hoạt động, nhưng lần **Đăng nhập lại** tiếp
-theo cần có khóa.
+Khóa trong **Cài đặt → Khóa OAuth** là khóa mà mọi tài khoản mới của dịch vụ đó dùng. Lưu khóa mới ở đó, rồi mở
+từng tài khoản đang dùng nó và chọn **Đăng nhập lại**: tài khoản sẽ chuyển sang khóa mới. **Xóa** sẽ gỡ khóa; các
+tài khoản vẫn hoạt động, nhưng lần **Đăng nhập lại** tiếp theo cần có khóa.
+
+## Khóa chỉ cho một tài khoản
+
+Một tài khoản cũng có thể có khóa riêng, ví dụ tài khoản Google thứ hai (mỗi tài khoản Google cần ứng dụng
+riêng). Khi thêm tài khoản, điền **Client ID chỉ cho tài khoản này** và **Client secret chỉ cho tài khoản này**; với
+tài khoản đã có, dùng **Sửa**, rồi **Đăng nhập lại**. **Chi tiết** của nó ghi **Khóa riêng của tài khoản này**.
+Xóa trống Client ID đó để quay lại khóa trong Cài đặt.
 
 ## Khi đăng nhập thất bại
 

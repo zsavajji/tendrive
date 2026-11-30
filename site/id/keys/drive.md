@@ -10,9 +10,10 @@ aplikasi khusus untuk akun Anda sendiri. Gratis, Google tidak meninjaunya, dan s
 | **URL pengalihan** | tidak ada yang perlu didaftarkan |
 | **Anda mendapat** | Client ID yang berakhiran `.apps.googleusercontent.com`, dan Client secret yang diawali `GOCSPX-` |
 
-::: info Satu akun Google
+::: info Satu aplikasi per akun Google
 Aplikasi Personal hanya mengizinkan akun Google yang membuatnya; akun lain ditolak dengan `client_user_mismatch`.
 Buatlah saat Anda masuk dengan akun yang Drive-nya ingin Anda pakai di Tendrive.
+Untuk akun Google lain, lihat [Akun Google lainnya](#more-google-accounts).
 :::
 
 ## 1. Buat aplikasi
@@ -45,11 +46,27 @@ Buka [Google Auth Platform → Clients](https://console.cloud.google.com/auth/cl
 ketuk **Add secret**, salin yang baru dan simpan di Tendrive. Lalu nonaktifkan dan hapus yang lama.
 :::
 
+## 4. Akun Google lainnya {#more-google-accounts}
+
+Setiap akun Google memerlukan aplikasi Personal-nya sendiri, dan Tendrive dapat memberi setiap akun kunci miliknya
+sendiri.
+
+1. Di browser, masuk ke Google dengan akun **yang lain** (atau pakai jendela pribadi), lalu ulangi langkah 1 dan 2
+   dengannya: Anda mendapat aplikasi kedua, di proyek kedua, dengan Client ID dan secret sendiri.
+2. Di Tendrive, pilih **Tambah layanan → Google Drive**. Biarkan kunci di Pengaturan apa adanya: kunci itu milik akun
+   pertama Anda.
+3. Isi **Client ID khusus akun ini** dan **Client secret khusus akun ini** dengan nilai aplikasi kedua, lalu ketuk
+   **Tambah**.
+4. Masuk dengan akun kedua.
+
+**Detail** akun itu kemudian bertuliskan **Kunci milik akun ini**. Untuk kembali ke kunci di Pengaturan, buka akun,
+pilih **Ubah**, kosongkan Client ID akun ini, **Simpan**, lalu **Masuk lagi**.
+
 ## Pemecahan masalah
 
 | Yang Anda lihat | Yang harus dilakukan |
 | --- | --- |
-| `client_user_mismatch` | Anda masuk dengan akun Google yang berbeda dari yang membuat aplikasi. Pilih akun itu saat masuk. |
+| `client_user_mismatch` | Anda masuk dengan akun Google yang berbeda dari yang membuat aplikasi. Pilih akun itu saat masuk, atau beri akun ini kunci dari aplikasinya sendiri (langkah 4). |
 | `invalid_client` | Client ID atau secret salah tempel, atau secret sudah dihapus. Buat secret baru (tips di atas). |
 | `Google Drive API has not been used in project … or it is disabled` | API belum aktif di proyek aplikasi. Lakukan langkah 2 dengan proyek itu terpilih. |
 | Mode Personal tidak ditawarkan, atau halaman meminta organisasi | Akun tersebut milik organisasi Google Workspace yang administratornya membatasi aplikasi. Tanyakan kepada mereka, atau pakai akun Google pribadi. |

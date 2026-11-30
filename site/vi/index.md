@@ -6,7 +6,10 @@ hero:
   tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP và S3, mở như một thư mục bình thường.
   actions:
     - theme: brand
-      text: Tạo khóa của bạn
+      text: Tendrive là gì
+      link: /vi/introduction
+    - theme: alt
+      text: Thiết lập dịch vụ
       link: /vi/keys/
     - theme: alt
       text: Mã nguồn trên GitHub

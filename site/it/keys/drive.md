@@ -10,9 +10,10 @@ solo per il tuo account. È gratis, Google non la controlla e l'accesso non scad
 | **URL di reindirizzamento** | niente da registrare |
 | **Ottieni** | un Client ID che finisce con `.apps.googleusercontent.com` e un Client secret che inizia con `GOCSPX-` |
 
-::: info Un solo account Google
+::: info Un'app per ogni account Google
 Un'app Personal lascia entrare solo l'account Google che l'ha creata; qualunque altro viene rifiutato con
 `client_user_mismatch`. Creala accedendo con l'account di cui vuoi il Drive in Tendrive.
+Per altri account Google, vedi [Più account Google](#more-google-accounts).
 :::
 
 ## 1. Crea l'app
@@ -46,11 +47,27 @@ Apri [Google Auth Platform → Clients](https://console.cloud.google.com/auth/cl
 client, tocca **Add secret**, copia quello nuovo e salvalo in Tendrive. Poi disattiva ed elimina il vecchio.
 :::
 
+## 4. Più account Google {#more-google-accounts}
+
+Ogni account Google ha bisogno della propria app Personal, e Tendrive può dare a ogni account una chiave propria.
+
+1. Nel browser, accedi a Google con **l'altro** account (oppure usa una finestra privata) e rifai con lui i passaggi
+   1 e 2: ottieni una seconda app, in un secondo progetto, con il proprio Client ID e il proprio secret.
+2. In Tendrive, **Aggiungi servizio → Google Drive**. Lascia com'è la chiave nelle Impostazioni: appartiene al tuo
+   primo account.
+3. Compila **Client ID solo per questo account** e **Client secret solo per questo account** con i valori della
+   seconda app, poi tocca **Aggiungi**.
+4. Accedi con il secondo account.
+
+I **Dettagli** dell'account dicono allora **La chiave di questo account**. Per tornare alla chiave nelle
+Impostazioni, apri l'account, scegli **Modifica**, svuota il Client ID di questo account, **Salva**, poi
+**Accedi di nuovo**.
+
 ## Risoluzione dei problemi
 
 | Cosa vedi | Cosa fare |
 | --- | --- |
-| `client_user_mismatch` | Hai acceduto con un account Google diverso da quello che ha creato l'app. Scegli quell'account all'accesso. |
+| `client_user_mismatch` | Hai acceduto con un account Google diverso da quello che ha creato l'app. Scegli quell'account all'accesso, oppure dai a questo account la chiave di un'app tutta sua (passaggio 4). |
 | `invalid_client` | Il Client ID o il secret è stato incollato male, oppure il secret è stato eliminato. Crea un nuovo secret (suggerimento sopra). |
 | `Google Drive API has not been used in project … or it is disabled` | L'API non è attiva nel progetto dell'app. Esegui il passaggio 2 con quel progetto selezionato. |
 | La modalità Personal non viene proposta, oppure la pagina chiede un'organizzazione | L'account appartiene a un'organizzazione Google Workspace il cui amministratore limita le app. Chiedi a lui, oppure usa un account Google personale. |

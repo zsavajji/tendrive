@@ -11,9 +11,10 @@ không hết hạn.
 | **URL chuyển hướng** | không cần đăng ký |
 | **Bạn nhận được** | một Client ID kết thúc bằng `.apps.googleusercontent.com`, và một Client secret bắt đầu bằng `GOCSPX-` |
 
-::: info Chỉ một tài khoản Google
+::: info Mỗi tài khoản Google một ứng dụng
 Ứng dụng Personal chỉ cho tài khoản Google đã tạo ra nó đăng nhập; mọi tài khoản khác đều bị từ chối với
 `client_user_mismatch`. Hãy tạo nó khi đang đăng nhập bằng tài khoản có Drive mà bạn muốn dùng trong Tendrive.
+Với các tài khoản Google khác, xem [Thêm tài khoản Google](#more-google-accounts).
 :::
 
 ## 1. Tạo ứng dụng
@@ -45,11 +46,26 @@ Mở [Google Auth Platform → Clients](https://console.cloud.google.com/auth/cl
 client, chạm **Add secret**, sao chép secret mới và lưu nó vào Tendrive. Rồi tắt và xóa cái cũ.
 :::
 
+## 4. Thêm tài khoản Google {#more-google-accounts}
+
+Mỗi tài khoản Google cần ứng dụng Personal riêng của nó, và Tendrive có thể cấp cho mỗi tài khoản một khóa riêng.
+
+1. Trong trình duyệt, đăng nhập Google bằng tài khoản **kia** (hoặc dùng cửa sổ riêng tư), rồi làm lại bước 1 và 2
+   với tài khoản đó: bạn có ứng dụng thứ hai, trong dự án thứ hai, với Client ID và secret riêng.
+2. Trong Tendrive, chọn **Thêm dịch vụ → Google Drive**. Giữ nguyên khóa trong Cài đặt: nó thuộc về tài khoản đầu
+   tiên của bạn.
+3. Điền **Client ID chỉ cho tài khoản này** và **Client secret chỉ cho tài khoản này** bằng giá trị của ứng dụng thứ
+   hai, rồi chạm **Thêm**.
+4. Đăng nhập bằng tài khoản thứ hai.
+
+**Chi tiết** của tài khoản khi đó ghi **Khóa riêng của tài khoản này**. Để quay lại khóa trong Cài đặt, mở tài
+khoản, chọn **Sửa**, xóa trống Client ID của tài khoản này, **Lưu**, rồi **Đăng nhập lại**.
+
 ## Khắc phục sự cố
 
 | Bạn thấy | Hãy làm |
 | --- | --- |
-| `client_user_mismatch` | Bạn đã đăng nhập bằng một tài khoản Google khác với tài khoản đã tạo ứng dụng. Hãy chọn tài khoản đó khi đăng nhập. |
+| `client_user_mismatch` | Bạn đã đăng nhập bằng một tài khoản Google khác với tài khoản đã tạo ứng dụng. Hãy chọn tài khoản đó khi đăng nhập, hoặc cấp cho tài khoản này khóa của ứng dụng riêng của nó (bước 4). |
 | `invalid_client` | Client ID hoặc secret bị dán sai, hoặc secret đã bị xóa. Tạo secret mới (mẹo ở trên). |
 | `Google Drive API has not been used in project … or it is disabled` | API chưa bật trong dự án của ứng dụng. Làm bước 2 khi đã chọn dự án đó. |
 | Chế độ Personal không được đưa ra, hoặc trang đòi một tổ chức | Tài khoản thuộc một tổ chức Google Workspace mà quản trị viên hạn chế ứng dụng. Hãy hỏi họ, hoặc dùng tài khoản Google cá nhân. |

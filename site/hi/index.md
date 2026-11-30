@@ -6,7 +6,10 @@ hero:
   tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP और S3, किसी भी आम फ़ोल्डर की तरह खुलते हैं।
   actions:
     - theme: brand
-      text: अपनी कुंजियाँ बनाएँ
+      text: Tendrive क्या है
+      link: /hi/introduction
+    - theme: alt
+      text: सेवा सेटअप
       link: /hi/keys/
     - theme: alt
       text: GitHub पर सोर्स कोड

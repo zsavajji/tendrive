@@ -6,7 +6,10 @@ hero:
   tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP і S3 відкриваються як звичайна тека.
   actions:
     - theme: brand
-      text: Створити власні ключі
+      text: Що таке Tendrive
+      link: /uk/introduction
+    - theme: alt
+      text: Налаштування сервісів
       link: /uk/keys/
     - theme: alt
       text: Вихідний код на GitHub

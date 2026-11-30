@@ -8,8 +8,9 @@ type Labels = {
   lang: string
   label: string
   description: string
-  keys: string // nav entry and sidebar group
-  why: string // first sidebar item
+  intro: string // the introduction page
+  setup: string // nav entry and sidebar group of the service pages
+  keys: string // first page of the service setup: why your own keys
   yandex: string
   outline: string
   prev: string
@@ -35,7 +36,7 @@ const labels: Record<string, Labels> = {
   root: {
     lang: 'en', label: 'English',
     description: 'Cloud storage in the BlackBerry 10 File Manager',
-    keys: 'Your own keys', why: 'Why and how', yandex: 'Yandex Disk',
+    intro: 'Introduction', setup: 'Service setup', keys: 'Your own keys', yandex: 'Yandex Disk',
     outline: 'On this page', prev: 'Previous page', next: 'Next page', updated: 'Last updated',
     top: 'Return to top', menu: 'Menu', appearance: 'Appearance',
     light: 'Switch to light theme', dark: 'Switch to dark theme', langMenu: 'Change language',
@@ -45,7 +46,7 @@ const labels: Record<string, Labels> = {
   it: {
     lang: 'it', label: 'Italiano',
     description: 'Il tuo cloud nel File Manager di BlackBerry 10',
-    keys: 'Le tue chiavi', why: 'Perché e come', yandex: 'Yandex Disk',
+    intro: 'Introduzione', setup: 'Configurazione dei servizi', keys: 'Le tue chiavi', yandex: 'Yandex Disk',
     outline: 'In questa pagina', prev: 'Pagina precedente', next: 'Pagina successiva', updated: 'Ultimo aggiornamento',
     top: 'Torna su', menu: 'Menu', appearance: 'Aspetto',
     light: 'Passa al tema chiaro', dark: 'Passa al tema scuro', langMenu: 'Cambia lingua',
@@ -55,7 +56,7 @@ const labels: Record<string, Labels> = {
   fr: {
     lang: 'fr', label: 'Français',
     description: 'Votre stockage cloud dans le Gestionnaire de fichiers de BlackBerry 10',
-    keys: 'Vos propres clés', why: 'Pourquoi et comment', yandex: 'Yandex Disk',
+    intro: 'Introduction', setup: 'Configuration des services', keys: 'Vos propres clés', yandex: 'Yandex Disk',
     outline: 'Sur cette page', prev: 'Page précédente', next: 'Page suivante', updated: 'Dernière mise à jour',
     top: 'Retour en haut', menu: 'Menu', appearance: 'Apparence',
     light: 'Passer au thème clair', dark: 'Passer au thème sombre', langMenu: 'Changer de langue',
@@ -65,7 +66,7 @@ const labels: Record<string, Labels> = {
   pl: {
     lang: 'pl', label: 'Polski',
     description: 'Twoja chmura w File Manager na BlackBerry 10',
-    keys: 'Własne klucze', why: 'Dlaczego i jak', yandex: 'Yandex Disk',
+    intro: 'Wprowadzenie', setup: 'Konfiguracja usług', keys: 'Własne klucze', yandex: 'Yandex Disk',
     outline: 'Na tej stronie', prev: 'Poprzednia strona', next: 'Następna strona', updated: 'Ostatnia aktualizacja',
     top: 'Wróć na górę', menu: 'Menu', appearance: 'Wygląd',
     light: 'Przełącz na jasny motyw', dark: 'Przełącz na ciemny motyw', langMenu: 'Zmień język',
@@ -75,7 +76,7 @@ const labels: Record<string, Labels> = {
   ru: {
     lang: 'ru', label: 'Русский',
     description: 'Ваше облако в File Manager на BlackBerry 10',
-    keys: 'Свои ключи', why: 'Зачем и как', yandex: 'Yandex Disk',
+    intro: 'Введение', setup: 'Настройка сервисов', keys: 'Свои ключи', yandex: 'Yandex Disk',
     outline: 'На этой странице', prev: 'Предыдущая страница', next: 'Следующая страница', updated: 'Последнее обновление',
     top: 'Наверх', menu: 'Меню', appearance: 'Внешний вид',
     light: 'Включить светлую тему', dark: 'Включить тёмную тему', langMenu: 'Сменить язык',
@@ -85,7 +86,7 @@ const labels: Record<string, Labels> = {
   uk: {
     lang: 'uk', label: 'Українська',
     description: 'Ваша хмара у File Manager на BlackBerry 10',
-    keys: 'Власні ключі', why: 'Навіщо і як', yandex: 'Yandex Disk',
+    intro: 'Вступ', setup: 'Налаштування сервісів', keys: 'Власні ключі', yandex: 'Yandex Disk',
     outline: 'На цій сторінці', prev: 'Попередня сторінка', next: 'Наступна сторінка', updated: 'Останнє оновлення',
     top: 'Нагору', menu: 'Меню', appearance: 'Вигляд',
     light: 'Увімкнути світлу тему', dark: 'Увімкнути темну тему', langMenu: 'Змінити мову',
@@ -95,7 +96,7 @@ const labels: Record<string, Labels> = {
   vi: {
     lang: 'vi', label: 'Tiếng Việt',
     description: 'Kho lưu trữ đám mây trong File Manager của BlackBerry 10',
-    keys: 'Khóa của riêng bạn', why: 'Vì sao và làm thế nào', yandex: 'Yandex Disk',
+    intro: 'Giới thiệu', setup: 'Thiết lập dịch vụ', keys: 'Khóa của riêng bạn', yandex: 'Yandex Disk',
     outline: 'Trên trang này', prev: 'Trang trước', next: 'Trang sau', updated: 'Cập nhật lần cuối',
     top: 'Lên đầu trang', menu: 'Menu', appearance: 'Giao diện',
     light: 'Chuyển sang giao diện sáng', dark: 'Chuyển sang giao diện tối', langMenu: 'Đổi ngôn ngữ',
@@ -105,7 +106,7 @@ const labels: Record<string, Labels> = {
   hi: {
     lang: 'hi', label: 'हिन्दी',
     description: 'BlackBerry 10 के File Manager में आपका क्लाउड स्टोरेज',
-    keys: 'आपकी अपनी कुंजियाँ', why: 'क्यों और कैसे', yandex: 'Yandex Disk',
+    intro: 'परिचय', setup: 'सेवा सेटअप', keys: 'आपकी अपनी कुंजियाँ', yandex: 'Yandex Disk',
     outline: 'इस पेज पर', prev: 'पिछला पेज', next: 'अगला पेज', updated: 'आखिरी अपडेट',
     top: 'ऊपर जाएँ', menu: 'मेनू', appearance: 'रूप',
     light: 'हल्की थीम चुनें', dark: 'गहरी थीम चुनें', langMenu: 'भाषा बदलें',
@@ -115,7 +116,7 @@ const labels: Record<string, Labels> = {
   id: {
     lang: 'id', label: 'Bahasa Indonesia',
     description: 'Penyimpanan cloud Anda di File Manager BlackBerry 10',
-    keys: 'Kunci Anda sendiri', why: 'Mengapa dan bagaimana', yandex: 'Yandex Disk',
+    intro: 'Pengantar', setup: 'Penyiapan layanan', keys: 'Kunci Anda sendiri', yandex: 'Yandex Disk',
     outline: 'Di halaman ini', prev: 'Halaman sebelumnya', next: 'Halaman berikutnya', updated: 'Terakhir diperbarui',
     top: 'Kembali ke atas', menu: 'Menu', appearance: 'Tampilan',
     light: 'Beralih ke tema terang', dark: 'Beralih ke tema gelap', langMenu: 'Ganti bahasa',
@@ -127,12 +128,19 @@ const labels: Record<string, Labels> = {
 // Nav, sidebar and the theme's own UI strings for one locale. `p` is '' for English, '/it' for Italian...
 function theme(p: string, l: Labels): DefaultTheme.Config {
   return {
-    nav: [{ text: l.keys, link: `${p}/keys/` }],
+    nav: [
+      { text: l.intro, link: `${p}/introduction` },
+      { text: l.setup, link: `${p}/keys/` },
+    ],
     sidebar: [
       {
-        text: l.keys,
+        text: 'Tendrive',
+        items: [{ text: l.intro, link: `${p}/introduction` }],
+      },
+      {
+        text: l.setup,
         items: [
-          { text: l.why, link: `${p}/keys/` },
+          { text: l.keys, link: `${p}/keys/` },
           { text: 'Google Drive', link: `${p}/keys/drive` },
           { text: 'OneDrive', link: `${p}/keys/onedrive` },
           { text: 'Dropbox', link: `${p}/keys/dropbox` },

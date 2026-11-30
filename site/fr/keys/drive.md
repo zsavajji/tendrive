@@ -11,9 +11,10 @@ pas.
 | **URL de redirection** | rien à enregistrer |
 | **Vous obtenez** | un Client ID qui se termine par `.apps.googleusercontent.com`, et un Client secret qui commence par `GOCSPX-` |
 
-::: info Un seul compte Google
+::: info Une application par compte Google
 Une application Personal ne laisse entrer que le compte Google qui l'a créée ; tout autre est refusé avec
 `client_user_mismatch`. Créez-la en étant connecté avec le compte dont vous voulez le Drive dans Tendrive.
+Pour d'autres comptes Google, voir [Plusieurs comptes Google](#more-google-accounts).
 :::
 
 ## 1. Créer l'application
@@ -49,11 +50,28 @@ l'application, ouvrez le client, touchez **Add secret**, copiez le nouveau et en
 désactivez et supprimez l'ancien.
 :::
 
+## 4. Plusieurs comptes Google {#more-google-accounts}
+
+Chaque compte Google a besoin de sa propre application Personal, et Tendrive peut donner à chaque compte sa propre
+clé.
+
+1. Dans le navigateur, connectez-vous à Google avec **l'autre** compte (ou utilisez une fenêtre privée), et refaites
+   avec lui les étapes 1 et 2 : vous obtenez une deuxième application, dans un deuxième projet, avec son propre
+   identifiant client et son propre secret.
+2. Dans Tendrive, **Ajouter un service → Google Drive**. Laissez la clé des Réglages telle quelle : elle appartient
+   à votre premier compte.
+3. Remplissez **Identifiant client pour ce compte seulement** et **Secret client pour ce compte seulement** avec les
+   valeurs de la deuxième application, puis touchez **Ajouter**.
+4. Connectez-vous avec le deuxième compte.
+
+Les **Détails** du compte indiquent alors **Clé propre à ce compte**. Pour revenir à la clé des Réglages, ouvrez le
+compte, choisissez **Modifier**, videz l'identifiant client de ce compte, **Enregistrer**, puis **Se reconnecter**.
+
 ## Dépannage
 
 | Vous voyez | Que faire |
 | --- | --- |
-| `client_user_mismatch` | Vous vous êtes connecté avec un autre compte Google que celui qui a créé l'application. Choisissez ce compte à la connexion. |
+| `client_user_mismatch` | Vous vous êtes connecté avec un autre compte Google que celui qui a créé l'application. Choisissez ce compte à la connexion, ou donnez à ce compte la clé de sa propre application (étape 4). |
 | `invalid_client` | L'identifiant client ou le secret a été mal collé, ou le secret a été supprimé. Créez un nouveau secret (astuce plus haut). |
 | `Google Drive API has not been used in project … or it is disabled` | L'API n'est pas activée dans le projet de l'application. Faites l'étape 2 en ayant ce projet sélectionné. |
 | Le mode Personal n'est pas proposé, ou la page demande une organisation | Le compte appartient à une organisation Google Workspace dont l'administrateur restreint les applications. Demandez-lui, ou utilisez un compte Google personnel. |

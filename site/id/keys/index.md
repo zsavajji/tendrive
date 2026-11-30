@@ -47,9 +47,16 @@ Client ID panjangnya 15 sampai 80 karakter; tidak ada yang mau mengetiknya. Pili
 
 ## Mengganti atau menghapus kunci
 
-Simpan kunci baru di **Pengaturan → Kunci OAuth**, lalu buka setiap akun layanan itu dan pilih **Masuk lagi**: akun
-beralih ke kunci baru. **Hapus** membuang kunci; akun tetap berfungsi, tetapi **Masuk lagi** berikutnya
-memerlukan kunci.
+Kunci di **Pengaturan → Kunci OAuth** adalah kunci yang dipakai setiap akun baru dari layanan itu. Simpan kunci baru
+di sana, lalu buka setiap akun yang memakainya dan pilih **Masuk lagi**: akun beralih ke kunci baru. **Hapus**
+membuang kunci; akun tetap berfungsi, tetapi **Masuk lagi** berikutnya memerlukan kunci.
+
+## Kunci untuk satu akun saja
+
+Sebuah akun juga dapat memiliki kunci sendiri, misalnya akun Google kedua (setiap akun Google memerlukan
+aplikasinya sendiri). Saat menambahkan akun, isi **Client ID khusus akun ini** dan **Client secret khusus akun ini**;
+pada akun yang sudah ada, pakai **Ubah**, lalu **Masuk lagi**. **Detail**-nya bertuliskan **Kunci milik akun ini**.
+Kosongkan Client ID itu untuk kembali ke kunci di Pengaturan.
 
 ## Saat proses masuk gagal
 

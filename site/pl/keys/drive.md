@@ -10,9 +10,10 @@ dla Twojego konta. To nic nie kosztuje, Google jej nie sprawdza, a logowanie nie
 | **Adres przekierowania** | nic do rejestrowania |
 | **Dostajesz** | Client ID kończący się na `.apps.googleusercontent.com` i Client secret zaczynający się od `GOCSPX-` |
 
-::: info Jedno konto Google
+::: info Jedna aplikacja na konto Google
 Aplikacja Personal wpuszcza tylko konto Google, które ją utworzyło; każde inne jest odrzucane z
 `client_user_mismatch`. Utwórz ją, będąc zalogowanym na konto, którego Dysk chcesz mieć w Tendrive.
+Dla kolejnych kont Google zobacz [Więcej kont Google](#more-google-accounts).
 :::
 
 ## 1. Utwórz aplikację
@@ -47,11 +48,26 @@ Otwórz [Google Auth Platform → Clients](https://console.cloud.google.com/auth
 klienta, dotknij **Add secret**, skopiuj nowy i zapisz go w Tendrive. Potem wyłącz i usuń stary.
 :::
 
+## 4. Więcej kont Google {#more-google-accounts}
+
+Każde konto Google potrzebuje własnej aplikacji Personal, a Tendrive może dać każdemu kontu własny klucz.
+
+1. W przeglądarce zaloguj się do Google **drugim** kontem (albo użyj okna prywatnego) i wykonaj z nim jeszcze raz
+   kroki 1 i 2: dostaniesz drugą aplikację, w drugim projekcie, z własnym identyfikatorem klienta i sekretem.
+2. W Tendrive wybierz **Dodaj usługę → Google Drive**. Klucza w Ustawieniach nie zmieniaj: należy do Twojego
+   pierwszego konta.
+3. Wypełnij **Identyfikator klienta tylko dla tego konta** i **Sekret klienta tylko dla tego konta** wartościami
+   drugiej aplikacji, potem dotknij **Dodaj**.
+4. Zaloguj się drugim kontem.
+
+W **Szczegółach** konta zobaczysz wtedy napis **Własny klucz tego konta**. Aby wrócić do klucza z Ustawień, otwórz
+konto, wybierz **Edytuj**, opróżnij identyfikator klienta tego konta, **Zapisz**, potem **Zaloguj się ponownie**.
+
 ## Rozwiązywanie problemów
 
 | Co widzisz | Co zrobić |
 | --- | --- |
-| `client_user_mismatch` | Zalogowałeś się innym kontem Google niż to, które utworzyło aplikację. Wybierz to konto przy logowaniu. |
+| `client_user_mismatch` | Zalogowałeś się innym kontem Google niż to, które utworzyło aplikację. Wybierz to konto przy logowaniu albo daj temu kontu klucz jego własnej aplikacji (krok 4). |
 | `invalid_client` | Client ID lub sekret został źle wklejony albo sekret usunięto. Utwórz nowy sekret (wskazówka wyżej). |
 | `Google Drive API has not been used in project … or it is disabled` | API nie jest włączone w projekcie aplikacji. Wykonaj krok 2, mając wybrany ten projekt. |
 | Tryb Personal nie jest oferowany albo strona prosi o organizację | Konto należy do organizacji Google Workspace, której administrator ogranicza aplikacje. Zapytaj go albo użyj osobistego konta Google. |

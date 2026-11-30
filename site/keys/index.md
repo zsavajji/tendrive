@@ -44,9 +44,16 @@ A Client ID is 15 to 80 characters long; nobody wants to type it. Pick one:
 
 ## Changing or removing a key
 
-Save a new key in **Settings → OAuth keys**, then open each account of that service and choose **Sign in again**:
-the account switches to the new key. **Clear** removes the key; accounts keep working, but the next
-**Sign in again** needs a key.
+The key in **Settings → OAuth keys** is the one every new account of that service uses. Save a new key there, then
+open each account that uses it and choose **Sign in again**: the account switches to the new key. **Clear** removes
+the key; accounts keep working, but the next **Sign in again** needs a key.
+
+## A key for one account only
+
+An account can also have a key of its own, for example a second Google account (each Google account needs its own
+app). When you add the account, fill **Client ID for this account only** and **Client secret for this account
+only**; on an existing account, use **Edit**, then **Sign in again**. Its **Details** say
+**This account's own key**. Empty that Client ID to go back to the key in Settings.
 
 ## When the sign-in fails
 

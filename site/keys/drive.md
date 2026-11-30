@@ -10,9 +10,10 @@ for your own account only. It is free, Google does not review it, and the sign-i
 | **Redirect URL** | nothing to register |
 | **You get** | a Client ID ending in `.apps.googleusercontent.com`, and a Client secret starting with `GOCSPX-` |
 
-::: info One Google account
+::: info One app per Google account
 A Personal app lets in only the Google account that created it; any other is refused with `client_user_mismatch`.
-Create it while signed in with the account whose Drive you want in Tendrive.
+Create it while signed in with the account whose Drive you want in Tendrive. For more Google accounts, see
+[More Google accounts](#_4-more-google-accounts).
 :::
 
 ## 1. Create the app
@@ -45,11 +46,25 @@ Open [Google Auth Platform → Clients](https://console.cloud.google.com/auth/cl
 client, tap **Add secret**, copy the new one and save it in Tendrive. Then disable and delete the old one.
 :::
 
+## 4. More Google accounts
+
+Each Google account needs its own Personal app, and Tendrive can give each account its own key.
+
+1. In the browser, sign in to Google with the **other** account (or use a private window), and do steps 1 and 2
+   again with it: you get a second app, in a second project, with its own Client ID and secret.
+2. In Tendrive, **Add service → Google Drive**. Leave the key in Settings as it is: it belongs to your first account.
+3. Fill **Client ID for this account only** and **Client secret for this account only** with the second app's
+   values, then tap **Add**.
+4. Sign in with the second account.
+
+The account's **Details** then say **This account's own key**. To go back to the key in Settings, open the account,
+choose **Edit**, empty the Client ID for this account, **Save**, then **Sign in again**.
+
 ## Troubleshooting
 
 | You see | Do this |
 | --- | --- |
-| `client_user_mismatch` | You signed in with another Google account than the one that created the app. Choose that account at sign-in. |
+| `client_user_mismatch` | You signed in with another Google account than the one that created the app. Choose that account at sign-in, or give this account the key of its own app (step 4). |
 | `invalid_client` | The Client ID or secret was pasted wrong, or the secret was deleted. Make a new secret (tip above). |
 | `Google Drive API has not been used in project … or it is disabled` | The API is not on in the app's project. Do step 2 with that project selected. |
 | Personal mode is not offered, or the page asks for an organization | The account belongs to a Google Workspace organization whose administrator restricts apps. Ask them, or use a personal Google account. |

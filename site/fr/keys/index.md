@@ -50,9 +50,18 @@ Un identifiant client fait de 15 à 80 caractères : personne n'a envie de le ta
 
 ## Changer ou retirer une clé
 
-Enregistrez une nouvelle clé dans **Réglages → Clés OAuth**, puis ouvrez chaque compte de ce service et choisissez
-**Se reconnecter** : le compte passe à la nouvelle clé. **Effacer** retire la clé ; les comptes continuent de
-fonctionner, mais le prochain **Se reconnecter** demandera une clé.
+La clé de **Réglages → Clés OAuth** est celle que chaque nouveau compte de ce service utilise. Enregistrez-y une
+nouvelle clé, puis ouvrez chaque compte qui l'utilise et choisissez **Se reconnecter** : le compte passe à la
+nouvelle clé. **Effacer** retire la clé ; les comptes continuent de fonctionner, mais le prochain
+**Se reconnecter** demandera une clé.
+
+## Une clé pour un seul compte
+
+Un compte peut aussi avoir sa propre clé, par exemple un deuxième compte Google (chaque compte Google a besoin de
+sa propre application). Quand vous ajoutez le compte, remplissez **Identifiant client pour ce compte seulement** et
+**Secret client pour ce compte seulement** ; sur un compte existant, utilisez **Modifier**, puis **Se reconnecter**.
+Ses **Détails** indiquent **Clé propre à ce compte**. Videz cet identifiant client pour revenir à la clé des
+Réglages.
 
 ## Quand la connexion échoue
 

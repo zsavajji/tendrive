@@ -47,9 +47,17 @@ Identyfikator klienta ma od 15 do 80 znaków i nikt nie chce go przepisywać. Wy
 
 ## Zmiana lub usunięcie klucza
 
-Zapisz nowy klucz w **Ustawienia → Klucze OAuth**, potem otwórz każde konto tej usługi i wybierz
-**Zaloguj się ponownie**: konto przejdzie na nowy klucz. **Wyczyść** usuwa klucz; konta nadal działają, ale
-następne **Zaloguj się ponownie** będzie wymagać klucza.
+Klucz z **Ustawienia → Klucze OAuth** jest tym, którego używa każde nowe konto tej usługi. Zapisz tam nowy klucz,
+potem otwórz każde konto, które go używa, i wybierz **Zaloguj się ponownie**: konto przejdzie na nowy klucz.
+**Wyczyść** usuwa klucz; konta nadal działają, ale następne **Zaloguj się ponownie** będzie wymagać klucza.
+
+## Klucz tylko dla jednego konta
+
+Konto może też mieć własny klucz, na przykład drugie konto Google (każde konto Google potrzebuje własnej
+aplikacji). Gdy dodajesz konto, wypełnij **Identyfikator klienta tylko dla tego konta** i
+**Sekret klienta tylko dla tego konta**; przy istniejącym koncie użyj **Edytuj**, potem **Zaloguj się ponownie**.
+Jego **Szczegóły** mówią **Własny klucz tego konta**. Opróżnij ten identyfikator klienta, aby wrócić do klucza
+z Ustawień.
 
 ## Gdy logowanie się nie udaje
 

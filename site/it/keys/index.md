@@ -48,9 +48,17 @@ Un Client ID è lungo da 15 a 80 caratteri: nessuno vuole digitarlo. Scegli una 
 
 ## Cambiare o togliere una chiave
 
-Salva una nuova chiave in **Impostazioni → Chiavi OAuth**, poi apri ogni account di quel servizio e scegli
-**Accedi di nuovo**: l'account passa alla nuova chiave. **Cancella** toglie la chiave; gli account continuano a
-funzionare, ma al prossimo **Accedi di nuovo** serve una chiave.
+La chiave in **Impostazioni → Chiavi OAuth** è quella che usa ogni nuovo account di quel servizio. Salva lì una
+nuova chiave, poi apri ogni account che la usa e scegli **Accedi di nuovo**: l'account passa alla nuova chiave.
+**Cancella** toglie la chiave; gli account continuano a funzionare, ma al prossimo **Accedi di nuovo** serve una
+chiave.
+
+## Una chiave per un solo account
+
+Un account può avere anche una chiave sua, per esempio un secondo account Google (ogni account Google ha bisogno
+di una propria app). Quando aggiungi l'account, compila **Client ID solo per questo account** e
+**Client secret solo per questo account**; su un account esistente usa **Modifica**, poi **Accedi di nuovo**. I suoi
+**Dettagli** dicono **La chiave di questo account**. Svuota quel Client ID per tornare alla chiave nelle Impostazioni.
 
 ## Quando l'accesso non riesce
 

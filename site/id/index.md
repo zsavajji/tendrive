@@ -6,7 +6,10 @@ hero:
   tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP, dan S3, dibuka seperti folder biasa.
   actions:
     - theme: brand
-      text: Buat kunci Anda
+      text: Apa itu Tendrive
+      link: /id/introduction
+    - theme: alt
+      text: Penyiapan layanan
       link: /id/keys/
     - theme: alt
       text: Kode sumber di GitHub
