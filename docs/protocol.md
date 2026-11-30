@@ -54,7 +54,7 @@ reason an enabled account is not serving (English), else empty.
 
 | `cmd` | Fields | `result` |
 |---|---|---|
-| `hello` | `token`, `proto` | `{"version":"0.1.0","rclone":"v1.76.0","memMB":128,"locked":false}` |
+| `hello` | `token`, `proto` | `{"version":"1.0.0","rclone":"v1.76.0","memMB":128,"locked":false}` |
 | `status` | | `{"version":…,"rclone":…,"memMB":…,"secret":"…","remotes":[Remote…],"uploads":[Upload…],"signin":{"name":…,"url":…},"locked":false}` (`signin` is `null` when none is waiting) |
 | `remote.create` | `name`, `type`, `params` (an object of strings), `advanced` (optional boolean, not in `params`) | a `Step` |
 | `remote.answer` | `name`, `state`, `result` (a string) | a `Step` |

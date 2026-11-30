@@ -3,7 +3,7 @@
     <!-- Fixed for good: a new id is a different app beside this one, and uninstalling deletes data/. -->
     <id>com.zsavajji.tendrive</id>
     <name>Tendrive</name>
-    <versionNumber>0.1.0</versionNumber>
+    <versionNumber>1.0.0</versionNumber>
     <!-- Overwritten at packaging by -buildIdFile (scripts/build-app.sh): the installer keeps the old app when
          Package-Version (versionNumber.buildId) did not change. -->
     <buildId>1</buildId>
