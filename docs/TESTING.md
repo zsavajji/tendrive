@@ -219,7 +219,7 @@ through the Cascades launcher: `ui.log` should show `main` within about 0.2 s of
 icon, dark theme in the app's blue, and no quit. If it quits at start or a page never opens, it is a QML
 error: create `<data>/check-qml`, relaunch, read `ui.log`.
 
-**T2. Engine starts headless.** Main page line reads "Engine 1.0.0, rclone v1.76.0" and not "The engine is
+**T2. Engine starts headless.** Main page line reads "Engine 1.0.1, rclone v1.76.0" and not "The engine is
 not running". On the phone: `pidin arg | grep tendrived`; `tendrived.log` shows the version line, the
 `rlimit DATA: soft ..., hard ...` line (**expect 134217728 on the Classic with the addon**; 31457280 means
 not patched), `buffer size`, `N accounts`. The navigator must have been reached within 6 s (no "slain" in

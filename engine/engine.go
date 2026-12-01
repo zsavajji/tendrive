@@ -36,7 +36,7 @@ import (
 	"github.com/rclone/rclone/lib/oauthutil"
 )
 
-const version = "1.0.0"
+const version = "1.0.1"
 
 const (
 	firstPort     = 47811
