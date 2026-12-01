@@ -3,7 +3,7 @@ layout: home
 hero:
   name: Tendrive
   text: Ваше облако в File Manager на BlackBerry 10
-  tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP и S3 открываются как обычная папка.
+  tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP, SMB и S3 открываются как обычная папка.
   actions:
     - theme: brand
       text: Что такое Tendrive

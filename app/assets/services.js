@@ -12,7 +12,7 @@ function keysGuideUrl(type) {
     return guideUrl("keys/" + type);
 }
 
-// The ten services Tendrive can add: one table. The fields are rclone's own option names (docs/protocol.md,
+// The eleven services Tendrive can add: one table. The fields are rclone's own option names (docs/protocol.md,
 // "What remote.create takes"); an OAuth service has only the optional key of the account itself (client_id and
 // client_secret, `ownKey`), its default being Settings' (docs/protocol.md, "OAuth keys"). Not a library (no
 // .pragma): lupdate cannot read those, and qsTr needs the importing document.
@@ -70,6 +70,14 @@ function list() {
             { key: "key_file", label: qsTr("Private key file"), kind: "file" },
             { key: "key_file_pass", label: qsTr("Key passphrase"), kind: "password" },
             { key: "folder", label: qsTr("Folder (optional)"), kind: "text", hint: "/srv/files" }
+        ] },
+        { type: "smb", icon: "asset:///images/svc_smb.png", base: "SMB", title: qsTr("SMB (Windows share)"), oauth: false, fields: [
+            { key: "host", label: qsTr("Host"), kind: "text", required: true },
+            { key: "port", label: qsTr("Port"), kind: "number", hint: "445" },
+            { key: "user", label: qsTr("User name"), kind: "text" },
+            { key: "pass", label: qsTr("Password"), kind: "password" },
+            { key: "domain", label: qsTr("Domain"), kind: "text", hint: "WORKGROUP" },
+            { key: "folder", label: qsTr("Folder (optional)"), kind: "text", hint: "share/folder" }
         ] },
         { type: "s3", icon: "asset:///images/svc_s3.png", base: "S3", title: qsTr("S3 storage"), oauth: false, fields: [
             { key: "provider", label: qsTr("Provider"), kind: "choice", options: [

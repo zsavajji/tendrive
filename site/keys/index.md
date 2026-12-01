@@ -8,7 +8,7 @@ Tendrive does not ship a shared registration: a key built into the app could be 
 then the service would block it for everyone. You create your own instead, once per service. It is free, it is
 yours alone, and nobody else's use can slow it down or get it blocked.
 
-MEGA, WebDAV, FTP, SFTP and S3 need no key: they sign in with their own user name and password or key file.
+MEGA, WebDAV, FTP, SFTP, SMB and S3 need no key: they sign in with their own user name and password or key file.
 
 ## Before you start
 

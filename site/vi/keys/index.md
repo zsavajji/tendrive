@@ -8,7 +8,7 @@ Tendrive không đi kèm bản đăng ký dùng chung: một khóa nhúng sẵn 
 dịch vụ sẽ chặn nó với mọi người. Vì vậy bạn tự tạo khóa của mình, một lần cho mỗi dịch vụ. Nó miễn phí, chỉ của
 riêng bạn, và việc người khác dùng không thể làm nó chậm đi hay bị chặn.
 
-MEGA, WebDAV, FTP, SFTP và S3 không cần khóa: chúng đăng nhập bằng tên người dùng và mật khẩu riêng, hoặc tệp khóa.
+MEGA, WebDAV, FTP, SFTP, SMB và S3 không cần khóa: chúng đăng nhập bằng tên người dùng và mật khẩu riêng, hoặc tệp khóa.
 
 ## Trước khi bắt đầu
 

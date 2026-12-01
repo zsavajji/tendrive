@@ -3,7 +3,7 @@ layout: home
 hero:
   name: Tendrive
   text: Twoja chmura w File Manager na BlackBerry 10
-  tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP i S3, otwierane jak każdy zwykły folder.
+  tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP, SMB i S3, otwierane jak każdy zwykły folder.
   actions:
     - theme: brand
       text: Czym jest Tendrive

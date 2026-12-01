@@ -7,7 +7,7 @@
   icon-{86,90,96,110,144}.png    the app icon: a white cloud on a blue rounded square
   splash-<w>x<h>.png             the cloud in the same blue, centred on black
   ic_*.png                       action bar glyphs, 81 x 81, white on transparent
-  svc_{webdav,ftp,sftp}.png      service glyphs for the protocols, 81 x 81, white on transparent
+  svc_{webdav,ftp,sftp,smb}.png  service glyphs for the protocols, 81 x 81, white on transparent
   ../../public/icons/<choice>/   the File Manager's icon of a source (one folder per service and `tendrive`): the
                                  four files it reads, 81 x 81, a grey glyph on transparent: dark grey under the colour
                                  names, light grey under the grayscale ones (see FM_NAMES)
@@ -286,7 +286,16 @@ def svc_sftp(p):            # a key: transfer over SSH
     p.line(rot([(1, C), (1, C + 13)]), WS)
 
 
-SERVICES = [svc_webdav, svc_ftp, svc_sftp]
+def svc_smb(p):             # a folder on a network line: a share of the local network
+    p.rect(6, 8, 30, 18, 2.5)
+    p.poly([(26, 8), (30, 8), (37, 15), (30, 15)])
+    p.rect(6, 13, 75, 50, 3)
+    p.rect(6, 20, 75, 23, 0, ink=0)
+    p.line([(C, 50), (C, 72)], WS, caps=False)
+    p.line([(9.5, 72), (71.5, 72)], WS)
+
+
+SERVICES = [svc_webdav, svc_ftp, svc_sftp, svc_smb]
 
 
 def logo(svg, f=1.0):
@@ -323,7 +332,7 @@ FM_NAMES = {"81x81-color-transparent.png": "dark", "81x81-color-transparent-etch
             "81x81-grayscale-transparent.png": "light", "81x81-grayscale-transparent-balance.png": "light"}
 FM_GREY = {"light": (220, 222, 223), "dark": (80, 80, 80)}
 FM_SHRINK = (SVC - 5) / SVC   # 5 px smaller than the app's service glyphs: they looked too big in the list (owner)
-FM_TYPES = ["drive", "onedrive", "dropbox", "box", "yandex", "mega", "webdav", "ftp", "sftp", "s3"]
+FM_TYPES = ["drive", "onedrive", "dropbox", "box", "yandex", "mega", "webdav", "ftp", "sftp", "smb", "s3"]
 
 
 def fm_icon(name, mask):

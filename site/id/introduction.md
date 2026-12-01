@@ -1,7 +1,7 @@
 # Tendrive
 
 Tendrive menempatkan penyimpanan cloud Anda di **File Manager** BlackBerry 10, di samping penyimpanan ponsel itu
-sendiri: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP, dan S3. Setiap akun adalah
+sendiri: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP, SMB, dan S3. Setiap akun adalah
 sebuah folder yang Anda buka seperti folder lain. Folder didaftar saat Anda membukanya dan berkas diambil saat Anda
 mengetuknya; apa yang Anda salin, ganti namanya, atau hapus dikembalikan ke layanan. Tidak ada yang dicerminkan di
 ponsel, dan setiap aplikasi yang membuka berkas lewat File Manager dapat memakai cloud Anda.
@@ -16,7 +16,7 @@ Dropbox, Box, Yandex, MEGA, atau BlackBerry. Gunakan dengan risiko Anda sendiri.
 
 **Akun**
 - Google Drive (My Drive dan Shared with me), OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP
-  (kata sandi atau kunci privat) dan penyimpanan yang kompatibel dengan S3.
+  (kata sandi atau kunci privat), SMB (berbagi Windows) dan penyimpanan yang kompatibel dengan S3.
 - Masuk lewat browser yang Anda pilih di ponsel; halaman Tendrive memberi tahu kapan harus kembali.
 - Ganti nama akun, ubah detail loginnya, urutkan ulang daftar, nyalakan dan matikan akun.
 - Detail akun: koneksi, penyimpanan yang terpakai dan yang kosong, kunci server SFTP, cache File Manager.

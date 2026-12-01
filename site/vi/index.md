@@ -3,7 +3,7 @@ layout: home
 hero:
   name: Tendrive
   text: Kho lưu trữ đám mây của bạn trong File Manager của BlackBerry 10
-  tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP và S3, mở như một thư mục bình thường.
+  tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP, SMB và S3, mở như một thư mục bình thường.
   actions:
     - theme: brand
       text: Tendrive là gì

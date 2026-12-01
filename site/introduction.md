@@ -1,7 +1,7 @@
 # Tendrive
 
 Tendrive puts your cloud storage in the BlackBerry 10 **File Manager**, next to the phone's own storage: Google
-Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP and S3. Each account is a folder you open
+Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP, SMB and S3. Each account is a folder you open
 like any other. A folder is listed when you open it and a file is fetched when you tap it; what you copy in,
 rename or delete goes back to the service. Nothing is mirrored on the phone, and every app that opens files
 through the File Manager can use your cloud.
@@ -16,7 +16,7 @@ Yandex, MEGA or BlackBerry. Use it at your own risk.
 
 **Accounts**
 - Google Drive (My Drive and Shared with me), OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP
-  (password or private key) and S3-compatible storage.
+  (password or private key), SMB (Windows shares) and S3-compatible storage.
 - Sign in through the browser you choose on the phone; Tendrive's page tells you when to go back.
 - Rename an account, change its login details, reorder the list, switch it on and off.
 - Account details: the connection, the storage used and free, the SFTP server's key, the File Manager's cache.

@@ -333,3 +333,16 @@ func TestSFTPFolder(t *testing.T) {
 	l.ok("remote.create", msg{"name": "t", "type": "local", "params": msg{}})
 	l.fails("bad_request", "remote.update", msg{"name": "t", "params": msg{"folder": "x"}})
 }
+
+// An SMB account takes a folder (share/path) and keeps it clean; no server is needed to store it.
+func TestSMBFolder(t *testing.T) {
+	data := t.TempDir()
+	p := startEngine(t, data, t.TempDir())
+	l := p.connect()
+	l.ok("status", nil)
+	l.fails("bad_request", "remote.create", msg{"name": "m", "type": "smb", "params": msg{"host": "127.0.0.1", "folder": "share/../x"}})
+	l.ok("remote.create", msg{"name": "m", "type": "smb", "params": msg{"host": "127.0.0.1", "port": "1", "folder": " share/dir/ "}})
+	if s := section(t, data, "m"); !strings.Contains(s, "type = smb\n") || !strings.Contains(s, "tendrive_folder = share/dir\n") {
+		t.Fatalf("section:\n%s", s)
+	}
+}

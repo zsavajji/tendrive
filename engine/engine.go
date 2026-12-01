@@ -68,7 +68,7 @@ var errReserved = &Error{"bad_name", "the File Manager refuses names that start 
 
 // The types the UI offers, and local for the tests.
 var types = map[string]bool{"drive": true, "onedrive": true, "dropbox": true, "box": true, "yandex": true,
-	"mega": true, "webdav": true, "ftp": true, "sftp": true, "s3": true, "local": true}
+	"mega": true, "webdav": true, "ftp": true, "sftp": true, "smb": true, "s3": true, "local": true}
 
 // Remote is an account as replies and events give it.
 type Remote struct {
@@ -84,7 +84,7 @@ type account struct {
 	Remote
 	order    int    // the user's order (tendrive_order); not in the JSON
 	icon     string // the File Manager icon (tendrive_icon): iconService (or ""), iconTendrive or iconSystem
-	folder   string // the folder of an ftp or sftp server the account serves (tendrive_folder), "" for its root
+	folder   string // the folder of an ftp, sftp or smb server the account serves (tendrive_folder), "" for its root
 	serveID  string // rclone's id of the running WebDAV server
 	starting bool
 	gen      int // bumped by every stop, so a start that ends after it is dropped
@@ -404,7 +404,7 @@ func unpin(name string) bool {
 }
 
 // served is the rclone remote an account's WebDAV server serves, listings and uploads work in: the
-// account's folder (ftp and sftp) or its root.
+// account's folder (ftp, sftp and smb) or its root.
 func served(a *account) string {
 	if a.Type == "drive" {
 		return a.Name + ".all:"
@@ -421,7 +421,7 @@ func vfsName(a *account) string {
 	return a.Name
 }
 
-// cleanFolder checks the folder of an ftp or sftp account: spaces trimmed, a trailing / dropped
+// cleanFolder checks the folder of an ftp, sftp or smb account: spaces trimmed, a trailing / dropped
 // (but not a lone one); a line break or a .. element is refused. "" is no folder.
 func cleanFolder(v string) (string, error) {
 	v = strings.TrimSpace(v)
@@ -440,7 +440,8 @@ func cleanFolder(v string) (string, error) {
 }
 
 // folderType says which account types can serve a folder.
-func folderType(typ string) bool { return typ == "ftp" || typ == "sftp" }
+// An smb root lists the shares, so its folder is share[/path].
+func folderType(typ string) bool { return typ == "ftp" || typ == "sftp" || typ == "smb" }
 
 func (e *engine) handlers() {
 	s := e.srv
@@ -867,7 +868,8 @@ func (e *engine) about(req json.RawMessage) (any, error) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	f, err := cache.Get(ctx, a.Name+":")
+	// The account's folder: an smb root is the list of shares, which has no size; df on sftp gives the folder's disk.
+	f, err := cache.Get(ctx, a.Name+":"+a.folder)
 	if err != nil {
 		return nil, err
 	}
@@ -938,7 +940,7 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 			}
 		case k == "folder":
 			if !folderType(old.Type) {
-				return nil, badRequest("folder is for ftp and sftp accounts")
+				return nil, badRequest("folder is for ftp, sftp and smb accounts")
 			}
 			var err error
 			if folder, err = cleanFolder(v); err != nil {
@@ -1177,7 +1179,7 @@ func (e *engine) create(req json.RawMessage) (any, error) {
 	folder, hasFolder := r.Params["folder"]
 	if hasFolder {
 		if !folderType(r.Type) {
-			return nil, badRequest("folder is for ftp and sftp accounts")
+			return nil, badRequest("folder is for ftp, sftp and smb accounts")
 		}
 		var err error
 		if folder, err = cleanFolder(folder); err != nil {

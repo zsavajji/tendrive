@@ -177,6 +177,10 @@ Page {
                 url: "https://github.com/pkg/sftp"
             }
             LinkRow {
+                text: "cloudsoda/go-smb2 · BSD 2-Clause"
+                url: "https://github.com/cloudsoda/go-smb2"
+            }
+            LinkRow {
                 text: "HashiCorp go-cleanhttp, go-retryablehttp · MPL 2.0"
                 url: "https://github.com/hashicorp/go-retryablehttp"
             }

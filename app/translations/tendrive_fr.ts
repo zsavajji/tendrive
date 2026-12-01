@@ -1134,5 +1134,13 @@
         <source>Folder (optional)</source>
         <translation>Dossier (facultatif)</translation>
     </message>
+    <message>
+        <source>SMB (Windows share)</source>
+        <translation>SMB (partage Windows)</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>Domaine</translation>
+    </message>
 </context>
 </TS>

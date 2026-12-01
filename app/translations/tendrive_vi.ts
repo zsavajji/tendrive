@@ -1134,5 +1134,13 @@
         <source>Folder (optional)</source>
         <translation>Thư mục (không bắt buộc)</translation>
     </message>
+    <message>
+        <source>SMB (Windows share)</source>
+        <translation>SMB (thư mục chia sẻ Windows)</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>Miền</translation>
+    </message>
 </context>
 </TS>

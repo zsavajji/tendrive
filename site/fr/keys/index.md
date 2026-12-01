@@ -10,7 +10,7 @@ utilisée à mauvais escient, et le service la bloquerait alors pour tout le mon
 par service. Elle est gratuite, elle est à vous seul, et l'usage des autres ne peut ni la ralentir ni la faire
 bloquer.
 
-MEGA, WebDAV, FTP, SFTP et S3 n'ont pas besoin de clé : ils se connectent avec leur propre nom d'utilisateur et mot
+MEGA, WebDAV, FTP, SFTP, SMB et S3 n'ont pas besoin de clé : ils se connectent avec leur propre nom d'utilisateur et mot
 de passe, ou un fichier de clé.
 
 ## Avant de commencer

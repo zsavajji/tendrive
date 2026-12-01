@@ -9,7 +9,7 @@ Tendrive nie zawiera wspólnej rejestracji: klucz wbudowany w aplikację dałoby
 wtedy usługa zablokowałaby go wszystkim. Dlatego tworzysz własny, raz dla każdej usługi. Jest darmowy, należy
 tylko do Ciebie i nikt inny nie może go spowolnić ani doprowadzić do jego zablokowania.
 
-MEGA, WebDAV, FTP, SFTP i S3 nie potrzebują klucza: logują się własną nazwą użytkownika i hasłem albo plikiem klucza.
+MEGA, WebDAV, FTP, SFTP, SMB i S3 nie potrzebują klucza: logują się własną nazwą użytkownika i hasłem albo plikiem klucza.
 
 ## Zanim zaczniesz
 

@@ -1134,5 +1134,13 @@
         <source>Folder (optional)</source>
         <translation>Тека (необов’язково)</translation>
     </message>
+    <message>
+        <source>SMB (Windows share)</source>
+        <translation>SMB (мережева тека Windows)</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>Домен</translation>
+    </message>
 </context>
 </TS>

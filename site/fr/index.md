@@ -3,7 +3,7 @@ layout: home
 hero:
   name: Tendrive
   text: Votre stockage cloud dans le Gestionnaire de fichiers de BlackBerry 10
-  tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP et S3, ouverts comme n'importe quel dossier.
+  tagline: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP, SMB et S3, ouverts comme n'importe quel dossier.
   actions:
     - theme: brand
       text: Qu'est-ce que Tendrive

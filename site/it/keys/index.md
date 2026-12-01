@@ -8,7 +8,7 @@ Tendrive non include una registrazione condivisa: una chiave incorporata nell'ap
 in modo scorretto, e il servizio la bloccherebbe per tutti. Ne crei una tu, una volta per ogni servizio. È
 gratuita, è solo tua, e l'uso di altre persone non può rallentarla né farla bloccare.
 
-MEGA, WebDAV, FTP, SFTP e S3 non hanno bisogno di chiavi: accedi con il loro nome utente e password, o con un file
+MEGA, WebDAV, FTP, SFTP, SMB e S3 non hanno bisogno di chiavi: accedi con il loro nome utente e password, o con un file
 di chiave.
 
 ## Prima di iniziare

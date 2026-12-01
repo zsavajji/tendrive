@@ -2,7 +2,7 @@ import bb.cascades 1.4
 import "hub.js" as Hub
 import "services.js" as Services
 
-// The ten services; a tap opens the form of that service.
+// The eleven services; a tap opens the form of that service.
 Page {
     id: root
     // Fixed bars: no hiding while the list or page scrolls.

@@ -82,10 +82,10 @@ Decisions made with the owner (do not re-open without asking):
 - One File Manager source **per enabled account**, named like the account (`/accounts/1000/shared/<name>`).
   Ports 47811 to 47842, assigned by the engine at creation, fixed afterwards: at most 32 accounts.
 - Package id `com.zsavajji.tendrive` (never changes: a new id is another app, and uninstalling deletes data).
-- Services: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, Mega, WebDAV, FTP, SFTP (with key file), S3.
+- Services: Google Drive, OneDrive, Dropbox, Box, Yandex Disk, Mega, WebDAV, FTP, SFTP (with key file), SMB, S3.
   Every OAuth service needs the user's own client key (Settings → OAuth keys; guide: `site/`, published at https://zsavajji.github.io/tendrive/keys/): without one
   an account cannot be added or signed in again (`no_key`). Accounts made with rclone's shared client keep working.
-- Boot start: a 6-minute recurring timer, registered by its own setting, Settings (application menu) → "Start at boot" (`boot` in settings.ini; an install from before the setting existed takes the master switch's value as the default). The master switch "Show in File Manager" no longer touches it.
+- Boot start: a 6-minute recurring timer, registered by its own setting, Settings (application menu) → "Start at boot" (`boot` in settings.ini; an install from before the setting existed takes the "Enabled" switch's value as the default). The "Enabled" switch off removes the timer, and on puts it back when "Start at boot" is on (T26).
 - A Share target (card) uploads files into a chosen account and folder; SFTP key files are picked with a
   file picker and copied into the account.
 - The memory patch (`headless-mem` addon, 30 MiB cap to 128 MiB) is offered only on the About page.
@@ -473,6 +473,18 @@ off, the timer stays unregistered when "Enabled" goes on. (e) With "Enabled" off
 `ui.log`. Reboot (with the owner's approval) with "Enabled" off: the engine may come up from the boot timer's last fire, but no source is
 registered and it leaves by itself. Pass if all of this holds. The engine side is covered by `TestMasterSwitch`; the boot timer, the
 card and the File Manager are not.
+
+**T27. SMB account.** (Q10 and Classic; needs an SMB server on the LAN, e.g. Samba or a Windows PC, with a share holding a few files and a
+subfolder.) (a) Add service, SMB: the form has Host, Port (445), User name, Password, Domain (WORKGROUP) and "Folder (optional)" with the grey
+hint `share/folder`. Fill in the host and login, no folder, Add. The File Manager source lists the server's shares (no `IPC$`, no `ADMIN$`):
+open one, open a file, copy a file in, rename it, delete it; each shows on the server. (b) Edit the account, Folder `share/sub`, Save: the
+source (close the File Manager and open it again) shows that folder only, not the share list, and the Share card lists the subfolders of
+`share/sub` and uploads there. Clear the field, Save: the shares come back. (c) Account details: with a folder, "Used" and "Free" show the
+share's disk; with no folder (the share list) there are no size rows and no error. (d) Wrong password: the account shows an error, and
+`tendrived.log` has no loop of retries. (e) A guest share: empty user name and password, Add: the share opens. Pass if the shares, the
+folder, the Share card and the sizes work as above and a wrong password stays one error. Not covered by the engine tests, which have no SMB
+server (`TestSMBFolder` only checks that the folder is stored, cleaned and refused with a `..`): everything on the phone.
+
 ## 8. Known open points and risks (unverified unless said)
 
 - **PPS is empty after a reboot** (`/pps/system/filesystem/remote/*`, the `servers` list of `/pps/system/cfs/webdav/status`):

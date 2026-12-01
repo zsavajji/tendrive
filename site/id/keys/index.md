@@ -8,7 +8,7 @@ Tendrive tidak membawa pendaftaran bersama: kunci yang tertanam di aplikasi bisa
 layanan akan memblokirnya untuk semua orang. Karena itu Anda membuat kunci sendiri, sekali untuk tiap layanan. Gratis,
 hanya milik Anda, dan pemakaian orang lain tidak bisa memperlambatnya atau membuatnya diblokir.
 
-MEGA, WebDAV, FTP, SFTP, dan S3 tidak perlu kunci: semuanya masuk dengan nama pengguna dan kata sandi sendiri, atau
+MEGA, WebDAV, FTP, SFTP, SMB, dan S3 tidak perlu kunci: semuanya masuk dengan nama pengguna dan kata sandi sendiri, atau
 berkas kunci.
 
 ## Sebelum mulai

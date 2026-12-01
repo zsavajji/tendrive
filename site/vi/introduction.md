@@ -1,7 +1,7 @@
 # Tendrive
 
 Tendrive đưa kho lưu trữ đám mây của bạn vào **File Manager** của BlackBerry 10, ngay cạnh bộ nhớ của điện thoại:
-Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP và S3. Mỗi tài khoản là một thư mục mà
+Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP, SMB và S3. Mỗi tài khoản là một thư mục mà
 bạn mở như mọi thư mục khác. Thư mục được liệt kê khi bạn mở nó và tệp được tải về khi bạn chạm vào; những gì bạn
 sao chép vào, đổi tên hoặc xóa sẽ được gửi ngược lại dịch vụ. Không có gì được sao lưu đồng bộ vào điện thoại, và
 mọi ứng dụng mở tệp qua File Manager đều dùng được đám mây của bạn.
@@ -16,7 +16,7 @@ Yandex, MEGA hay BlackBerry. Hãy tự chịu rủi ro khi dùng.
 
 **Tài khoản**
 - Google Drive (My Drive và Shared with me), OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP
-  (mật khẩu hoặc khóa riêng) và dịch vụ lưu trữ tương thích S3.
+  (mật khẩu hoặc khóa riêng), SMB (thư mục chia sẻ Windows) và dịch vụ lưu trữ tương thích S3.
 - Đăng nhập qua trình duyệt bạn chọn trên điện thoại; trang của Tendrive cho biết khi nào quay lại.
 - Đổi tên tài khoản, đổi thông tin đăng nhập, sắp xếp lại danh sách, bật và tắt tài khoản.
 - Chi tiết tài khoản: kết nối, dung lượng đã dùng và còn trống, khóa của máy chủ SFTP, bộ nhớ đệm của File Manager.

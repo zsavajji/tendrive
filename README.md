@@ -25,7 +25,7 @@
 
 ---
 
-Tendrive puts Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP and S3
+Tendrive puts Google Drive, OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV, FTP, SFTP, SMB and S3
 accounts in the BlackBerry 10 File Manager, next to the phone's own storage. A folder is listed when
 you open it and a file is fetched when you tap it; what you copy in, rename or delete goes back to the
 service. Nothing is mirrored on the phone, and every app that opens files through the File Manager
@@ -47,10 +47,10 @@ app's **Guide** menu opens it in the phone's language. Its source is in [`site/`
 
 **Accounts**
 - Google Drive (My Drive and Shared with me), OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV,
-  FTP, SFTP (password or private key) and S3-compatible storage
+  FTP, SFTP (password or private key), SMB (Windows shares) and S3-compatible storage
 - Sign in through the browser you pick on the phone; Tendrive's page tells you when you can go back
 - Edit an account's login details, rename it, reorder the list, switch it on and off
-- An FTP or SFTP account can serve a folder of the server instead of its root
+- An FTP, SFTP or SMB account can serve a folder of the server instead of its root (for SMB, a share or a folder in it)
 - Account details: the connection, the storage used and free, the SFTP server's key, the File
   Manager's cache
 
