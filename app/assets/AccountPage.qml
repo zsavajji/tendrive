@@ -35,10 +35,10 @@ Page {
         }
         var service = Services.byType(remote.type);
         root.oauth = service ? service.oauth : false;
-        root.starting = remote.enabled && !remote.serving && remote.error == "";
+        root.starting = source.master && remote.enabled && !remote.serving && remote.error == "";
         root.editable = service != null;
         kindLabel.text = service ? service.title : remote.type;
-        stateLabel.text = Errors.stateText(remote);
+        stateLabel.text = Errors.stateText(remote, source.master);
         problem.text = remote.enabled && !remote.serving ? remote.error : "";
         if (power.checked != remote.enabled) {
             power.checked = remote.enabled;
@@ -153,7 +153,7 @@ Page {
         }
         var service = Services.byType(remote.type);
         root.addRow(qsTr("Service"), service ? service.title : remote.type, false);
-        root.addRow(qsTr("State"), Errors.stateText(remote), false);
+        root.addRow(qsTr("State"), Errors.stateText(remote, source.master), false);
         root.addRow(qsTr("Local port"), String(remote.port), false);
         if (source.master && remote.enabled) {
             root.addRow(qsTr("File Manager folder"), "/accounts/1000/shared/" + remote.name, false);
@@ -295,7 +295,7 @@ Page {
                         orientation: LayoutOrientation.LeftToRight
                     }
                     Label {
-                        text: qsTr("Show in File Manager")
+                        text: qsTr("Enabled")
                         verticalAlignment: VerticalAlignment.Center
                         layoutProperties: StackLayoutProperties {
                             spaceQuota: 1

@@ -151,8 +151,8 @@
         <translation>Видалити</translation>
     </message>
     <message>
-        <source>Show in File Manager</source>
-        <translation>Показати у File Manager</translation>
+        <source>Enabled</source>
+        <translation>Увімкнено</translation>
     </message>
     <message>
         <source>Details</source>
@@ -745,6 +745,10 @@
         <translation>Tendrive заблоковано. Спершу розблокуйте його.</translation>
     </message>
     <message>
+        <source>Tendrive is off. Turn it on in the app.</source>
+        <translation>Tendrive вимкнено. Увімкніть його в застосунку.</translation>
+    </message>
+    <message>
         <source>This service needs your own key. Add it in Settings, OAuth keys.</source>
         <translation>Для цього сервісу потрібен ваш власний ключ. Додайте його в Налаштуваннях, Ключі OAuth.</translation>
     </message>
@@ -872,8 +876,12 @@
         <translation>Звільнити місце</translation>
     </message>
     <message>
-        <source>Show in File Manager</source>
-        <translation>Показати у File Manager</translation>
+        <source>Enabled</source>
+        <translation>Увімкнено</translation>
+    </message>
+    <message>
+        <source>Off: your accounts are not in the File Manager, and nothing runs in the background once you close Tendrive.</source>
+        <translation>Вимк.: ваші облікові записи не показуються у File Manager, і після закриття Tendrive нічого не працює у фоні.</translation>
     </message>
     <message>
         <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled.</source>

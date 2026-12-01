@@ -16,7 +16,7 @@ class EngineLink;
 class Source : public QObject
 {
     Q_OBJECT
-    // The master switch ("Show in File Manager"), kept in settings.ini.
+    // The master switch ("Enabled": Tendrive on or off), kept in settings.ini.
     Q_PROPERTY(bool master READ master NOTIFY masterChanged)
     // "Start at boot" (the engine's boot timer), kept in settings.ini as `boot`; its own setting.
     Q_PROPERTY(bool bootStart READ bootStart NOTIFY bootStartChanged)
@@ -30,9 +30,9 @@ public:
     bool rootAvailable() const { return !m_helper.isEmpty(); }
     bool busy() const { return m_stage != Idle; }
 
-    // The master switch: kept, and a sync.
+    // The master switch: kept, told to the engine (master.apply), the boot timer follows it, and a sync.
     Q_INVOKABLE void setMaster(bool on);
-    // "Start at boot": kept, and the boot timer registered or removed.
+    // "Start at boot": kept, and the boot timer registered or removed (only while the master switch is on).
     Q_INVOKABLE void setBootStart(bool on);
     // The accounts as the engine gave them ([{name, port, enabled, ...}]) and the WebDAV secret: syncs
     // when the set of enabled accounts changed while the master switch is on (and once per run, which

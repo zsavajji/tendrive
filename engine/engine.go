@@ -122,6 +122,8 @@ type engine struct {
 	advanced bool       // that create asked for advanced setup: rclone's questions all reach the UI; with cfgMu held
 	opMu     sync.Mutex // one remote.set, remote.delete or new account at a time
 	serveMu  sync.Mutex // orders serve/start and serve/stop; taken before mu
+
+	idle func() // arms the check that ends an engine nobody uses while Tendrive is off (service)
 }
 
 // service is the headless engine of docs/protocol.md, section 7.
@@ -221,6 +223,25 @@ func service(args []string) {
 	if err != nil {
 		fs.Fatalf(nil, "control server: %v", err)
 	}
+	idleWait := 30 * time.Second
+	if os.Getenv("TENDRIVE_TEST_ENGINE") == "1" {
+		idleWait = 2 * time.Second
+	}
+	// With Tendrive off the engine serves nothing: it leaves once no UI is connected. A one-shot timer,
+	// armed by the last disconnect, by master.apply and at the start: an idle engine never polls.
+	check := func() {
+		e.mu.Lock()
+		uploading := e.uploading // runUploads arms the check again when its queue empties
+		e.mu.Unlock()
+		if !uploading && !masterOn(filepath.Join(data, "settings.ini")) && e.srv.Clients() == 0 {
+			select {
+			case stop <- syscall.SIGTERM:
+			default:
+			}
+		}
+	}
+	e.idle = func() { time.AfterFunc(idleWait, check) }
+	e.srv.OnIdle = e.idle
 	e.handlers()
 	go func() {
 		if err := e.srv.Serve(); err != nil {
@@ -228,6 +249,8 @@ func service(args []string) {
 		}
 	}()
 	e.startAll()
+	// A start nobody connects to (the boot timer's) ends by itself when Tendrive is off.
+	e.idle()
 	e.watchRecords()      // a record that appears gets its icon (icons.go)
 	go e.applyIcons()     // the records of a running File Manager
 	go e.restoreSources() // after a reboot PPS is empty; the app is not running (sources.go)
@@ -436,6 +459,7 @@ func (e *engine) handlers() {
 	s.HandleAsync("list", g(e.list))
 	s.HandleAsync("upload", g(e.upload))
 	s.Handle("upload.cancel", e.cancelUpload)
+	s.HandleAsync("master.apply", e.masterApply) // stops the servers: up to 10 s each in a transfer
 	s.Handle("clients.get", g(e.clientsGet))
 	s.Handle("clients.set", g(e.clientsSet))
 	s.Handle("settings.get", g(e.settingsGet))
@@ -543,6 +567,9 @@ func (e *engine) account(name string) (account, bool) {
 // start brings an enabled account's WebDAV server up, beside the caller: making the remote may
 // wait on the network (Drive looks up its root folder), and nothing else waits for it.
 func (e *engine) start(name string) {
+	if !masterOn(filepath.Join(e.data, "settings.ini")) { // Tendrive is off: nothing is served
+		return
+	}
 	e.mu.Lock()
 	a := e.accounts[name]
 	if a == nil || !a.Enabled || a.Serving || a.starting {
@@ -619,6 +646,29 @@ func (e *engine) stop(name string) {
 			fs.Errorf(nil, "account %q: stop: %v", name, err)
 		}
 	}
+}
+
+// masterApply follows the app's "Enabled" switch, which it has just written to settings.ini: on, the
+// enabled accounts are served; off, none is, and the engine leaves when no UI is connected.
+func (e *engine) masterApply(json.RawMessage) (any, error) {
+	if masterOn(filepath.Join(e.data, "settings.ini")) {
+		e.startAll()
+		return nil, nil
+	}
+	e.mu.Lock()
+	names := make([]string, 0, len(e.accounts))
+	for n := range e.accounts {
+		names = append(names, n)
+	}
+	e.mu.Unlock()
+	for _, n := range names {
+		e.stop(n)
+	}
+	e.emitRemotes()
+	if e.idle != nil {
+		e.idle()
+	}
+	return nil, nil
 }
 
 // retry starts the enabled accounts that are not serving: the network is back.

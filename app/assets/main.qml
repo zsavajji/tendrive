@@ -247,9 +247,10 @@ NavigationPane {
             name: remote.name,
             enabled: remote.enabled,
             // Starting (on, not serving yet, no error): the switch waits, so a start is not cut short.
-            starting: remote.enabled && !remote.serving && remote.error == "",
+            // With Tendrive off nothing starts.
+            starting: source.master && remote.enabled && !remote.serving && remote.error == "",
             icon: service ? service.icon : "",
-            detail: (service ? service.title : remote.type) + " · " + Errors.stateText(remote)
+            detail: (service ? service.title : remote.type) + " · " + Errors.stateText(remote, source.master)
         };
     }
 
@@ -345,6 +346,7 @@ NavigationPane {
         Hub.on("signin", function (data) {
             nav.showSignin(data.name, data.url);
         });
+        source.masterChanged.connect(nav.refill); // the accounts' state reads Off or not
         source.outcome.connect(nav.say);
         source.cacheMeasured.connect(nav.cacheMeasured);
         source.browsersFound.connect(nav.offerBrowsers);
@@ -392,7 +394,7 @@ NavigationPane {
                 topPadding: ui.du(1.5)
                 bottomPadding: ui.du(1)
                 Label {
-                    text: qsTr("Show in File Manager")
+                    text: qsTr("Enabled")
                     verticalAlignment: VerticalAlignment.Center
                     textStyle.base: SystemDefaults.TextStyles.PrimaryText
                     layoutProperties: StackLayoutProperties {
@@ -401,7 +403,7 @@ NavigationPane {
                 }
                 ToggleButton {
                     verticalAlignment: VerticalAlignment.Center
-                    enabled: source.rootAvailable
+                    enabled: source.rootAvailable && link.connected
                     checked: source.master
                     onCheckedChanged: {
                         if (checked != source.master) {
@@ -418,7 +420,8 @@ NavigationPane {
                     textStyle.base: SystemDefaults.TextStyles.SmallText
                     textStyle.color: Color.create("#969696")
                     text: !source.rootAvailable ? qsTr("Root is not available: Tendrive needs AutoRoot v4 with root enabled.") :
-                        (link.connected ? nav.engineLine : (link.down ? qsTr("The engine is not running.") : qsTr("Starting the engine...")))
+                        (link.connected && !source.master ? qsTr("Off: your accounts are not in the File Manager, and nothing runs in the background once you close Tendrive.") :
+                        link.connected ? nav.engineLine : (link.down ? qsTr("The engine is not running.") : qsTr("Starting the engine...")))
                 }
             }
             Container {

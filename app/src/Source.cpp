@@ -133,8 +133,8 @@ Source::Source(EngineLink *link, QObject *parent)
         m_file.sync();
     }
     // A timer that stands from the last run refuses the registration (BadRequest, 12292): it is removed
-    // and registered again once (bootTimerReplied).
-    if (m_boot)
+    // and registered again once (bootTimerReplied). With the master switch off there is no timer.
+    if (m_boot && m_master)
         applyBootTimer(true);
 }
 
@@ -146,6 +146,13 @@ void Source::setMaster(bool on)
     m_file.setValue("master", on);
     m_file.sync();
     emit masterChanged();
+    // The engine serves the accounts or stops serving them, and leaves by itself when off and unused.
+    QVariantMap command;
+    command.insert("cmd", "master.apply");
+    m_link->send(command);
+    // The boot timer stands only while the switch is on (and "Start at boot" with it).
+    if (m_boot)
+        applyBootTimer(on);
     m_warnedRoot = false;
     maybeSync(false);
 }
@@ -157,7 +164,8 @@ void Source::setBootStart(bool on)
     m_boot = on;
     m_file.setValue("boot", on);
     m_file.sync();
-    applyBootTimer(on);
+    if (m_master) // off: the timer is already gone
+        applyBootTimer(on);
     emit bootStartChanged();
 }
 
@@ -207,8 +215,8 @@ void Source::bootTimerReplied()
         qDebug("boot timer: already registered, registering it again");
         sendBootTimer(BootDeregisterFirst);
     } else if (step == BootDeregisterFirst) {
-        // Whatever the answer, one more registration (the switch may have been turned off meanwhile).
-        if (m_boot)
+        // Whatever the answer, one more registration (a switch may have been turned off meanwhile).
+        if (m_boot && m_master)
             sendBootTimer(BootRegisterAgain);
     } else if (failed) {
         qWarning("boot timer: failed, step %d, %d %d", step, int(answer->error()), answer->errorCode());

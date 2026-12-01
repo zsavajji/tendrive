@@ -69,6 +69,7 @@ reason an enabled account is not serving (English), else empty.
 | `list` | `name`, `path` (`""` is the root) | `{"dirs":["Documents","Photos"]}`: folders only, sorted |
 | `upload` | `name`, `dir`, `files` (absolute paths on the phone) | `{"ids":["1","2"]}` |
 | `upload.cancel` | `id` | `{}` |
+| `master.apply` | | `{}`: the app has written its "Enabled" switch to `settings.ini` (see "Files in the data folder"); the engine reads it. On: it serves the enabled accounts. Off: it stops every server (the `remotes` event follows) and, once no UI is connected, exits |
 | `clients.get` | | `{"clients":[Client…]}`: where each OAuth type's client comes from (see "OAuth keys") |
 | `clients.set` | `type`, `id`, `secret` | the same as `clients.get`, after the change |
 | `settings.get` | | `{"maxTransfers":2}`: the app's settings (see "Settings") |
@@ -79,7 +80,7 @@ reason an enabled account is not serving (English), else empty.
 
 `locked` is `true` while the engine has a passphrase and has not been given it (see "The vault"). While it is, `status` lists no
 accounts, and every command above that works on accounts (`remote.*`, `list`, `upload`, `clients.*`, `settings.*`, `vault.set`) fails with
-`locked`. `hello`, `status`, `signin.cancel`, `upload.cancel`, `vault.get` and `vault.unlock` work.
+`locked`. `hello`, `status`, `signin.cancel`, `upload.cancel`, `master.apply`, `vault.get` and `vault.unlock` work.
 
 `memMB` is the engine's `RLIMIT_DATA` in MiB (30 without the memory patch, 128 with it; 0 if unlimited).
 
@@ -183,7 +184,7 @@ that has one (no key when there is none).
 
 ## 4. Uploads (the Share target)
 
-`upload` copies each file into folder `dir` of the account (for a Drive account, `""` means "My Drive"), one at a time, in the engine, so it goes on
+With the "Enabled" switch off `upload` fails with `disabled`. `upload` copies each file into folder `dir` of the account (for a Drive account, `""` means "My Drive"), one at a time, in the engine, so it goes on
 when the UI closes. `Upload`:
 
 ```
@@ -207,7 +208,7 @@ finished and the last 20 finished ones (kept in memory only).
 `auth`, `proto`, `bad_request` (a field is missing or wrong), `unknown_cmd`, `bad_name` (does not match
 the pattern), `exists`, `not_found`, `no_port` (32 accounts already), `busy`, `cancelled`, `timeout`,
 `no_key` (an OAuth service with no default key of the user, for an account with no key of its own: `remote.create`, `remote.signin`; see section 8), `rclone` (rclone refused; its text is in `message`), `io` (a local file could not be read), `locked` (the
-vault is locked: `vault.unlock` first), `bad_passphrase` (`vault.unlock` with a wrong passphrase).
+vault is locked: `vault.unlock` first), `disabled` (`upload` while the app's "Enabled" switch is off), `bad_passphrase` (`vault.unlock` with a wrong passphrase).
 
 ## 7. The engine's command line
 
@@ -222,7 +223,11 @@ Files in the data folder: `engine.json`, `rclone.conf` (always encrypted, see "T
 `cache/` (rclone's VFS cache: uploads waiting to be sent), `logs/tendrived.log` (the previous one is kept once it passes
 1 MB). A file `verbose` there raises rclone's log level from NOTICE to INFO.
 
-The app also keeps `settings.ini` in the data folder (QSettings INI; `[General]` `master=true` is its "Show in File Manager" switch). The File
+The app also keeps `settings.ini` in the data folder (QSettings INI; `[General]` `master=true` is its "Enabled" switch, Tendrive on or off). While it is off
+(or the file has no `master`) the engine serves no account (`start` refuses, so `remote.set`, `remote.create` and a network
+retry serve nothing either), `upload` fails with `disabled`, the app has removed the boot timer, and the engine exits by itself 30 s
+after the last UI disconnects, or 30 s after it started if none ever connected (one timer, armed by those events: no polling).
+`master.apply` makes it re-read the file. The File
 Manager's records are in PPS, which is empty after a reboot: an engine that starts unlocked reads the master switch and, when an
 enabled account that serves has no `/pps/system/filesystem/remote/<name>`, registers the sources itself (`engine/sources.go`: waits up
 to 60 s for the servers, then runs the root helper with the app's script, keeping other apps' entries of the servers list, and logs

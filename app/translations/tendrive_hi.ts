@@ -71,8 +71,8 @@
         <translation>हटाएं</translation>
     </message>
     <message>
-        <source>Show in File Manager</source>
-        <translation>File Manager में दिखाएं</translation>
+        <source>Enabled</source>
+        <translation>सक्षम</translation>
     </message>
     <message>
         <source>Remove %1?</source>
@@ -793,6 +793,10 @@
         <translation>Tendrive लॉक है। पहले इसे अनलॉक करें।</translation>
     </message>
     <message>
+        <source>Tendrive is off. Turn it on in the app.</source>
+        <translation>Tendrive बंद है। इसे ऐप में चालू करें।</translation>
+    </message>
+    <message>
         <source>Wrong passphrase</source>
         <translation>गलत पासफ़्रेज़</translation>
     </message>
@@ -872,8 +876,12 @@
         <translation>के बारे में</translation>
     </message>
     <message>
-        <source>Show in File Manager</source>
-        <translation>File Manager में दिखाएं</translation>
+        <source>Enabled</source>
+        <translation>सक्षम</translation>
+    </message>
+    <message>
+        <source>Off: your accounts are not in the File Manager, and nothing runs in the background once you close Tendrive.</source>
+        <translation>बंद: आपके खाते File Manager में नहीं हैं, और Tendrive बंद करने के बाद पृष्ठभूमि में कुछ नहीं चलता।</translation>
     </message>
     <message>
         <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled.</source>

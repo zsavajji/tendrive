@@ -38,6 +38,8 @@ type Server struct {
 	clients map[*client]bool
 	closed  bool
 	wg      sync.WaitGroup
+
+	OnIdle func() // called when the last client has gone (not at Close); set before Serve
 }
 
 type client struct {
@@ -155,6 +157,13 @@ func (s *Server) Emit(ev string, body any) {
 	}
 }
 
+// Clients is the number of connected clients.
+func (s *Server) Clients() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return len(s.clients)
+}
+
 // Close stops accepting, closes every client and removes engine.json.
 func (s *Server) Close() error {
 	s.mu.Lock()
@@ -211,9 +220,13 @@ func (s *Server) read(c *client) {
 	defer func() {
 		s.mu.Lock()
 		delete(s.clients, c)
+		idle := len(s.clients) == 0 && !s.closed
 		s.mu.Unlock()
 		c.close()
 		fs.Infof(nil, "UI disconnected")
+		if idle && s.OnIdle != nil {
+			s.OnIdle()
+		}
 	}()
 	// Any app can reach loopback: a connection that says nothing does not stay.
 	c.conn.SetReadDeadline(time.Now().Add(10 * time.Second))

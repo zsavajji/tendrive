@@ -173,7 +173,7 @@ which decrypt with the data folder's `vault.key`.
 | Config | `<data>/rclone.conf`; per-account keys `tendrive_port`, `tendrive_off` |
 | Secret | `<data>/webdav.secret` |
 | VFS cache (pending uploads) | `<data>/cache/` |
-| Master switch and sync state | `<data>/settings.ini` (`master`, `previous`, `signature`) |
+| The "Enabled" switch (`master`) and sync state | `<data>/settings.ini` (`master`, `previous`, `signature`) |
 | `<data>` | the app sandbox's `data/`, i.e. `$HOME` of the app. **Unverified path:** look for `/accounts/1000/appdata/com.zsavajji.tendrive*/data` (and `.../appserv/...`) as root before assuming |
 | Memory patch report | `/accounts/1000/shared/documents/tendrive-memory-patch.txt` |
 | Patch addon | `/var/addons/headless-mem/` (present on the Classic already); log lines `[HMEM]` in `/var/log/installer.log` |
@@ -262,7 +262,7 @@ AADSTS50020, redirect_uri_mismatch or AADSTS50011, invalid_client, access_denied
 button. Check it is still there after the app was in the background (the browser) while the failure came: **unverified**, the docs
 say only that a SystemDialog is application-modal, so it should belong to the app's window.
 
-**T7. File Manager source.** Turn on "Show in File Manager". Pass: `/accounts/1000/shared/<name>` is a symlink,
+**T7. File Manager source.** Turn on "Enabled" (main page). Pass: `/accounts/1000/shared/<name>` is a symlink,
 `/pps/system/filesystem/remote/<name>` exists, the servers list holds one entry per enabled account (and
 other apps' entries untouched), and the message "The File Manager shows the change about a minute after it
 was closed" appears if `todtm` was running. Close the File Manager for a minute, open it: the source
@@ -277,17 +277,17 @@ folders and, after a sync, its source and symlink are gone. A real folder in Sha
 be left alone and reported ("The name is already used...").
 
 **T9. Start at boot and restarts.** Swipe down from the top: the menu has Settings and About. Settings, "Start at boot" is
-its own setting (`boot` in `settings.ini`; default the master switch's value on an install from before). On: `ui.log` shows
+its own setting (`boot` in `settings.ini`; default the "Enabled" switch's value on an install from before). On: `ui.log` shows
 `boot timer: registered`; **every later start of the app** must show `boot timer: already registered, registering it again`
 then `boot timer: registered again` (the registration is refused with BadRequest, `2 12292`, while the timer stands; the app
 removes it and registers once more) and no `failed` line. Off: `boot timer: removed`, and the next start of the app logs
-nothing about the timer. Turning "Show in File Manager" on or off must not touch the timer. Swipe the app away: the engine
+nothing about the timer. "Start at boot" on, "Enabled" off: the timer is removed (T26). Swipe the app away: the engine
 keeps running. Kill the engine (`slay tendrived` from the root shell is acceptable, it is our own process): the next timer
 fire (up to 6 minutes) starts it. Reboot only with the owner's approval; expect the engine up about 4 to 6
 minutes into the boot (an unsigned app cannot run before root is up) and, without a passphrase, the sources back a few
 minutes after that, **before the app is opened**: `tendrived.log` has `sources: registered A, B` (after the accounts
 serve, up to 60 s), `/pps/system/filesystem/remote/<name>` and `webdav/status` are filled again, the symlinks exist, and
-the File Manager lists them. Needs the master switch ("Show in File Manager") on and the root helper; with a passphrase see T19.
+the File Manager lists them. Needs "Enabled" on and the root helper; with a passphrase see T19.
 The log says `sources: taken X` for a name something else on the phone uses, `sources: no root helper` without AutoRoot. Then
 open the app: its first sync must change nothing (no toast, no restart dialog). With the setting off, the engine
 stays down after a reboot until the app is opened.
@@ -344,7 +344,7 @@ and a wrong new name or a taken one shows an error and changes nothing.
 
 **T17. Reorder accounts.** With two or three accounts, long-press a row: "Move up" and "Move down" appear
 (nothing happens at the ends). Move one up and one down: the app list follows at once, and it keeps
-the order after closing the app and after killing and restarting the engine. With "Show in File Manager"
+the order after closing the app and after killing and restarting the engine. With "Enabled"
 on, wait for the sync message and close the File Manager for a minute: does it show the sources in the
 same order, or does it sort them itself (by name)? Unknown: record which. A new account comes last; a
 renamed one keeps its place.
@@ -376,7 +376,7 @@ unlocked. (d) Note how long the unlock takes (scrypt 16 MiB) and the engine's me
 unpatched phone.
 
 **T21. New source while the File Manager runs.** Open the File Manager (so `todtm` runs), switch to Tendrive, add an account (with
-"Show in File Manager" on). After the sync the dialog "Restart the File Manager's cloud service?" comes, naming the new source;
+"Enabled" on). After the sync the dialog "Restart the File Manager's cloud service?" comes, naming the new source;
 "Later" does nothing (the source stays broken in the File Manager: "Invalid argument", `invalid moffset ... for <name>` in todtm's
 log, until it restarts); "Restart" runs the stop script (SIGTERM to todtm's pids, up to 10 s, never SIGKILL), the toast says
 "Restarted the File Manager's cloud service. Open the source again." (or "did not stop" if todtm outlived the wait), and the
@@ -385,7 +385,7 @@ same; switching an account on or off asks (a source appears or goes); a port or 
 the File Manager closed for a minute no dialog comes. No cache is cleared by the restart.
 
 **T20. Account details.** Open each kind of account (Drive, one more OAuth service, SFTP, WebDAV, S3). Under "Details": Service,
-State, Local port, "File Manager folder" (`/accounts/1000/shared/<name>`, only while "Show in File Manager" is on and the account is
+State, Local port, "File Manager folder" (`/accounts/1000/shared/<name>`, only while "Enabled" is on and the account is
 on). Then the connection: the fields of the service's form with their labels (a choice shows its text, a switch Yes or No, a
 password and the key file never; empty ones are left out); an OAuth account adds "Sign-in key" (Your key or No key; an old account keeps the client it signed in with until Sign in again). Storage: Drive (and Dropbox, OneDrive, Box,
 Mega, Yandex) shows "Used: X of Y", "Free", and "Trash" where given, after a short "Loading…"; WebDAV or FTP show "Not reported by
@@ -459,11 +459,25 @@ for any account. (h) Repeat (a) and (d) with an FTP account. Pass if the source,
 and nowhere else, the folder can be changed, cleared and renamed with the account, and a `..` is refused. Not covered by the engine
 tests, which use a test SFTP server on the host: a real FTP server, and a real phone's File Manager.
 
+**T26. The "Enabled" switch.** (Needs the root helper, one account that serves, `Start at boot` on.) (a) The main page has "Enabled" (on)
+with the grey line of the engine's version. Turn it off: the sources go from the File Manager (after the sync, as in T7), every account
+reads "Off" in the list and in its Details, the account's own "Enabled" switch is still usable, the grey line reads "Off: your accounts
+are not in the File Manager, and nothing runs in the background once you close Tendrive.", `tendrived.log` has no server of ours
+listening (`netstat` shows no local port of the accounts), and `ui.log` has `boot timer: removed`. (b) Share a file from another app into
+an account: the Share card lists it, and the upload fails with "Tendrive is off. Turn it on in the app." (c) Close the app (swipe it
+away): `pidin | grep tendrived` shows the engine gone about 30 s later and `<data>/engine.json` removed, and the log ends with `stopped`;
+the boot timer does not start it again (wait 12 minutes, check `pidin`). Open the app with the switch off: the engine starts, the accounts
+read "Off", and it leaves 30 s after you close the app again. (d) Turn "Enabled" on: the accounts go "Starting" then "On", the sources come
+back (a sync message, a File Manager restart if `todtm` runs), uploads work, `ui.log` has `boot timer: registered`. With "Start at boot"
+off, the timer stays unregistered when "Enabled" goes on. (e) With "Enabled" off, turn "Start at boot" on and off: no timer line in
+`ui.log`. Reboot (with the owner's approval) with "Enabled" off: the engine may come up from the boot timer's last fire, but no source is
+registered and it leaves by itself. Pass if all of this holds. The engine side is covered by `TestMasterSwitch`; the boot timer, the
+card and the File Manager are not.
 ## 8. Known open points and risks (unverified unless said)
 
 - **PPS is empty after a reboot** (`/pps/system/filesystem/remote/*`, the `servers` list of `/pps/system/cfs/webdav/status`):
   no source exists until something registers it. Without a passphrase the engine does it at its start (`engine/sources.go`:
-  master switch on in the app's `settings.ini`, root helper present, an enabled account that serves and has no record; waits
+  "Enabled" (`master`) on in the app's `settings.ini`, root helper present, an enabled account that serves and has no record; waits
   up to 60 s for the servers; the script is Source.cpp's), without touching the app's `previous` and `signature`. With a
   passphrase the engine is locked and the app registers after the unlock. Unverified on the phone: `os/exec` of the root
   helper from the engine (fork and exec under go-qnx, the helper's use from a headless process with no tty), and todtm

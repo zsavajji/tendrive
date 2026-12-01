@@ -71,8 +71,8 @@
         <translation>Hapus</translation>
     </message>
     <message>
-        <source>Show in File Manager</source>
-        <translation>Tampilkan di File Manager</translation>
+        <source>Enabled</source>
+        <translation>Aktif</translation>
     </message>
     <message>
         <source>Remove %1?</source>
@@ -793,6 +793,10 @@
         <translation>Tendrive terkunci. Buka kuncinya dulu.</translation>
     </message>
     <message>
+        <source>Tendrive is off. Turn it on in the app.</source>
+        <translation>Tendrive mati. Nyalakan di aplikasi.</translation>
+    </message>
+    <message>
         <source>Wrong passphrase</source>
         <translation>Frasa sandi salah</translation>
     </message>
@@ -872,8 +876,12 @@
         <translation>Tentang</translation>
     </message>
     <message>
-        <source>Show in File Manager</source>
-        <translation>Tampilkan di File Manager</translation>
+        <source>Enabled</source>
+        <translation>Aktif</translation>
+    </message>
+    <message>
+        <source>Off: your accounts are not in the File Manager, and nothing runs in the background once you close Tendrive.</source>
+        <translation>Mati: akun Anda tidak ada di File Manager, dan tidak ada yang berjalan di latar belakang setelah Anda menutup Tendrive.</translation>
     </message>
     <message>
         <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled.</source>

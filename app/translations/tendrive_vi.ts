@@ -71,8 +71,8 @@
         <translation>Xóa</translation>
     </message>
     <message>
-        <source>Show in File Manager</source>
-        <translation>Hiển thị trong File Manager</translation>
+        <source>Enabled</source>
+        <translation>Đã bật</translation>
     </message>
     <message>
         <source>Remove %1?</source>
@@ -793,6 +793,10 @@
         <translation>Tendrive đang bị khóa. Hãy mở khóa trước.</translation>
     </message>
     <message>
+        <source>Tendrive is off. Turn it on in the app.</source>
+        <translation>Tendrive đang tắt. Hãy bật nó trong ứng dụng.</translation>
+    </message>
+    <message>
         <source>Wrong passphrase</source>
         <translation>Sai cụm mật khẩu</translation>
     </message>
@@ -872,8 +876,12 @@
         <translation>Giới thiệu</translation>
     </message>
     <message>
-        <source>Show in File Manager</source>
-        <translation>Hiển thị trong File Manager</translation>
+        <source>Enabled</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>Off: your accounts are not in the File Manager, and nothing runs in the background once you close Tendrive.</source>
+        <translation>Tắt: tài khoản của bạn không có trong File Manager và không có gì chạy nền sau khi bạn đóng Tendrive.</translation>
     </message>
     <message>
         <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled.</source>

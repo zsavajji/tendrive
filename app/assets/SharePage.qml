@@ -31,7 +31,7 @@ NavigationPane {
                 continue;
             }
             var service = Services.byType(remote.type);
-            rows.push({ name: remote.name, icon: service ? service.icon : "", detail: Errors.stateText(remote) });
+            rows.push({ name: remote.name, icon: service ? service.icon : "", detail: Errors.stateText(remote, tendriveOn) });
         }
         accounts.clear();
         accounts.append(rows);

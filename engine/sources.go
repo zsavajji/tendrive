@@ -48,7 +48,7 @@ type sourceAcct struct {
 type rootRunner func(script, list string) (string, error)
 
 // masterOn says whether the app's settings.ini (QSettings INI, the key `master` in [General]) has the
-// master switch on, the app's "Show in File Manager".
+// master switch on, the app's "Enabled" switch.
 func masterOn(settings string) bool {
 	f, err := os.Open(settings)
 	if err != nil {
@@ -332,7 +332,7 @@ func helperRunner(helper string) rootRunner {
 // that serve; a one that is down is left to the app (ponytail: not retried when the network comes back).
 func (e *engine) restoreSources() {
 	settings := filepath.Join(e.data, "settings.ini")
-	if e.locked() || !masterOn(settings) {
+	if e.locked() || !masterOn(settings) || os.Getenv("TENDRIVE_TEST_ENGINE") == "1" { // a test never runs the root helper
 		return
 	}
 	var accts []sourceAcct

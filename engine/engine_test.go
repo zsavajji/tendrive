@@ -47,6 +47,10 @@ type proc struct {
 func startEngine(t *testing.T, data, dir string) *proc {
 	t.Helper()
 	os.Remove(filepath.Join(data, "engine.json"))
+	// Tendrive is on unless a test says otherwise (settings.ini is the app's; the master switch is in it).
+	if _, err := os.Stat(filepath.Join(data, "settings.ini")); err != nil {
+		setMaster(t, data, true)
+	}
 	cmd := exec.Command(os.Args[0], "--data", data, "sys.tendrive", "invoke://localhost")
 	cmd.Env = append(os.Environ(), "TENDRIVE_TEST_ENGINE=1")
 	cmd.Dir = dir
@@ -69,6 +73,14 @@ func startEngine(t *testing.T, data, dir string) *proc {
 	}
 	t.Fatal("no engine.json")
 	return nil
+}
+
+// setMaster writes the app's settings.ini with the master switch ("Enabled") on or off.
+func setMaster(t *testing.T, data string, master bool) {
+	t.Helper()
+	if err := os.WriteFile(filepath.Join(data, "settings.ini"), []byte("[General]\nmaster="+strconv.FormatBool(master)+"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
 }
 
 // stop sends SIGTERM, as NAVIGATOR_EXIT does, and checks the engine leaves cleanly.
@@ -594,4 +606,65 @@ func TestAboutLocal(t *testing.T) {
 	t.Logf("local about: %v", res)
 	l.fails("not_found", "remote.about", msg{"name": "nope"})
 	l.fails("bad_request", "remote.about", msg{})
+}
+
+// With the master switch off nothing is served and uploads are refused; master.apply follows the
+// switch; an engine off and unused leaves by itself, cleanly.
+func TestMasterSwitch(t *testing.T) {
+	data, root := t.TempDir(), t.TempDir()
+	os.WriteFile(filepath.Join(root, "a.txt"), []byte("a"), 0o644)
+	setMaster(t, data, true)
+	p := startEngine(t, data, root)
+	l := p.connect()
+	l.ok("remote.create", msg{"name": "t", "type": "local", "params": msg{}})
+	l.serving("t", true)
+	p.stop()
+
+	setMaster(t, data, false)
+	p = startEngine(t, data, root)
+	l = p.connect()
+	file := filepath.Join(root, "a.txt")
+	l.fails("disabled", "upload", msg{"name": "t", "dir": "", "files": []string{file}})
+	rs := l.ok("status", nil)["remotes"].([]any)
+	if r := remote(rs, "t"); r == nil || r["enabled"] != true || r["serving"] != false {
+		t.Fatalf("with the switch off: %v", rs)
+	}
+	l.ok("remote.set", msg{"name": "t", "enabled": true}) // a start is refused too
+	if r := remote(l.ok("status", nil)["remotes"].([]any), "t"); r["serving"] != false {
+		t.Fatalf("remote.set served with the switch off: %v", r)
+	}
+
+	setMaster(t, data, true)
+	l.ok("master.apply", nil)
+	l.serving("t", true)
+
+	setMaster(t, data, false)
+	l.events = nil // older remotes events say "not serving" too
+	l.ok("master.apply", nil)
+	l.serving("t", false)
+	l.fails("disabled", "upload", msg{"name": "t", "dir": "", "files": []string{file}})
+
+	// The last UI leaves: the engine goes by itself (2 s in a test), as a SIGTERM would take it.
+	l.conn.Close()
+	done := make(chan error, 1)
+	go func() { done <- p.cmd.Wait() }()
+	select {
+	case err := <-done:
+		if err != nil {
+			t.Fatalf("engine exit: %v", err)
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("the engine did not leave after the last UI went with the switch off")
+	}
+	if _, err := os.Stat(filepath.Join(data, "engine.json")); !os.IsNotExist(err) {
+		t.Fatalf("engine.json left behind: %v", err)
+	}
+
+	// With the switch on it stays.
+	setMaster(t, data, true)
+	p = startEngine(t, data, root)
+	p.connect().conn.Close()
+	time.Sleep(4 * time.Second)
+	p.connect().ok("status", nil)
+	p.stop()
 }

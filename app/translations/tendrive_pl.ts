@@ -71,8 +71,8 @@
         <translation>Usuń</translation>
     </message>
     <message>
-        <source>Show in File Manager</source>
-        <translation>Pokaż w File Manager</translation>
+        <source>Enabled</source>
+        <translation>Włączone</translation>
     </message>
     <message>
         <source>Remove %1?</source>
@@ -793,6 +793,10 @@
         <translation>Tendrive jest zablokowany. Najpierw go odblokuj.</translation>
     </message>
     <message>
+        <source>Tendrive is off. Turn it on in the app.</source>
+        <translation>Tendrive jest wyłączony. Włącz go w aplikacji.</translation>
+    </message>
+    <message>
         <source>Wrong passphrase</source>
         <translation>Błędna fraza hasłowa</translation>
     </message>
@@ -872,8 +876,12 @@
         <translation>Informacje</translation>
     </message>
     <message>
-        <source>Show in File Manager</source>
-        <translation>Pokaż w File Manager</translation>
+        <source>Enabled</source>
+        <translation>Włączone</translation>
+    </message>
+    <message>
+        <source>Off: your accounts are not in the File Manager, and nothing runs in the background once you close Tendrive.</source>
+        <translation>Wyłączone: Twoje konta nie są w File Manager i po zamknięciu Tendrive nic nie działa w tle.</translation>
     </message>
     <message>
         <source>Root is not available: Tendrive needs AutoRoot v4 with root enabled.</source>

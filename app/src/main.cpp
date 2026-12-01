@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QSettings>
 #include <QTextCodec>
 #include <QTranslator>
 #include <QtDeclarative>
@@ -112,6 +113,8 @@ Q_DECL_EXPORT int main(int argc, char **argv)
     if (asCard) {
         share = new Share(link.invoker(), &app);
         shared->setContextProperty("share", share);
+        // The app's "Enabled" switch (settings.ini, Source's), read once: the card is short-lived.
+        shared->setContextProperty("tendriveOn", QSettings(QDir::homePath() + "/settings.ini", QSettings::IniFormat).value("master", false));
     } else {
         source = new Source(&link, &app);
         shared->setContextProperty("source", source);

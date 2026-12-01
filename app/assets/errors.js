@@ -24,6 +24,8 @@ function errorText(code, message) {
         return qsTr("The engine did not accept the request.")
     case "locked":
         return qsTr("Tendrive is locked. Unlock it first.")
+    case "disabled":
+        return qsTr("Tendrive is off. Turn it on in the app.")
     case "no_key":
         return qsTr("This service needs your own key. Add it in Settings, OAuth keys.")
     case "bad_passphrase":
@@ -69,8 +71,8 @@ function signinHint(code, message) {
 }
 
 // An account's state, on one line: its second line in the list.
-function stateText(remote) {
-    if (!remote.enabled) {
+function stateText(remote, master) {
+    if (!master || !remote.enabled) {
         return qsTr("Off")
     }
     if (remote.serving) {

@@ -44,6 +44,9 @@ func (e *engine) upload(req json.RawMessage) (any, error) {
 	if json.Unmarshal(req, &r) != nil || len(r.Files) == 0 {
 		return nil, badRequest("upload needs name, dir and files")
 	}
+	if !masterOn(filepath.Join(e.data, "settings.ini")) {
+		return nil, &Error{"disabled", "Tendrive is off: turn it on in the app"}
+	}
 	dir, ok := cleanPath(r.Dir)
 	if !ok {
 		return nil, badRequest("bad dir")
@@ -100,6 +103,9 @@ func (e *engine) runUploads() {
 		if len(e.queue) == 0 {
 			e.uploading = false
 			e.mu.Unlock()
+			if e.idle != nil { // with Tendrive off and no UI, the engine waited for these uploads
+				e.idle()
+			}
 			return
 		}
 		u := e.queue[0]
