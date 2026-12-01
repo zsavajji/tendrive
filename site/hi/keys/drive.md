@@ -6,7 +6,7 @@
 | --- | --- |
 | **कहाँ** | [console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal) (Google Cloud कंसोल) |
 | **समय** | लगभग 5 मिनट |
-| **रीडायरेक्ट URL** | कुछ रजिस्टर करने की ज़रूरत नहीं |
+| **रीडायरेक्ट URL** | **Desktop app** क्लाइंट के लिए कोई नहीं (बेहतर); **Web application** क्लाइंट के लिए `http://127.0.0.1:53682/` |
 | **आपको मिलता है** | `.apps.googleusercontent.com` पर ख़त्म होने वाला Client ID, और `GOCSPX-` से शुरू होने वाला Client secret |
 
 ::: info हर Google अकाउंट के लिए एक ऐप
@@ -23,6 +23,11 @@ Personal ऐप सिर्फ़ उसी Google अकाउंट को �
 2. जो पूछे वह भरें (ऐप का नाम `Tendrive`, आपका ईमेल) और पुष्टि करें। यह एक ही बार में प्रोजेक्ट बनाता है, ऐप सेट करता है और OAuth क्लाइंट बना देता है।
 3. जो **Client ID** और **Client secret** यह दिखाए, उसे अभी कॉपी कर लें: Google सीक्रेट **सिर्फ़ यही एक बार** दिखाता है
    और बाद में सिर्फ़ उसके आख़िरी चार अक्षर रखता है।
+4. क्लाइंट का टाइप जाँचें: [Google Auth Platform → Clients](https://console.cloud.google.com/auth/clients) खोलें और **Type** कॉलम पढ़ें।
+   - **Desktop app**: और कुछ करने की ज़रूरत नहीं। यही टाइप चुनना बेहतर है: Google Tendrive का रीडायरेक्ट बिना रजिस्टर किए मान लेता है।
+   - **Web application**: क्लाइंट खोलें, **Authorized redirect URIs** के नीचे **Add URI** छुएँ, ठीक यही लिखें `http://127.0.0.1:53682/` (`http`, `127.0.0.1`, `localhost` नहीं, आख़िर में स्लैश के साथ) और **Save** छुएँ। इसके बिना Google साइन-इन ठुकरा देता है। बदलाव लागू होने में कुछ मिनट लग सकते हैं।
+
+   अगर आप क्लाइंट ख़ुद **Create client** से बनाते हैं: Application type में **Desktop app** चुनें।
 
 ## 2. Google Drive API चालू करें
 
@@ -58,6 +63,7 @@ Personal ऐप सिर्फ़ उसी Google अकाउंट को �
 | आप क्या देखते हैं | क्या करें |
 | --- | --- |
 | `client_user_mismatch` | आपने ऐप बनाने वाले अकाउंट से अलग किसी दूसरे Google अकाउंट से साइन इन किया। साइन-इन पर वही अकाउंट चुनें, या इस अकाउंट को उसके अपने ऐप की कुंजी दें (चरण 4)। |
+| *Access blocked: … request is invalid*, `Error 400: redirect_uri_mismatch` | क्लाइंट Web application है और उसमें Tendrive का रीडायरेक्ट URL नहीं है। उसके Authorized redirect URIs में `http://127.0.0.1:53682/` जोड़ें (चरण 1.4), या Desktop app क्लाइंट बनाएँ और उसकी कुंजियाँ Tendrive में पेस्ट करें। |
 | `invalid_client` | Client ID या सीक्रेट गलत पेस्ट हुआ, या सीक्रेट मिटा दिया गया। नया सीक्रेट बनाएँ (ऊपर का सुझाव)। |
 | `Google Drive API has not been used in project … or it is disabled` | ऐप के प्रोजेक्ट में API चालू नहीं है। वह प्रोजेक्ट चुनकर चरण 2 करें। |
 | Personal मोड नहीं दिखाया जाता, या पेज किसी संगठन के बारे में पूछता है | अकाउंट किसी Google Workspace संगठन का है जिसका एडमिन ऐप्स पर रोक लगाता है। उनसे पूछें, या निजी Google अकाउंट इस्तेमाल करें। |

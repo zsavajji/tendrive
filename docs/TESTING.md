@@ -357,8 +357,9 @@ service, Google Drive: it says "Uses your own key". Add the account and sign in.
 you paste output) and check `[GoogleDrive]` has your `client_id`, and `[tendrive.clients]` has `drive_id` and an
 obscured `drive_secret`. Change the key, Save, open the account, Sign in again: the new id is in `[GoogleDrive]` afterwards.
 Clear: the line goes back to "No key"; Add service, Google Drive, says it needs your own key and Add stays disabled; Sign in again on an account answers that it needs your key and leaves its `client_id`.
-Pass if the Google consent page shows your app's name. Record whether Google accepted `http://127.0.0.1:53682/` as a
-redirect with a "Desktop app" client (it should: a Desktop app client).
+Pass if the Google consent page shows your app's name, with a "Desktop app" client (no redirect registered) and with a
+"Web application" client that has `http://127.0.0.1:53682/` in its Authorized redirect URIs. A Web application client
+without it must stop at Google's "Access blocked: … request is invalid" (`redirect_uri_mismatch`), as the guide says.
 A key saved here is the service's default: an account can use its own instead (T24), and "Sign in again" on such an account does not take this key.
 
 **T19. Encrypted config and passphrase.** (a) Upgrade from 0.1.0.6 or 0.1.0.7 with an SFTP account: after the first start

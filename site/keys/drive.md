@@ -7,7 +7,7 @@ for your own account only. It is free, Google does not review it, and the sign-i
 | --- | --- |
 | **Where** | [console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal) (Google Cloud console) |
 | **Time** | about 5 minutes |
-| **Redirect URL** | nothing to register |
+| **Redirect URL** | none for a **Desktop app** client (preferred); `http://127.0.0.1:53682/` for a **Web application** client |
 | **You get** | a Client ID ending in `.apps.googleusercontent.com`, and a Client secret starting with `GOCSPX-` |
 
 ::: info One app per Google account
@@ -25,6 +25,15 @@ Create it while signed in with the account whose Drive you want in Tendrive. For
    and creates the OAuth client in one go.
 3. Copy the **Client ID** and the **Client secret** it shows, now: Google shows the secret **only this once** and
    afterwards keeps only its last four characters.
+4. Check the client's type: open [Google Auth Platform → Clients](https://console.cloud.google.com/auth/clients)
+   and read the **Type** column.
+   - **Desktop app**: nothing more to do. This is the type to prefer: Google accepts Tendrive's redirect without
+     registering it.
+   - **Web application**: open the client, under **Authorized redirect URIs** tap **Add URI**, enter exactly
+     `http://127.0.0.1:53682/` (`http`, `127.0.0.1`, not `localhost`, the slash at the end) and **Save**. Without
+     it Google refuses the sign-in. The change can take a few minutes to apply.
+
+   If you make a client yourself with **Create client**, choose **Desktop app** as the Application type.
 
 ## 2. Turn on the Google Drive API
 
@@ -65,6 +74,7 @@ choose **Edit**, empty the Client ID for this account, **Save**, then **Sign in 
 | You see | Do this |
 | --- | --- |
 | `client_user_mismatch` | You signed in with another Google account than the one that created the app. Choose that account at sign-in, or give this account the key of its own app (step 4). |
+| *Access blocked: … request is invalid*, `Error 400: redirect_uri_mismatch` | The client is a Web application without Tendrive's redirect URL. Add `http://127.0.0.1:53682/` to its Authorized redirect URIs (step 1.4), or create a Desktop app client and paste its keys in Tendrive. |
 | `invalid_client` | The Client ID or secret was pasted wrong, or the secret was deleted. Make a new secret (tip above). |
 | `Google Drive API has not been used in project … or it is disabled` | The API is not on in the app's project. Do step 2 with that project selected. |
 | Personal mode is not offered, or the page asks for an organization | The account belongs to a Google Workspace organization whose administrator restricts apps. Ask them, or use a personal Google account. |

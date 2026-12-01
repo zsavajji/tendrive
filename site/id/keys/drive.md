@@ -7,7 +7,7 @@ aplikasi khusus untuk akun Anda sendiri. Gratis, Google tidak meninjaunya, dan s
 | --- | --- |
 | **Di mana** | [console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal) (konsol Google Cloud) |
 | **Waktu** | sekitar 5 menit |
-| **URL pengalihan** | tidak ada yang perlu didaftarkan |
+| **URL pengalihan** | tidak ada untuk klien **Desktop app** (disarankan); `http://127.0.0.1:53682/` untuk klien **Web application** |
 | **Anda mendapat** | Client ID yang berakhiran `.apps.googleusercontent.com`, dan Client secret yang diawali `GOCSPX-` |
 
 ::: info Satu aplikasi per akun Google
@@ -25,6 +25,15 @@ Untuk akun Google lain, lihat [Akun Google lainnya](#more-google-accounts).
    aplikasi, dan membuat klien OAuth sekaligus.
 3. Salin **Client ID** dan **Client secret** yang ditampilkan, sekarang juga: Google menampilkan secret **hanya
    sekali ini** dan sesudahnya hanya menyimpan empat karakter terakhirnya.
+4. Periksa jenis klien: buka [Google Auth Platform → Clients](https://console.cloud.google.com/auth/clients)
+   dan baca kolom **Type**.
+   - **Desktop app**: tidak ada yang perlu dilakukan lagi. Ini jenis yang sebaiknya dipilih: Google menerima
+     pengalihan Tendrive tanpa perlu didaftarkan.
+   - **Web application**: buka klien, di bawah **Authorized redirect URIs** ketuk **Add URI**, masukkan persis
+     `http://127.0.0.1:53682/` (`http`, `127.0.0.1`, bukan `localhost`, dengan garis miring di akhir) lalu **Save**.
+     Tanpa itu Google menolak proses masuk. Perubahan bisa butuh beberapa menit untuk berlaku.
+
+   Jika Anda membuat klien sendiri dengan **Create client**: pilih **Desktop app** sebagai Application type.
 
 ## 2. Aktifkan Google Drive API
 
@@ -67,6 +76,7 @@ pilih **Ubah**, kosongkan Client ID akun ini, **Simpan**, lalu **Masuk lagi**.
 | Yang Anda lihat | Yang harus dilakukan |
 | --- | --- |
 | `client_user_mismatch` | Anda masuk dengan akun Google yang berbeda dari yang membuat aplikasi. Pilih akun itu saat masuk, atau beri akun ini kunci dari aplikasinya sendiri (langkah 4). |
+| *Access blocked: … request is invalid*, `Error 400: redirect_uri_mismatch` | Klien itu bertipe Web application tanpa URL pengalihan Tendrive. Tambahkan `http://127.0.0.1:53682/` ke Authorized redirect URIs-nya (langkah 1.4), atau buat klien Desktop app dan tempel kuncinya di Tendrive. |
 | `invalid_client` | Client ID atau secret salah tempel, atau secret sudah dihapus. Buat secret baru (tips di atas). |
 | `Google Drive API has not been used in project … or it is disabled` | API belum aktif di proyek aplikasi. Lakukan langkah 2 dengan proyek itu terpilih. |
 | Mode Personal tidak ditawarkan, atau halaman meminta organisasi | Akun tersebut milik organisasi Google Workspace yang administratornya membatasi aplikasi. Tanyakan kepada mereka, atau pakai akun Google pribadi. |

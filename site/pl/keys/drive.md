@@ -7,7 +7,7 @@ dla Twojego konta. To nic nie kosztuje, Google jej nie sprawdza, a logowanie nie
 | --- | --- |
 | **Gdzie** | [console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal) (konsola Google Cloud) |
 | **Czas** | około 5 minut |
-| **Adres przekierowania** | nic do rejestrowania |
+| **Adres przekierowania** | brak dla klienta **Desktop app** (zalecany); `http://127.0.0.1:53682/` dla klienta **Web application** |
 | **Dostajesz** | Client ID kończący się na `.apps.googleusercontent.com` i Client secret zaczynający się od `GOCSPX-` |
 
 ::: info Jedna aplikacja na konto Google
@@ -25,6 +25,15 @@ Dla kolejnych kont Google zobacz [Więcej kont Google](#more-google-accounts).
    konfiguruje aplikację i tworzy klienta OAuth.
 3. Skopiuj od razu pokazane **Client ID** i **Client secret**: Google pokazuje sekret **tylko ten jeden raz**, a
    potem zachowuje tylko jego cztery ostatnie znaki.
+4. Sprawdź typ klienta: otwórz [Google Auth Platform → Clients](https://console.cloud.google.com/auth/clients)
+   i spójrz na kolumnę **Type**.
+   - **Desktop app**: nic więcej nie trzeba robić. Ten typ jest zalecany: Google akceptuje przekierowanie Tendrive
+     bez rejestrowania go.
+   - **Web application**: otwórz klienta, w sekcji **Authorized redirect URIs** dotknij **Add URI**, wpisz dokładnie
+     `http://127.0.0.1:53682/` (`http`, `127.0.0.1`, nie `localhost`, ukośnik na końcu) i **Save**. Bez tego Google
+     odrzuci logowanie. Zmiana może zacząć działać dopiero po kilku minutach.
+
+   Jeśli tworzysz klienta samodzielnie przyciskiem **Create client**: jako Application type wybierz **Desktop app**.
 
 ## 2. Włącz Google Drive API
 
@@ -68,6 +77,7 @@ konto, wybierz **Edytuj**, opróżnij identyfikator klienta tego konta, **Zapisz
 | Co widzisz | Co zrobić |
 | --- | --- |
 | `client_user_mismatch` | Zalogowałeś się innym kontem Google niż to, które utworzyło aplikację. Wybierz to konto przy logowaniu albo daj temu kontu klucz jego własnej aplikacji (krok 4). |
+| *Access blocked: … request is invalid*, `Error 400: redirect_uri_mismatch` | Klient jest typu Web application i nie ma adresu przekierowania Tendrive. Dodaj `http://127.0.0.1:53682/` do jego Authorized redirect URIs (krok 1.4) albo utwórz klienta Desktop app i wklej jego klucze w Tendrive. |
 | `invalid_client` | Client ID lub sekret został źle wklejony albo sekret usunięto. Utwórz nowy sekret (wskazówka wyżej). |
 | `Google Drive API has not been used in project … or it is disabled` | API nie jest włączone w projekcie aplikacji. Wykonaj krok 2, mając wybrany ten projekt. |
 | Tryb Personal nie jest oferowany albo strona prosi o organizację | Konto należy do organizacji Google Workspace, której administrator ogranicza aplikacje. Zapytaj go albo użyj osobistego konta Google. |
