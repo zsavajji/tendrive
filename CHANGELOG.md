@@ -1,0 +1,58 @@
+# Changelog
+
+## 1.0.1 — 2026-12-02
+
+### NEW
+- SMB accounts: Windows and Samba shares, with host, port, user, password and domain. The top level lists the
+  server's shares (no `IPC$`, no `ADMIN$`). The optional field takes a share or a folder in it (`share/folder`).
+  The account has its own File Manager icon.
+- Memory patch documentation (`docs/memory-patch.md`): how the optional root addon raises the engine's memory
+  cap from 30 to 128 MiB, how Tendrive installs it, and how to undo it.
+
+### IMPROVED
+- "Show in File Manager" is now "Enabled", on the main page and on each account. Turned off, it stops the
+  engine too: no account is served, uploads are refused, the start-at-boot timer is removed, and the engine
+  exits 30 s after the app closes. Turned back on, everything starts again.
+- Account details ask for the size of the account's folder, not its root. An SMB share shows its disk's used
+  and free space; the share list shows none.
+- Google Drive guide: covers both client types. A Desktop app client needs nothing registered; a Web application
+  client needs `http://127.0.0.1:53682/` in its redirect URIs. The troubleshooting table names Google's
+  "Access blocked: request is invalid" error, in every language.
+- The app's log shows the engine's error message, not only its code.
+
+### FIXED
+- SMB form: the optional field is labelled "Share (optional)", since its first part names the share.
+
+## 1.0.0 — 2026-12-01
+
+The first release.
+
+### NEW
+- Cloud storage as sources in the BlackBerry 10 File Manager, on demand: no sync, no copy on the phone.
+- Accounts: Google Drive (My Drive and Shared with me), OneDrive, Dropbox, Box, Yandex Disk, MEGA, WebDAV,
+  FTP, SFTP (password or private key) and S3-compatible storage.
+- An FTP or SFTP account can serve a folder of the server instead of its root.
+- Sign in through the browser you pick, with your own OAuth client keys for each service, or one per account.
+- Edit, rename, reorder and switch accounts on and off. Account details show the connection, the storage
+  used and free, the SFTP server's key and the File Manager's cache.
+- A File Manager icon for each account.
+- Share files into an account from any app. The upload goes on after you close Tendrive.
+- A limit on parallel transfers (2 by default).
+- The account file is always encrypted, with an optional passphrase that is never stored. SFTP server keys
+  are pinned the first time you connect.
+- The engine starts at boot, and the sources come back by themselves after a restart.
+- An optional memory patch for rooted phones, from the About page.
+- A guide in nine languages (the Guide entry in the swipe-down menu), with step-by-step pages for creating
+  your own keys.
+- The app in English, German, French, Hindi, Indonesian, Italian, Polish, Russian, Ukrainian and Vietnamese.
+
+### IMPROVED
+- Add service shows the key fields only when Settings has no key for that service. "How to create your key"
+  is a button, and the key pages use bigger text.
+- The sign-in page shows a spinner after you come back from the browser.
+- Move up and Move down use arrow icons.
+- Links open in the app you choose. About links to the author's website.
+
+### FIXED
+- A Client ID pasted with `http://` in front of it works.
+- File Manager icons appear on every phone.
