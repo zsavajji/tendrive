@@ -77,7 +77,7 @@ function list() {
             { key: "user", label: qsTr("User name"), kind: "text" },
             { key: "pass", label: qsTr("Password"), kind: "password" },
             { key: "domain", label: qsTr("Domain"), kind: "text", hint: "WORKGROUP" },
-            { key: "folder", label: qsTr("Folder (optional)"), kind: "text", hint: "share/folder" }
+            { key: "folder", label: qsTr("Share (optional)"), kind: "text", hint: "share/folder" }
         ] },
         { type: "s3", icon: "asset:///images/svc_s3.png", base: "S3", title: qsTr("S3 storage"), oauth: false, fields: [
             { key: "provider", label: qsTr("Provider"), kind: "choice", options: [

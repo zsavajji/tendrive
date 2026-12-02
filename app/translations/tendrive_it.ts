@@ -1135,6 +1135,10 @@
         <translation>Cartella (facoltativa)</translation>
     </message>
     <message>
+        <source>Share (optional)</source>
+        <translation>Condivisione (facoltativa)</translation>
+    </message>
+    <message>
         <source>SMB (Windows share)</source>
         <translation>SMB (condivisione Windows)</translation>
     </message>

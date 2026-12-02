@@ -1135,6 +1135,10 @@
         <translation>Thư mục (không bắt buộc)</translation>
     </message>
     <message>
+        <source>Share (optional)</source>
+        <translation>Thư mục chia sẻ (không bắt buộc)</translation>
+    </message>
+    <message>
         <source>SMB (Windows share)</source>
         <translation>SMB (thư mục chia sẻ Windows)</translation>
     </message>

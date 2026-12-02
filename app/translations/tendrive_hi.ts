@@ -1135,6 +1135,10 @@
         <translation>फ़ोल्डर (वैकल्पिक)</translation>
     </message>
     <message>
+        <source>Share (optional)</source>
+        <translation>साझा फ़ोल्डर (वैकल्पिक)</translation>
+    </message>
+    <message>
         <source>SMB (Windows share)</source>
         <translation>SMB (Windows शेयर)</translation>
     </message>

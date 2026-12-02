@@ -1135,6 +1135,10 @@
         <translation>Тека (необов’язково)</translation>
     </message>
     <message>
+        <source>Share (optional)</source>
+        <translation>Спільна тека (необов’язково)</translation>
+    </message>
+    <message>
         <source>SMB (Windows share)</source>
         <translation>SMB (мережева тека Windows)</translation>
     </message>

@@ -1135,6 +1135,10 @@
         <translation>Папка (необязательно)</translation>
     </message>
     <message>
+        <source>Share (optional)</source>
+        <translation>Общая папка (необязательно)</translation>
+    </message>
+    <message>
         <source>SMB (Windows share)</source>
         <translation>SMB (сетевая папка Windows)</translation>
     </message>

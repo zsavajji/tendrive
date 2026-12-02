@@ -1135,6 +1135,10 @@
         <translation>Folder (opcjonalnie)</translation>
     </message>
     <message>
+        <source>Share (optional)</source>
+        <translation>Udział (opcjonalnie)</translation>
+    </message>
+    <message>
         <source>SMB (Windows share)</source>
         <translation>SMB (udział Windows)</translation>
     </message>

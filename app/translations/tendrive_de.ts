@@ -1135,6 +1135,10 @@
         <translation>Ordner (optional)</translation>
     </message>
     <message>
+        <source>Share (optional)</source>
+        <translation>Freigabe (optional)</translation>
+    </message>
+    <message>
         <source>SMB (Windows share)</source>
         <translation>SMB (Windows-Freigabe)</translation>
     </message>

@@ -476,9 +476,9 @@ registered and it leaves by itself. Pass if all of this holds. The engine side i
 card and the File Manager are not.
 
 **T27. SMB account.** (Q10 and Classic; needs an SMB server on the LAN, e.g. Samba or a Windows PC, with a share holding a few files and a
-subfolder.) (a) Add service, SMB: the form has Host, Port (445), User name, Password, Domain (WORKGROUP) and "Folder (optional)" with the grey
+subfolder.) (a) Add service, SMB: the form has Host, Port (445), User name, Password, Domain (WORKGROUP) and "Share (optional)" with the grey
 hint `share/folder`. Fill in the host and login, no folder, Add. The File Manager source lists the server's shares (no `IPC$`, no `ADMIN$`):
-open one, open a file, copy a file in, rename it, delete it; each shows on the server. (b) Edit the account, Folder `share/sub`, Save: the
+open one, open a file, copy a file in, rename it, delete it; each shows on the server. (b) Edit the account, Share `share/sub`, Save: the
 source (close the File Manager and open it again) shows that folder only, not the share list, and the Share card lists the subfolders of
 `share/sub` and uploads there. Clear the field, Save: the shares come back. (c) Account details: with a folder, "Used" and "Free" show the
 share's disk; with no folder (the share list) there are no size rows and no error. (d) Wrong password: the account shows an error, and

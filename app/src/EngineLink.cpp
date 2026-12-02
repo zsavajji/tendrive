@@ -233,7 +233,8 @@ void EngineLink::handleLine(const QByteArray &line)
     }
     const bool ok = map["ok"].toBool();
     const QVariantMap error = map["error"].toMap();
-    qDebug("link: < %s %s %s", qPrintable(id), ok ? "ok" : "error", qPrintable(error["code"].toString()));
+    qDebug("link: < %s %s %s %s", qPrintable(id), ok ? "ok" : "error", qPrintable(error["code"].toString()),
+           qPrintable(error["message"].toString()));
     if (id == "h") {
         if (!ok) {
             qDebug("link: hello refused");
