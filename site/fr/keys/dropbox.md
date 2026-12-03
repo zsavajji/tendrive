@@ -8,6 +8,7 @@ personnel, sans aucune validation.
 | **Où** | [dropbox.com/developers/apps](https://www.dropbox.com/developers/apps) |
 | **Durée** | environ 5 minutes |
 | **URL de redirection** | `http://localhost:53682/` |
+| **Allow public clients** | Allow |
 | **Vous obtenez** | une App key et un App secret, de 15 caractères chacun |
 
 ## 1. Créer l'application
@@ -39,11 +40,13 @@ Dropbox accorde les autorisations qui étaient cochées au moment où vous vous 
 tard, choisissez **Se reconnecter** sur le compte dans Tendrive.
 :::
 
-## 3. URL de redirection et clés
+## 3. URL de redirection, clients publics et clés
 
 1. De retour sur l'onglet **Settings**, trouvez **OAuth 2 → Redirect URIs**. Tapez `http://localhost:53682/` et
    touchez **Add**. Elle apparaît dans la liste au-dessus du champ.
-2. Sur le même onglet, **App key** est l'identifiant client. **App secret** est le secret client : touchez **Show**
+2. Dans la même section **OAuth 2**, réglez **Allow public clients** sur **Allow**. Tendrive se connecte avec PKCE,
+   que ce commutateur contrôle : avec **Disallow**, Dropbox refuse la connexion.
+3. Sur le même onglet, **App key** est l'identifiant client. **App secret** est le secret client : touchez **Show**
    pour le voir.
 
 ## 4. Dans Tendrive
@@ -64,6 +67,7 @@ Une nouvelle application a le statut *development*, qui autorise le propriétair
 | Vous voyez | Que faire |
 | --- | --- |
 | `Invalid redirect_uri` | La liste Redirect URIs doit contenir exactement `http://localhost:53682/`, avec `http`, `localhost` et la barre oblique finale. |
+| Dropbox refuse la connexion alors que la liste Redirect URIs est correcte | **OAuth 2 → Allow public clients** doit être sur **Allow** (étape 3). Changez-le, puis **Se reconnecter**. |
 | `invalid_client` ou *Invalid client_id* | L'App key ou le secret a été mal collé. Copiez-les de nouveau depuis **Settings**. |
 | Le compte fonctionne mais les envois ou renommages échouent avec `missing_scope` | Une autorisation n'a pas été cochée ou envoyée. Cochez la liste de l'étape 2, **Submit**, puis **Se reconnecter**. |
 | Le compte n'affiche qu'un seul dossier | L'application a été créée avec l'accès *App folder*. Créez une nouvelle application avec **Full Dropbox**. |

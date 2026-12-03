@@ -8,6 +8,7 @@ own use.
 | **Where** | [dropbox.com/developers/apps](https://www.dropbox.com/developers/apps) |
 | **Time** | about 5 minutes |
 | **Redirect URL** | `http://localhost:53682/` |
+| **Allow public clients** | Allow |
 | **You get** | an App key and an App secret, 15 characters each |
 
 ## 1. Create the app
@@ -37,11 +38,13 @@ Dropbox grants the permissions that were ticked at the moment you sign in. If yo
 **Sign in again** on the account in Tendrive.
 :::
 
-## 3. Redirect URL and keys
+## 3. Redirect URL, public clients and keys
 
 1. Back on the **Settings** tab, find **OAuth 2 → Redirect URIs**. Type `http://localhost:53682/` and tap **Add**.
    It appears in the list above the field.
-2. On the same tab, **App key** is the Client ID. **App secret** is the Client secret: tap **Show** to see it.
+2. In the same **OAuth 2** section, set **Allow public clients** to **Allow**. Tendrive signs in with PKCE, which
+   this switch controls: with **Disallow**, Dropbox refuses the sign-in.
+3. On the same tab, **App key** is the Client ID. **App secret** is the Client secret: tap **Show** to see it.
 
 ## 4. In Tendrive
 
@@ -61,6 +64,7 @@ expires; you do not need to apply for production.
 | You see | Do this |
 | --- | --- |
 | `Invalid redirect_uri` | The Redirect URIs list must have exactly `http://localhost:53682/`, with `http`, `localhost` and the final slash. |
+| Dropbox refuses the sign-in and the Redirect URIs list is right | **OAuth 2 → Allow public clients** must be **Allow** (step 3). Change it, then **Sign in again**. |
 | `invalid_client` or *Invalid client_id* | The App key or secret was pasted wrong. Copy both again from **Settings**. |
 | The account works but uploads or renames fail with `missing_scope` | A permission was not ticked or not submitted. Tick the list in step 2, **Submit**, then **Sign in again**. |
 | The account shows only one folder | The app was made with *App folder* access. Make a new app with **Full Dropbox**. |

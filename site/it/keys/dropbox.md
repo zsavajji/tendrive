@@ -8,6 +8,7 @@ nessuna revisione.
 | **Dove** | [dropbox.com/developers/apps](https://www.dropbox.com/developers/apps) |
 | **Tempo** | circa 5 minuti |
 | **URL di reindirizzamento** | `http://localhost:53682/` |
+| **Allow public clients** | Allow |
 | **Ottieni** | una App key e un App secret, di 15 caratteri ciascuno |
 
 ## 1. Crea l'app
@@ -37,11 +38,13 @@ Dropbox concede i permessi che erano spuntati nel momento in cui accedi. Se li c
 **Accedi di nuovo** sull'account in Tendrive.
 :::
 
-## 3. URL di reindirizzamento e chiavi
+## 3. URL di reindirizzamento, client pubblici e chiavi
 
 1. Torna alla scheda **Settings**, trova **OAuth 2 → Redirect URIs**. Scrivi `http://localhost:53682/` e tocca
    **Add**. Compare nell'elenco sopra il campo.
-2. Nella stessa scheda, **App key** è il Client ID. **App secret** è il Client secret: tocca **Show** per vederlo.
+2. Nella stessa sezione **OAuth 2**, imposta **Allow public clients** su **Allow**. Tendrive accede con PKCE, che
+   questo interruttore controlla: con **Disallow**, Dropbox rifiuta l'accesso.
+3. Nella stessa scheda, **App key** è il Client ID. **App secret** è il Client secret: tocca **Show** per vederlo.
 
 ## 4. In Tendrive
 
@@ -61,6 +64,7 @@ scade; non devi chiedere il passaggio in produzione.
 | Cosa vedi | Cosa fare |
 | --- | --- |
 | `Invalid redirect_uri` | L'elenco Redirect URIs deve contenere esattamente `http://localhost:53682/`, con `http`, `localhost` e la barra finale. |
+| Dropbox rifiuta l'accesso e l'elenco Redirect URIs è giusto | **OAuth 2 → Allow public clients** deve essere **Allow** (punto 3). Cambialo, poi **Accedi di nuovo**. |
 | `invalid_client` o *Invalid client_id* | L'App key o il secret è stato incollato male. Copiali di nuovo da **Settings**. |
 | L'account funziona ma caricamenti o rinomine falliscono con `missing_scope` | Un permesso non è stato spuntato o non è stato inviato. Spunta l'elenco del punto 2, **Submit**, poi **Accedi di nuovo**. |
 | L'account mostra una sola cartella | L'app è stata creata con l'accesso *App folder*. Crea una nuova app con **Full Dropbox**. |

@@ -8,6 +8,7 @@ wymaga żadnej weryfikacji.
 | **Gdzie** | [dropbox.com/developers/apps](https://www.dropbox.com/developers/apps) |
 | **Czas** | około 5 minut |
 | **Adres przekierowania** | `http://localhost:53682/` |
+| **Allow public clients** | Allow |
 | **Dostajesz** | App key i App secret, po 15 znaków każdy |
 
 ## 1. Utwórz aplikację
@@ -38,11 +39,13 @@ Dropbox przyznaje uprawnienia zaznaczone w chwili logowania. Jeśli zmienisz je 
 **Zaloguj się ponownie** na koncie w Tendrive.
 :::
 
-## 3. Adres przekierowania i klucze
+## 3. Adres przekierowania, klienci publiczni i klucze
 
 1. Wróć na kartę **Settings**, znajdź **OAuth 2 → Redirect URIs**. Wpisz `http://localhost:53682/` i dotknij
    **Add**. Pojawi się na liście nad polem.
-2. Na tej samej karcie **App key** to identyfikator klienta. **App secret** to sekret klienta: dotknij **Show**,
+2. W tej samej sekcji **OAuth 2** ustaw **Allow public clients** na **Allow**. Tendrive loguje się przez PKCE, które
+   kontroluje ten przełącznik: przy **Disallow** Dropbox odrzuca logowanie.
+3. Na tej samej karcie **App key** to identyfikator klienta. **App secret** to sekret klienta: dotknij **Show**,
    żeby go zobaczyć.
 
 ## 4. W Tendrive
@@ -63,6 +66,7 @@ wygasa; nie musisz występować o przejście na produkcję.
 | Co widzisz | Co zrobić |
 | --- | --- |
 | `Invalid redirect_uri` | Lista Redirect URIs musi zawierać dokładnie `http://localhost:53682/`, z `http`, `localhost` i ukośnikiem na końcu. |
+| Dropbox odrzuca logowanie, a lista Redirect URIs jest poprawna | **OAuth 2 → Allow public clients** musi mieć wartość **Allow** (krok 3). Zmień to, potem **Zaloguj się ponownie**. |
 | `invalid_client` lub *Invalid client_id* | App key lub sekret został źle wklejony. Skopiuj oba jeszcze raz z **Settings**. |
 | Konto działa, ale wysyłanie lub zmiana nazw kończy się błędem `missing_scope` | Jakieś uprawnienie nie zostało zaznaczone albo zatwierdzone. Zaznacz listę z kroku 2, **Submit**, potem **Zaloguj się ponownie**. |
 | Konto pokazuje tylko jeden folder | Aplikację utworzono z dostępem *App folder*. Utwórz nową aplikację z **Full Dropbox**. |

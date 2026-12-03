@@ -8,6 +8,7 @@ pemakaian sendiri.
 | **Di mana** | [dropbox.com/developers/apps](https://www.dropbox.com/developers/apps) |
 | **Waktu** | sekitar 5 menit |
 | **URL pengalihan** | `http://localhost:53682/` |
+| **Allow public clients** | Allow |
 | **Anda mendapat** | App key dan App secret, masing-masing 15 karakter |
 
 ## 1. Buat aplikasi
@@ -38,11 +39,13 @@ Dropbox memberikan izin yang tercentang pada saat Anda masuk. Jika Anda mengubah
 **Masuk lagi** pada akun di Tendrive.
 :::
 
-## 3. URL pengalihan dan kunci
+## 3. URL pengalihan, klien publik, dan kunci
 
 1. Kembali ke tab **Settings**, cari **OAuth 2 → Redirect URIs**. Ketik `http://localhost:53682/` dan ketuk **Add**.
    URL itu muncul di daftar di atas kolom.
-2. Di tab yang sama, **App key** adalah Client ID. **App secret** adalah Client secret: ketuk **Show** untuk
+2. Di bagian **OAuth 2** yang sama, atur **Allow public clients** ke **Allow**. Tendrive masuk dengan PKCE, yang
+   dikendalikan sakelar ini: dengan **Disallow**, Dropbox menolak proses masuk.
+3. Di tab yang sama, **App key** adalah Client ID. **App secret** adalah Client secret: ketuk **Show** untuk
    melihatnya.
 
 ## 4. Di Tendrive
@@ -63,6 +66,7 @@ yang kedaluwarsa; Anda tidak perlu mengajukan ke production.
 | Yang Anda lihat | Yang harus dilakukan |
 | --- | --- |
 | `Invalid redirect_uri` | Daftar Redirect URIs harus berisi persis `http://localhost:53682/`, dengan `http`, `localhost`, dan garis miring di akhir. |
+| Dropbox menolak proses masuk padahal daftar Redirect URIs sudah benar | **OAuth 2 → Allow public clients** harus **Allow** (langkah 3). Ubah, lalu **Masuk lagi**. |
 | `invalid_client` atau *Invalid client_id* | App key atau secret salah tempel. Salin keduanya lagi dari **Settings**. |
 | Akun bekerja tetapi unggahan atau penggantian nama gagal dengan `missing_scope` | Ada izin yang belum dicentang atau belum dikirim. Centang daftar di langkah 2, **Submit**, lalu **Masuk lagi**. |
 | Akun hanya menampilkan satu folder | Aplikasi dibuat dengan akses *App folder*. Buat aplikasi baru dengan **Full Dropbox**. |

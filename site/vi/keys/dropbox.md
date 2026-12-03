@@ -8,6 +8,7 @@ duyệt khi dùng riêng.
 | **Ở đâu** | [dropbox.com/developers/apps](https://www.dropbox.com/developers/apps) |
 | **Thời gian** | khoảng 5 phút |
 | **URL chuyển hướng** | `http://localhost:53682/` |
+| **Allow public clients** | Allow |
 | **Bạn nhận được** | một App key và một App secret, mỗi cái 15 ký tự |
 
 ## 1. Tạo ứng dụng
@@ -37,11 +38,13 @@ Dropbox cấp những quyền đã được đánh dấu vào lúc bạn đăng 
 **Đăng nhập lại** trên tài khoản trong Tendrive.
 :::
 
-## 3. URL chuyển hướng và khóa
+## 3. URL chuyển hướng, ứng dụng khách công khai và khóa
 
 1. Quay lại thẻ **Settings**, tìm **OAuth 2 → Redirect URIs**. Gõ `http://localhost:53682/` và chạm **Add**. Nó
    hiện trong danh sách phía trên ô nhập.
-2. Cũng ở thẻ này, **App key** là Client ID. **App secret** là Client secret: chạm **Show** để xem.
+2. Trong cùng mục **OAuth 2**, đặt **Allow public clients** thành **Allow**. Tendrive đăng nhập bằng PKCE, do công tắc
+   này điều khiển: với **Disallow**, Dropbox từ chối đăng nhập.
+3. Cũng ở thẻ này, **App key** là Client ID. **App secret** là Client secret: chạm **Show** để xem.
 
 ## 4. Trong Tendrive
 
@@ -61,6 +64,7 @@ Không có gì hết hạn; bạn không cần xin chuyển sang production.
 | Bạn thấy | Hãy làm |
 | --- | --- |
 | `Invalid redirect_uri` | Danh sách Redirect URIs phải có chính xác `http://localhost:53682/`, với `http`, `localhost` và dấu gạch chéo cuối. |
+| Dropbox từ chối đăng nhập và danh sách Redirect URIs đã đúng | **OAuth 2 → Allow public clients** phải là **Allow** (bước 3). Đổi lại, rồi **Đăng nhập lại**. |
 | `invalid_client` hoặc *Invalid client_id* | App key hoặc secret bị dán sai. Sao chép lại cả hai từ **Settings**. |
 | Tài khoản chạy được nhưng tải lên hoặc đổi tên lỗi với `missing_scope` | Có một quyền chưa được đánh dấu hoặc chưa được gửi. Đánh dấu danh sách ở bước 2, **Submit**, rồi **Đăng nhập lại**. |
 | Tài khoản chỉ hiện một thư mục | Ứng dụng được tạo với quyền *App folder*. Tạo ứng dụng mới với **Full Dropbox**. |
