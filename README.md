@@ -121,6 +121,9 @@ You need Docker and the local image `yamsergey/bb10-ndk:0.6`.
 ./scripts/build-app.sh       # build/tendrive.bar: engine + UI, unsigned
 ```
 
+The engine is rclone cross-built for BB10 with patches; [`docs/building-rclone.md`](docs/building-rclone.md)
+explains that build, its extra image (`bb10-cxx20:19.1.7-7`) and how to upgrade rclone or add a patch.
+
 `build-app.sh` also needs [authman-rlimit](https://github.com/zsavajji/authman-rlimit) cloned beside this
 repo as `../rlimit-patch`: the app bundles its `headless-mem` addon.
 The resulting `.bar` is unsigned: install it on a rooted BB10 phone ([`docs/TESTING.md`](docs/TESTING.md),
