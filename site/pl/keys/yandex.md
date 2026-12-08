@@ -7,7 +7,7 @@ Aplikację rejestrujesz w Yandex OAuth na swoim koncie Yandex. To nic nie kosztu
 | **Gdzie** | [oauth.yandex.com](https://oauth.yandex.com/) |
 | **Czas** | około 5 minut |
 | **Adres przekierowania** | `http://127.0.0.1:53682/` |
-| **Dostajesz** | ClientID i Client secret, po 32 znaki każdy |
+| **Dostajesz** | ClientID, 32 znaki. (Client secret obok niego nie jest potrzebny.) |
 
 ## 1. Utwórz aplikację
 
@@ -27,12 +27,14 @@ Aplikację rejestrujesz w Yandex OAuth na swoim koncie Yandex. To nic nie kosztu
 
 ## 2. Klucze
 
-Strona aplikacji pokazuje **ClientID** (identyfikator klienta) i **Client secret**. Możesz wrócić na
-[oauth.yandex.com](https://oauth.yandex.com/), żeby zobaczyć je ponownie.
+Strona aplikacji pokazuje **ClientID** (identyfikator klienta) i **Client secret**. Tendrive potrzebuje tylko ClientID:
+loguje się przez PKCE, które obywa się bez sekretu. Możesz wrócić na
+[oauth.yandex.com](https://oauth.yandex.com/), żeby zobaczyć go ponownie.
 
 ## 3. W Tendrive
 
-1. Przeciągnij w dół, **Ustawienia → Klucze OAuth → Yandex Disk**. Wklej ClientID i Client secret, **Zapisz**.
+1. Przeciągnij w dół, **Ustawienia → Klucze OAuth → Yandex Disk**. Wklej ClientID w polu **Identyfikator klienta**,
+   zostaw puste pole **Sekret klienta** i dotknij **Zapisz**.
 2. **Dodaj usługę → Yandex Disk → Dodaj**.
 3. Zaloguj się do Yandex. Pokaże nazwę Twojej aplikacji i dostęp, o który prosi: dotknij **Allow**.
 4. Strona pokaże **Signed in**. Wróć do Tendrive.
@@ -42,5 +44,5 @@ Strona aplikacji pokazuje **ClientID** (identyfikator klienta) i **Client secret
 | Co widzisz | Co zrobić |
 | --- | --- |
 | `redirect_uri does not match` lub *invalid redirect_uri* | Edytuj aplikację na [oauth.yandex.com](https://oauth.yandex.com/): **Redirect URI** musi być dokładnie `http://127.0.0.1:53682/`. |
-| `invalid_client` | ClientID lub sekret źle wklejony. Skopiuj je jeszcze raz ze strony aplikacji. |
+| `invalid_client` | ClientID został źle wklejony albo zapisano sekret, który do niego nie pasuje. Dotknij **Wyczyść**, potem zapisz sam ClientID, skopiowany jeszcze raz ze strony aplikacji. (Puste pole sekretu zachowuje już zapisany sekret.) |
 | Każdy folder odpowiada *403 Forbidden* | Zaznaczono tylko *Access to app folder*. Edytuj aplikację, zaznacz trzy uprawnienia z kroku 1.4, potem **Zaloguj się ponownie**. |

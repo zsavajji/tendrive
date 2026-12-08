@@ -2,8 +2,12 @@
 
 Google Drive, OneDrive, Dropbox, Box i Yandex Disk logują się przez OAuth: zgadzasz się na dostęp w przeglądarce,
 a usługa przekazuje token aplikacji, która o niego poprosiła. Każda usługa chce wiedzieć, która aplikacja pyta,
-dlatego aplikacja potrzebuje rejestracji, na którą składają się **Identyfikator klienta** (*Client ID*) i **Sekret
-klienta** (*Client secret*).
+dlatego aplikacja potrzebuje rejestracji, na którą składają się **Identyfikator klienta** (*Client ID*) oraz, w
+większości usług, **Sekret klienta** (*Client secret*).
+
+Identyfikator klienta jest potrzebny zawsze. Sekret nie jest potrzebny w przypadku Dropbox i Yandex Disk: Tendrive
+loguje się do nich przez PKCE, jednorazowy kod tworzony przy każdym logowaniu, który obywa się bez sekretu. Dla tych
+dwóch zostaw pole **Sekret klienta** puste. Google Drive, OneDrive i Box nadal go wymagają.
 
 Tendrive nie zawiera wspólnej rejestracji: klucz wbudowany w aplikację dałoby się z niej wyciągnąć i nadużyć, a
 wtedy usługa zablokowałaby go wszystkim. Dlatego tworzysz własny, raz dla każdej usługi. Jest darmowy, należy
@@ -16,7 +20,7 @@ MEGA, WebDAV, FTP, SFTP, SMB i S3 nie potrzebują klucza: logują się własną 
 - **Czas:** od 5 do 15 minut na usługę, jednorazowo.
 - **Konto**, którego użyjesz w Tendrive (Twoje konto Google, Microsoft, Dropbox, Box lub Yandex).
 - **Przeglądarka.** Najwygodniej na komputerze, ale przeglądarka w telefonie też się nadaje.
-- **Miejsce na dwie wartości**, dopóki nie trafią do Tendrive: niektóre konsole pokazują sekret tylko raz.
+- **Miejsce na wartości**, dopóki nie trafią do Tendrive: niektóre konsole pokazują sekret tylko raz.
 
 ## Kroki dla każdej usługi
 
@@ -26,16 +30,16 @@ MEGA, WebDAV, FTP, SFTP, SMB i S3 nie potrzebują klucza: logują się własną 
    **Ustawienia → Klucze OAuth**. Musi być dokładnie taki sam: `http`, nie `https`; `localhost` lub `127.0.0.1`,
    tak jak podano; port `53682`; ukośnik na końcu.
 3. **Wpisz klucze w Tendrive.** Przeciągnij palcem w dół od góry ekranu, otwórz **Ustawienia → Klucze OAuth** i
-   dotknij usługi. Wklej identyfikator klienta i sekret klienta i dotknij **Zapisz**. Linia na górze pokazuje teraz
-   **Twój klucz**.
+   dotknij usługi. Wklej identyfikator klienta oraz sekret klienta, jeśli usługa go wymaga, i dotknij **Zapisz**. Linia
+   na górze pokazuje teraz **Twój klucz**.
 4. **Dodaj konto.** Na ekranie głównym wybierz **Dodaj usługę**, potem usługę. Formularz pokazuje
    **Używa Twojego własnego klucza**. Dotknij **Dodaj**. Otworzy się przeglądarka na stronie logowania usługi:
    zaloguj się i zezwól na dostęp. Gdy strona pokaże **Signed in**, wróć do Tendrive. Konto pojawi się na liście i
    w File Manager.
 
 Jeśli dodajesz usługę, która nie ma jeszcze klucza, formularz sam poprosi o identyfikator klienta i sekret klienta:
-wypełnij je i dotknij **Dodaj**. Tendrive zachowa je jako klucz usługi, tak jakbyś zapisał je w
-**Ustawienia → Klucze OAuth**.
+wypełnij je (sekret tylko wtedy, gdy usługa go wymaga) i dotknij **Dodaj**. Tendrive zachowa je jako klucz usługi, tak
+jakbyś zapisał je w **Ustawienia → Klucze OAuth**.
 
 ## Jak przenieść klucze na telefon
 
@@ -43,7 +47,7 @@ Identyfikator klienta ma od 15 do 80 znaków i nikt nie chce go przepisywać. Wy
 
 - **Zrób wszystko na telefonie.** Otwórz konsolę w przeglądarce telefonu, przytrzymaj palec na wartości, wybierz
   **Kopiuj**, przełącz się na Tendrive, przytrzymaj palec w polu i wybierz **Wklej**.
-- **Z komputera.** Wyślij sobie obie wartości (e-mailem, notatką, która się synchronizuje, wiadomością) i skopiuj je
+- **Z komputera.** Wyślij sobie wartości (e-mailem, notatką, która się synchronizuje, wiadomością) i skopiuj je
   stamtąd w telefonie. Potem usuń tę wiadomość: sekret jest hasłem.
 
 ## Zmiana lub usunięcie klucza

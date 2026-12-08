@@ -9,7 +9,7 @@ own use.
 | **Time** | about 5 minutes |
 | **Redirect URL** | `http://localhost:53682/` |
 | **Allow public clients** | Allow |
-| **You get** | an App key and an App secret, 15 characters each |
+| **You get** | an App key, 15 characters. (The App secret next to it is not needed.) |
 
 ## 1. Create the app
 
@@ -44,11 +44,13 @@ Dropbox grants the permissions that were ticked at the moment you sign in. If yo
    It appears in the list above the field.
 2. In the same **OAuth 2** section, set **Allow public clients** to **Allow**. Tendrive signs in with PKCE, which
    this switch controls: with **Disallow**, Dropbox refuses the sign-in.
-3. On the same tab, **App key** is the Client ID. **App secret** is the Client secret: tap **Show** to see it.
+3. On the same tab, **App key** is the Client ID: the only value Tendrive needs. The **App secret** below it can
+   stay where it is: with PKCE the sign-in does without it.
 
 ## 4. In Tendrive
 
-1. Swipe down, **Settings → OAuth keys → Dropbox**. Paste the App key and the App secret, **Save**.
+1. Swipe down, **Settings → OAuth keys → Dropbox**. Paste the App key in **Client ID**, leave **Client secret**
+   empty and tap **Save**.
 2. **Add service → Dropbox**. The File Manager refuses a source whose name starts with "Dropbox", so Tendrive
    suggests `MyDropbox`. Tap **Add**.
 3. Sign in to Dropbox. It shows your app's name and what it asks for: tap **Allow**.
@@ -65,6 +67,6 @@ expires; you do not need to apply for production.
 | --- | --- |
 | `Invalid redirect_uri` | The Redirect URIs list must have exactly `http://localhost:53682/`, with `http`, `localhost` and the final slash. |
 | Dropbox refuses the sign-in and the Redirect URIs list is right | **OAuth 2 → Allow public clients** must be **Allow** (step 3). Change it, then **Sign in again**. |
-| `invalid_client` or *Invalid client_id* | The App key or secret was pasted wrong. Copy both again from **Settings**. |
+| `invalid_client` or *Invalid client_id* | The App key was pasted wrong. Copy it again from **Settings**. If you also saved the App secret, it may be the problem: tap **Clear**, then save the App key alone. (An empty secret field keeps a secret already saved.) |
 | The account works but uploads or renames fail with `missing_scope` | A permission was not ticked or not submitted. Tick the list in step 2, **Submit**, then **Sign in again**. |
 | The account shows only one folder | The app was made with *App folder* access. Make a new app with **Full Dropbox**. |

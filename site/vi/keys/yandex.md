@@ -7,7 +7,7 @@ Bạn đăng ký ứng dụng tại Yandex OAuth bằng tài khoản Yandex củ
 | **Ở đâu** | [oauth.yandex.com](https://oauth.yandex.com/) |
 | **Thời gian** | khoảng 5 phút |
 | **URL chuyển hướng** | `http://127.0.0.1:53682/` |
-| **Bạn nhận được** | một ClientID và một Client secret, mỗi cái 32 ký tự |
+| **Bạn nhận được** | một ClientID, 32 ký tự. (Client secret bên cạnh không cần dùng.) |
 
 ## 1. Tạo ứng dụng
 
@@ -27,12 +27,13 @@ Bạn đăng ký ứng dụng tại Yandex OAuth bằng tài khoản Yandex củ
 
 ## 2. Các khóa
 
-Trang của ứng dụng hiện **ClientID** (là Client ID) và **Client secret**. Bạn có thể quay lại
-[oauth.yandex.com](https://oauth.yandex.com/) để xem lại.
+Trang của ứng dụng hiện **ClientID** (là Client ID) và **Client secret**. Tendrive chỉ cần ClientID: nó đăng nhập bằng
+PKCE, không cần secret. Bạn có thể quay lại [oauth.yandex.com](https://oauth.yandex.com/) để xem lại.
 
 ## 3. Trong Tendrive
 
-1. Vuốt xuống, **Cài đặt → Khóa OAuth → Yandex Disk**. Dán ClientID và Client secret, **Lưu**.
+1. Vuốt xuống, **Cài đặt → Khóa OAuth → Yandex Disk**. Dán ClientID vào **Client ID**, để trống
+   **Client secret** rồi chạm **Lưu**.
 2. **Thêm dịch vụ → Yandex Disk → Thêm**.
 3. Đăng nhập vào Yandex. Nó hiện tên ứng dụng của bạn và quyền truy cập nó yêu cầu: chạm **Allow**.
 4. Trang ghi **Signed in**. Quay lại Tendrive.
@@ -42,5 +43,5 @@ Trang của ứng dụng hiện **ClientID** (là Client ID) và **Client secret
 | Bạn thấy | Hãy làm |
 | --- | --- |
 | `redirect_uri does not match` hoặc *invalid redirect_uri* | Sửa ứng dụng tại [oauth.yandex.com](https://oauth.yandex.com/): **Redirect URI** phải chính xác là `http://127.0.0.1:53682/`. |
-| `invalid_client` | ClientID hoặc secret bị dán sai. Sao chép lại từ trang của ứng dụng. |
+| `invalid_client` | ClientID bị dán sai, hoặc đã lưu một secret không khớp với nó. Chạm **Xóa**, rồi chỉ lưu ClientID, sao chép lại từ trang của ứng dụng. (Ô secret để trống sẽ giữ nguyên secret đã lưu.) |
 | Mọi thư mục đều trả lời *403 Forbidden* | Chỉ có *Access to app folder* được đánh dấu. Sửa ứng dụng, đánh dấu ba quyền ở bước 1.4, rồi **Đăng nhập lại**. |

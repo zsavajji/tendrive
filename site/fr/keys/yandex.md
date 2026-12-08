@@ -7,7 +7,7 @@ Vous enregistrez l'application sur Yandex OAuth avec votre compte Yandex. C'est 
 | **Où** | [oauth.yandex.com](https://oauth.yandex.com/) |
 | **Durée** | environ 5 minutes |
 | **URL de redirection** | `http://127.0.0.1:53682/` |
-| **Vous obtenez** | un ClientID et un Client secret, de 32 caractères chacun |
+| **Vous obtenez** | un ClientID, de 32 caractères. (Le Client secret à côté n'est pas nécessaire.) |
 
 ## 1. Créer l'application
 
@@ -27,13 +27,14 @@ Vous enregistrez l'application sur Yandex OAuth avec votre compte Yandex. C'est 
 
 ## 2. Les clés
 
-La page de l'application affiche **ClientID** (l'identifiant client) et **Client secret**. Vous pouvez revenir sur
-[oauth.yandex.com](https://oauth.yandex.com/) pour les revoir.
+La page de l'application affiche **ClientID** (l'identifiant client) et **Client secret**. Tendrive n'a besoin que du
+ClientID : il se connecte avec PKCE, qui se passe du secret. Vous pouvez revenir sur
+[oauth.yandex.com](https://oauth.yandex.com/) pour le revoir.
 
 ## 3. Dans Tendrive
 
-1. Balayez vers le bas, **Réglages → Clés OAuth → Yandex Disk**. Collez le ClientID et le Client secret,
-   **Enregistrer**.
+1. Balayez vers le bas, **Réglages → Clés OAuth → Yandex Disk**. Collez le ClientID dans **Identifiant client**,
+   laissez **Secret client** vide et touchez **Enregistrer**.
 2. **Ajouter un service → Yandex Disk → Ajouter**.
 3. Connectez-vous à Yandex. Il affiche le nom de votre application et l'accès demandé : touchez **Allow**.
 4. La page indique **Signed in**. Revenez dans Tendrive.
@@ -43,5 +44,5 @@ La page de l'application affiche **ClientID** (l'identifiant client) et **Client
 | Vous voyez | Que faire |
 | --- | --- |
 | `redirect_uri does not match` ou *invalid redirect_uri* | Modifiez l'application sur [oauth.yandex.com](https://oauth.yandex.com/) : le **Redirect URI** doit être exactement `http://127.0.0.1:53682/`. |
-| `invalid_client` | ClientID ou secret mal collé. Copiez-les de nouveau depuis la page de l'application. |
+| `invalid_client` | Le ClientID a été mal collé, ou un secret enregistré ne lui correspond pas. Touchez **Effacer**, puis enregistrez le ClientID seul, copié de nouveau depuis la page de l'application. (Un champ de secret vide conserve un secret déjà enregistré.) |
 | Chaque dossier répond *403 Forbidden* | Seul *Access to app folder* était coché. Modifiez l'application, cochez les trois autorisations de l'étape 1.4, puis **Se reconnecter**. |

@@ -9,7 +9,7 @@ personnel, sans aucune validation.
 | **Durée** | environ 5 minutes |
 | **URL de redirection** | `http://localhost:53682/` |
 | **Allow public clients** | Allow |
-| **Vous obtenez** | une App key et un App secret, de 15 caractères chacun |
+| **Vous obtenez** | une App key, de 15 caractères. (L'App secret à côté n'est pas nécessaire.) |
 
 ## 1. Créer l'application
 
@@ -46,12 +46,13 @@ tard, choisissez **Se reconnecter** sur le compte dans Tendrive.
    touchez **Add**. Elle apparaît dans la liste au-dessus du champ.
 2. Dans la même section **OAuth 2**, réglez **Allow public clients** sur **Allow**. Tendrive se connecte avec PKCE,
    que ce commutateur contrôle : avec **Disallow**, Dropbox refuse la connexion.
-3. Sur le même onglet, **App key** est l'identifiant client. **App secret** est le secret client : touchez **Show**
-   pour le voir.
+3. Sur le même onglet, **App key** est l'identifiant client : la seule valeur dont Tendrive a besoin. L'**App secret**
+   en dessous peut rester où il est : avec PKCE, la connexion s'en passe.
 
 ## 4. Dans Tendrive
 
-1. Balayez vers le bas, **Réglages → Clés OAuth → Dropbox**. Collez l'App key et l'App secret, **Enregistrer**.
+1. Balayez vers le bas, **Réglages → Clés OAuth → Dropbox**. Collez l'App key dans **Identifiant client**,
+   laissez **Secret client** vide et touchez **Enregistrer**.
 2. **Ajouter un service → Dropbox**. Le Gestionnaire de fichiers refuse une source dont le nom commence par
    « Dropbox », donc Tendrive propose `MyDropbox`. Touchez **Ajouter**.
 3. Connectez-vous à Dropbox. Il affiche le nom de votre application et ce qu'elle demande : touchez **Allow**.
@@ -68,6 +69,6 @@ Une nouvelle application a le statut *development*, qui autorise le propriétair
 | --- | --- |
 | `Invalid redirect_uri` | La liste Redirect URIs doit contenir exactement `http://localhost:53682/`, avec `http`, `localhost` et la barre oblique finale. |
 | Dropbox refuse la connexion alors que la liste Redirect URIs est correcte | **OAuth 2 → Allow public clients** doit être sur **Allow** (étape 3). Changez-le, puis **Se reconnecter**. |
-| `invalid_client` ou *Invalid client_id* | L'App key ou le secret a été mal collé. Copiez-les de nouveau depuis **Settings**. |
+| `invalid_client` ou *Invalid client_id* | L'App key a été mal collée. Copiez-la de nouveau depuis **Settings**. Si vous avez aussi enregistré l'App secret, il peut être en cause : touchez **Effacer**, puis enregistrez l'App key seule. (Un champ de secret vide conserve un secret déjà enregistré.) |
 | Le compte fonctionne mais les envois ou renommages échouent avec `missing_scope` | Une autorisation n'a pas été cochée ou envoyée. Cochez la liste de l'étape 2, **Submit**, puis **Se reconnecter**. |
 | Le compte n'affiche qu'un seul dossier | L'application a été créée avec l'accès *App folder*. Créez une nouvelle application avec **Full Dropbox**. |

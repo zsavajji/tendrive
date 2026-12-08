@@ -7,7 +7,7 @@ You register the app at Yandex OAuth with your Yandex account. It is free and ne
 | **Where** | [oauth.yandex.com](https://oauth.yandex.com/) |
 | **Time** | about 5 minutes |
 | **Redirect URL** | `http://127.0.0.1:53682/` |
-| **You get** | a ClientID and a Client secret, 32 characters each |
+| **You get** | a ClientID, 32 characters. (The Client secret next to it is not needed.) |
 
 ## 1. Create the app
 
@@ -27,12 +27,14 @@ You register the app at Yandex OAuth with your Yandex account. It is free and ne
 
 ## 2. The keys
 
-The app's page shows **ClientID** (the Client ID) and **Client secret**. You can come back to
-[oauth.yandex.com](https://oauth.yandex.com/) to see them again.
+The app's page shows **ClientID** (the Client ID) and **Client secret**. Tendrive needs only the ClientID: it
+signs in with PKCE, which does without the secret. You can come back to [oauth.yandex.com](https://oauth.yandex.com/)
+to see it again.
 
 ## 3. In Tendrive
 
-1. Swipe down, **Settings → OAuth keys → Yandex Disk**. Paste the ClientID and the Client secret, **Save**.
+1. Swipe down, **Settings → OAuth keys → Yandex Disk**. Paste the ClientID in **Client ID**, leave
+   **Client secret** empty and tap **Save**.
 2. **Add service → Yandex Disk → Add**.
 3. Sign in to Yandex. It shows your app's name and the access it asks for: tap **Allow**.
 4. The page says **Signed in**. Go back to Tendrive.
@@ -42,5 +44,5 @@ The app's page shows **ClientID** (the Client ID) and **Client secret**. You can
 | You see | Do this |
 | --- | --- |
 | `redirect_uri does not match` or *invalid redirect_uri* | Edit the app at [oauth.yandex.com](https://oauth.yandex.com/): **Redirect URI** must be exactly `http://127.0.0.1:53682/`. |
-| `invalid_client` | ClientID or secret pasted wrong. Copy them again from the app's page. |
+| `invalid_client` | The ClientID was pasted wrong, or a secret was saved that does not match it. Tap **Clear**, then save the ClientID alone, copied again from the app's page. (An empty secret field keeps a secret already saved.) |
 | Every folder answers *403 Forbidden* | Only *Access to app folder* was ticked. Edit the app, tick the three permissions of step 1.4, then **Sign in again**. |
