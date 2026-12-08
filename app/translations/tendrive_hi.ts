@@ -216,12 +216,20 @@
         <translation>क्लाइंट सीक्रेट</translation>
     </message>
     <message>
+        <source>Not needed for this service</source>
+        <translation>इस सेवा के लिए ज़रूरी नहीं</translation>
+    </message>
+    <message>
         <source>Saved — leave empty to keep</source>
         <translation>सहेजा गया — रखने के लिए खाली छोड़ें</translation>
     </message>
     <message>
         <source>Redirect URL to register in your app</source>
         <translation>आपके ऐप में पंजीकृत करने के लिए रीडायरेक्ट URL</translation>
+    </message>
+    <message>
+        <source>In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.</source>
+        <translation>अपने Dropbox ऐप में, Settings टैब पर, OAuth 2 → Allow public clients को Allow पर सेट करें: Tendrive PKCE से साइन इन करता है, जिसे यही स्विच नियंत्रित करता है।</translation>
     </message>
     <message>
         <source>Save</source>
@@ -491,8 +499,16 @@
         <translation>क्लाइंट सीक्रेट</translation>
     </message>
     <message>
+        <source>Not needed for this service</source>
+        <translation>इस सेवा के लिए ज़रूरी नहीं</translation>
+    </message>
+    <message>
         <source>Redirect URL to register in your app</source>
         <translation>आपके ऐप में पंजीकृत करने के लिए रीडायरेक्ट URL</translation>
+    </message>
+    <message>
+        <source>In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.</source>
+        <translation>अपने Dropbox ऐप में, Settings टैब पर, OAuth 2 → Allow public clients को Allow पर सेट करें: Tendrive PKCE से साइन इन करता है, जिसे यही स्विच नियंत्रित करता है।</translation>
     </message>
     <message>
         <source>Use a different key for this account</source>

@@ -216,12 +216,20 @@
         <translation>Client secret</translation>
     </message>
     <message>
+        <source>Not needed for this service</source>
+        <translation>Для цього сервісу не потрібен</translation>
+    </message>
+    <message>
         <source>Saved — leave empty to keep</source>
         <translation>Збережено — залиште порожнім, щоб залишити без змін</translation>
     </message>
     <message>
         <source>Redirect URL to register in your app</source>
         <translation>URL переспрямування для реєстрації у вашому застосунку</translation>
+    </message>
+    <message>
+        <source>In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.</source>
+        <translation>У вашому застосунку Dropbox, на вкладці Settings, встановіть OAuth 2 → Allow public clients у значення Allow: Tendrive входить через PKCE, і за це відповідає цей перемикач.</translation>
     </message>
     <message>
         <source>Save</source>
@@ -491,8 +499,16 @@
         <translation>Client secret</translation>
     </message>
     <message>
+        <source>Not needed for this service</source>
+        <translation>Для цього сервісу не потрібен</translation>
+    </message>
+    <message>
         <source>Redirect URL to register in your app</source>
         <translation>URL переспрямування для реєстрації у вашому застосунку</translation>
+    </message>
+    <message>
+        <source>In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.</source>
+        <translation>У вашому застосунку Dropbox, на вкладці Settings, встановіть OAuth 2 → Allow public clients у значення Allow: Tendrive входить через PKCE, і за це відповідає цей перемикач.</translation>
     </message>
     <message>
         <source>Use a different key for this account</source>

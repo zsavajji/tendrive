@@ -216,12 +216,20 @@
         <translation>Secret client</translation>
     </message>
     <message>
+        <source>Not needed for this service</source>
+        <translation>Inutile pour ce service</translation>
+    </message>
+    <message>
         <source>Saved — leave empty to keep</source>
         <translation>Enregistré — laisser vide pour le conserver</translation>
     </message>
     <message>
         <source>Redirect URL to register in your app</source>
         <translation>URL de redirection à enregistrer dans votre application</translation>
+    </message>
+    <message>
+        <source>In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.</source>
+        <translation>Dans votre application Dropbox, onglet Settings, réglez OAuth 2 → Allow public clients sur Allow : Tendrive se connecte avec PKCE, et ce commutateur le contrôle.</translation>
     </message>
     <message>
         <source>Save</source>
@@ -491,8 +499,16 @@
         <translation>Secret client</translation>
     </message>
     <message>
+        <source>Not needed for this service</source>
+        <translation>Inutile pour ce service</translation>
+    </message>
+    <message>
         <source>Redirect URL to register in your app</source>
         <translation>URL de redirection à enregistrer dans votre application</translation>
+    </message>
+    <message>
+        <source>In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.</source>
+        <translation>Dans votre application Dropbox, onglet Settings, réglez OAuth 2 → Allow public clients sur Allow : Tendrive se connecte avec PKCE, et ce commutateur le contrôle.</translation>
     </message>
     <message>
         <source>Use a different key for this account</source>

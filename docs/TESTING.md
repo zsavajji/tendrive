@@ -353,7 +353,7 @@ same order, or does it sort them itself (by name)? Unknown: record which. A new 
 renamed one keeps its place.
 
 **T18. Own OAuth keys.** Swipe down, Settings, OAuth keys: the five services are listed, each saying where its key comes from ("Your key" or "No key"); the rows are disabled and say "Locked" while the engine is locked. Tap one: its page shows the redirect URL to register (Google, Box, Yandex
-`http://127.0.0.1:53682/`; OneDrive, Dropbox `http://localhost:53682/`; the text can be selected and copied). Enter your own
+`http://127.0.0.1:53682/`; OneDrive, Dropbox `http://localhost:53682/`; the text can be selected and copied). Dropbox's page, and the Add service form of Dropbox without a key, also say to set the app's OAuth 2 → Allow public clients to Allow; no other service shows that line. Enter your own
 Google client id and secret, Save: the line says "Your key", and going back to the list shows "Your key" on that row and the secret field says "Saved — leave empty to keep". Add
 service, Google Drive: it says "Uses your own key". Add the account and sign in. Read the config on the phone with
 `tendrived rclone config show --config <data>/rclone.conf` (it finds `vault.key` next to the file; mask the secrets when

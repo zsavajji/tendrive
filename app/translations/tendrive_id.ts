@@ -216,12 +216,20 @@
         <translation>Client secret</translation>
     </message>
     <message>
+        <source>Not needed for this service</source>
+        <translation>Tidak diperlukan untuk layanan ini</translation>
+    </message>
+    <message>
         <source>Saved — leave empty to keep</source>
         <translation>Tersimpan — biarkan kosong untuk tetap memakainya</translation>
     </message>
     <message>
         <source>Redirect URL to register in your app</source>
         <translation>URL pengalihan yang didaftarkan di aplikasi Anda</translation>
+    </message>
+    <message>
+        <source>In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.</source>
+        <translation>Di aplikasi Dropbox Anda, tab Settings, atur OAuth 2 → Allow public clients ke Allow: Tendrive masuk dengan PKCE, yang dikendalikan oleh sakelar itu.</translation>
     </message>
     <message>
         <source>Save</source>
@@ -491,8 +499,16 @@
         <translation>Client secret</translation>
     </message>
     <message>
+        <source>Not needed for this service</source>
+        <translation>Tidak diperlukan untuk layanan ini</translation>
+    </message>
+    <message>
         <source>Redirect URL to register in your app</source>
         <translation>URL pengalihan yang didaftarkan di aplikasi Anda</translation>
+    </message>
+    <message>
+        <source>In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.</source>
+        <translation>Di aplikasi Dropbox Anda, tab Settings, atur OAuth 2 → Allow public clients ke Allow: Tendrive masuk dengan PKCE, yang dikendalikan oleh sakelar itu.</translation>
     </message>
     <message>
         <source>Use a different key for this account</source>

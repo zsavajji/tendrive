@@ -74,7 +74,8 @@ Container {
     }
     TextField {
         id: secretField
-        hintText: root.saved ? qsTr("Saved — leave empty to keep") : ""
+        // Dropbox and Yandex sign in with PKCE and take no secret (docs/protocol.md, section 8).
+        hintText: root.saved ? qsTr("Saved — leave empty to keep") : (root.serviceType == "dropbox" || root.serviceType == "yandex") ? qsTr("Not needed for this service") : ""
         inputMode: TextFieldInputMode.Password
         input.flags: TextInputFlag.AutoCapitalizationOff | TextInputFlag.AutoCorrectionOff | TextInputFlag.SpellCheckOff | TextInputFlag.PredictionOff
         onTextChanging: {
@@ -93,6 +94,15 @@ Container {
         editable: false
         backgroundVisible: false
         topMargin: 0
+    }
+    // Dropbox refuses a PKCE sign-in (usePKCE, engine/clients.go) unless the app allows public clients.
+    Label {
+        text: qsTr("In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.")
+        visible: root.serviceType == "dropbox"
+        multiline: true
+        textStyle.base: SystemDefaults.TextStyles.SmallText
+        textStyle.fontSize: FontSize.Medium
+        textStyle.color: Color.create("#969696")
     }
     Container {
         layout: StackLayout {

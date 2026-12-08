@@ -216,12 +216,20 @@
         <translation>Client secret</translation>
     </message>
     <message>
+        <source>Not needed for this service</source>
+        <translation>Không cần cho dịch vụ này</translation>
+    </message>
+    <message>
         <source>Saved — leave empty to keep</source>
         <translation>Đã lưu — để trống để giữ nguyên</translation>
     </message>
     <message>
         <source>Redirect URL to register in your app</source>
         <translation>URL chuyển hướng cần đăng ký trong ứng dụng của bạn</translation>
+    </message>
+    <message>
+        <source>In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.</source>
+        <translation>Trong ứng dụng Dropbox của bạn, tab Settings, đặt OAuth 2 → Allow public clients thành Allow: Tendrive đăng nhập bằng PKCE, và công tắc này điều khiển việc đó.</translation>
     </message>
     <message>
         <source>Save</source>
@@ -491,8 +499,16 @@
         <translation>Client secret</translation>
     </message>
     <message>
+        <source>Not needed for this service</source>
+        <translation>Không cần cho dịch vụ này</translation>
+    </message>
+    <message>
         <source>Redirect URL to register in your app</source>
         <translation>URL chuyển hướng cần đăng ký trong ứng dụng của bạn</translation>
+    </message>
+    <message>
+        <source>In your Dropbox app, Settings tab, set OAuth 2 → Allow public clients to Allow: Tendrive signs in with PKCE, which that switch controls.</source>
+        <translation>Trong ứng dụng Dropbox của bạn, tab Settings, đặt OAuth 2 → Allow public clients thành Allow: Tendrive đăng nhập bằng PKCE, và công tắc này điều khiển việc đó.</translation>
     </message>
     <message>
         <source>Use a different key for this account</source>
