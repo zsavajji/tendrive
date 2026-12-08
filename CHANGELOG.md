@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.2 — 2026-12-08
+
+### IMPROVED
+- Google Drive, OneDrive, Dropbox and Yandex Disk sign in with PKCE: a sign-in code caught on its way back to
+  the phone is useless without a one-time value that never leaves Tendrive. Box does not support it.
+- Dropbox and Yandex Disk need only the Client ID: leave Client secret empty. The key screens say so, and the
+  guides for both services, in every language, no longer ask for the secret.
+- Dropbox: the key screens and the guide say to set the app's OAuth 2 → Allow public clients to Allow. With
+  Disallow, Dropbox refuses the sign-in. Accounts already signed in keep working; set it before you next tap
+  Sign in again.
+
+### FIXED
+- Strings with →, — or … showed in English in every language: the Dropbox note, "Saved — leave empty to keep"
+  and "Loading…". They are translated now.
+
 ## 1.0.1 — 2026-12-02
 
 ### NEW
