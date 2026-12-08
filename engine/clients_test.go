@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"net/http"
@@ -11,9 +12,32 @@ import (
 	"testing"
 	"time"
 
+	"github.com/rclone/rclone/fs"
 	"github.com/rclone/rclone/fs/config"
 	"github.com/rclone/rclone/fs/config/configfile"
+	"github.com/rclone/rclone/fs/config/configmap"
+	"github.com/rclone/rclone/lib/oauthutil"
 )
+
+// usePKCE: the sign-in of Dropbox and Yandex gets UsePKCE, Box's does not (their Config hands the
+// OAuth options out at the first state, with no token yet).
+func TestUsePKCE(t *testing.T) {
+	usePKCE()
+	for typ, want := range map[string]bool{"dropbox": true, "yandex": true, "box": false} {
+		ri, err := fs.Find(typ)
+		if err != nil {
+			t.Fatal(err)
+		}
+		out, err := ri.Config(context.Background(), "x", configmap.Simple{}, fs.ConfigIn{})
+		if err != nil {
+			t.Fatal(typ, err)
+		}
+		opt, ok := out.OAuth.(*oauthutil.Options)
+		if !ok || opt.OAuth2Config.UsePKCE != want {
+			t.Errorf("%s: UsePKCE want %v, got %+v", typ, want, out.OAuth)
+		}
+	}
+}
 
 // The chain: the user's own key wins, clearing it leaves none.
 // This runs on a config of its own in the test process.

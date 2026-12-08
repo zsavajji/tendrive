@@ -213,6 +213,7 @@ func service(args []string) {
 	e := &engine{data: data, secret: secret, memMB: memMB, accounts: map[string]*account{}, vault: openVault(data),
 		iconRoot: iconsRoot(data), recordsDir: ppsRemote}
 	oauthutil.OpenURL = e.openURL
+	usePKCE()
 	if e.locked() {
 		fs.Logf(nil, "vault: locked (passphrase), no accounts loaded")
 	} else {

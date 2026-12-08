@@ -1,11 +1,14 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"strings"
 	"unicode"
 
+	"github.com/rclone/rclone/fs"
 	"github.com/rclone/rclone/fs/config"
+	"github.com/rclone/rclone/fs/config/configmap"
 	"github.com/rclone/rclone/fs/config/obscure"
 	"github.com/rclone/rclone/lib/oauthutil"
 )
@@ -22,13 +25,42 @@ const clientsSection = "tendrive.clients"
 // with the redirect URL each backend gives its sign-in (backend/<type>/<type>.go, oauthConfig).
 // The engine's sign-in server listens on 127.0.0.1:53682 (lib/oauthutil); drive, box and yandex
 // send the browser to oauthutil.RedirectURL (127.0.0.1), onedrive and dropbox to
-// oauthutil.RedirectLocalhostURL (localhost).
-var oauthTypes = []struct{ typ, redirect string }{
-	{"drive", oauthutil.RedirectURL},
-	{"onedrive", oauthutil.RedirectLocalhostURL},
-	{"dropbox", oauthutil.RedirectLocalhostURL},
-	{"box", oauthutil.RedirectURL},
-	{"yandex", oauthutil.RedirectURL},
+// oauthutil.RedirectLocalhostURL (localhost). pkce: the provider takes PKCE (RFC 7636), which
+// usePKCE turns on; Box does not.
+var oauthTypes = []struct {
+	typ, redirect string
+	pkce          bool
+}{
+	{"drive", oauthutil.RedirectURL, true},
+	{"onedrive", oauthutil.RedirectLocalhostURL, true},
+	{"dropbox", oauthutil.RedirectLocalhostURL, true},
+	{"box", oauthutil.RedirectURL, false},
+	{"yandex", oauthutil.RedirectURL, true},
+}
+
+// usePKCE makes the sign-in of the oauthTypes marked pkce send a code challenge and its verifier.
+// rclone 1.76 turns PKCE on only for kdrive, and its backends keep their oauthutil.Config private,
+// but every step of a sign-in, the token exchange included, gets it from the backend's Config: the
+// wrapper hands those steps a copy with UsePKCE set.
+func usePKCE() {
+	for _, o := range oauthTypes {
+		ri, err := fs.Find(o.typ)
+		if !o.pkce || err != nil {
+			continue
+		}
+		orig := ri.Config
+		ri.Config = func(ctx context.Context, name string, m configmap.Mapper, in fs.ConfigIn) (*fs.ConfigOut, error) {
+			out, err := orig(ctx, name, m, in)
+			if out != nil {
+				if opt, ok := out.OAuth.(*oauthutil.Options); ok && opt.OAuth2Config != nil {
+					c, o := *opt.OAuth2Config, *opt
+					c.UsePKCE, o.OAuth2Config = true, &c
+					out.OAuth = &o
+				}
+			}
+			return out, err
+		}
+	}
 }
 
 func isOAuth(typ string) bool {

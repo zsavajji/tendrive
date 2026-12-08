@@ -287,6 +287,22 @@ register in the OAuth app, the one the backend sends to the provider (rclone `ba
 `lib/oauthutil`): drive, box, yandex `http://127.0.0.1:53682/` (`oauthutil.RedirectURL`); onedrive, dropbox
 `http://localhost:53682/` (`oauthutil.RedirectLocalhostURL`). The engine's sign-in server listens on `127.0.0.1:53682`.
 
+PKCE (RFC 7636): drive, onedrive, dropbox and yandex sign in with a `code_challenge` (S256) and send its `code_verifier` at the
+token exchange; box does not (its API lists no PKCE parameters). rclone turns PKCE on only for kdrive, so `usePKCE`
+(`engine/clients.go`, the `pkce` flag of `oauthTypes`) wraps each backend's `RegInfo.Config` and hands the sign-in a copy of its
+`oauthutil.Config` with `UsePKCE` set. PKCE stands in for the secret, never for the id: `client_id` is always sent, and
+`clients.set` with an empty `id` clears the key. The secret, as each provider documents it:
+
+| Type | Secret with PKCE |
+| --- | --- |
+| dropbox | not needed; the app's OAuth 2 setting "Allow public clients" must be Allow, since it also controls PKCE |
+| yandex | not needed ("you don't need to pass the secret key" when `code_verifier` is sent) |
+| drive | Desktop app client: documented as optional, reported as still required; Web application client: required |
+| onedrive | Web platform: required; "Mobile and desktop" (public client): must be absent (`AADSTS700025` otherwise) |
+| box | required (no PKCE) |
+
+rclone sends whatever secret is saved together with the verifier.
+
 ## 9. The vault
 
 `rclone.conf` is always encrypted with rclone's own scheme (the file holds the lines `# Encrypted rclone configuration File`

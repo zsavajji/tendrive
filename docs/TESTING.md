@@ -248,6 +248,9 @@ this build, `cookieCollection.db*`, `hsts.db` and `WebpageIcons.db` must be gone
 old WebView's files; `certificates/` was left alone, it may be the WebView's too).
 
 **T6. Other OAuth services** (OneDrive, Dropbox, Box, Yandex): same as T5 with your own client key for each service.
+Dropbox and Yandex sign in with PKCE: save the key with the Client ID only (secret empty), add the account and sign in; then save
+the same key with its secret and Sign in again. Record which of the two each service accepts, and for Dropbox whether turning the
+app's Allow public clients to Disallow makes the sign-in fail, with the exact message.
 Record which services work, which are rate limited. The engine answers rclone's obvious setup questions itself (log lines
 `account "x": answered config_type = onedrive`): OneDrive `config_type` (OneDrive Personal or Business), `config_driveid` (its own
 default, the user's main drive) and `config_drive_ok`; Google `config_change_team_drive` (no). The phone must show none of them: after the
