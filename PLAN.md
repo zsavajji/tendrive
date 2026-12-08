@@ -320,3 +320,87 @@ Costs against WebDAV: the whole tree mirrored and kept current by polling Drive 
 pattern); 0-byte sizes and no thumbnails; apps that index `shared/` may show broken placeholders
 (unverified); uploads and deletes found by rescanning, where a bad scan can delete real files;
 downloaded files stay on the phone.
+
+## 6. Offline folders (planned, 2026-12-03)
+
+A folder of an account that the user picks ("Keep offline") is kept as real files on the phone and synced
+both ways with rclone bisync. The account's source stays on demand; this is the one exception to "no
+local mirror", and the README and site must say so.
+
+### Why a separate local folder
+
+The source cannot show offline copies: with no network `todtm` lists it as empty without asking the
+engine (section 3, "Offline without a network"). So the copy is a normal folder in `shared/`, next to the
+account's entry:
+
+```
+Shared/
+  Work           → the source (online only)
+  Work offline   → real files: the pinned folders, one subfolder each
+```
+
+Merging both into one tree would be plan B (section 5) and is not worth it.
+
+### Why bisync, not a one-way copy
+
+Edits made offline must go back up. rclone v1.76 has bisync as an rc call (`sync/bisync`,
+`cmd/bisync/rc.go`), the way the engine already calls `serve/start`: one more import, no new code to copy
+files.
+
+The rc parameter names are camelCase (`cmd/bisync/rc.go`):
+
+- `conflictResolve: newer`, `conflictLoser: num`: the newer side keeps the name, the other is kept as
+  `<file>.conflict1`. A wrong phone clock picks the wrong winner but loses nothing.
+- `maxDelete: 50`, always passed: over rc the limit is the global `MaxDelete` (unlimited), not the
+  CLI's 50 %. It stops a run that would delete more than half of either side (a wiped folder, a
+  missing card).
+- `resilient` and `recover`: a failed or cut run is retried next time instead of needing a resync.
+- Drive: Google Docs have no size or hash; the pinned remote is `<name>,skip_gdocs=true:<path>` (a
+  connection-string override, the account's own config untouched). They stay online only. A Drive
+  account is served through `<name>.all` (combine); a pin goes to the drive remote under it, with
+  `shared_with_me=true` added for a folder under "Shared with me".
+- `workdir`: `<data>/bisync/`; its lock files and listings go with the account like the VFS cache.
+
+### Engine
+
+- Store: `tendrive_pinned` in the account's rclone.conf section, the pinned folders joined with `|`
+  (paths below the account's served folder). Each pin's state in `<data>/bisync/state.json`: last run,
+  last error, conflicts found, `needsResync`.
+- Rules: only a subfolder, never the account's root (both sides are listed in full on every run). One
+  run at a time across all accounts. A new pin runs with `resync` (cloud → phone, the local folder is
+  empty); a run that ends needing a resync (rclone's exit code 7 case) sets `needsResync` and stops that
+  pin until the user asks for it.
+- When: at the start, when the network comes back (the `netCh` key going from "" to an interface), and
+  every hour while the engine runs. No polling of the service in between (same rule as
+  `poll_interval: 0`). An idle engine must still be allowed to stop: a running sync counts like
+  `uploading` in `check`.
+- Local folder: `/accounts/1000/shared/<name> offline/<last path element>` (two pins with the same last
+  element get ` 2`). The space keeps it from clashing with another account's name (names match
+  `^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$`).
+- Account changes, where the VFS cache is already handled: deleting an account asks whether to delete
+  its offline folder too (it may hold edits not uploaded yet); a rename renames the folder and the
+  workdir entries; a change of `tendrive_folder` (ftp, sftp, smb) unpins everything.
+- Protocol (`docs/protocol.md`): `pin.add {name, path}`, `pin.remove {name, path, deleteLocal}`,
+  `pin.sync {name, path?, resync?}`, and a `pins` list per `Remote` with the state above; an event when a
+  run ends.
+
+### UI
+
+- On the account page: "Offline folders", a list with each one's last sync and conflict count, "Add"
+  (a folder picker listing the account through the engine: `operations/list`), and per row "Sync now",
+  "Remove" (keep or delete the local copy).
+- A pin that needs a resync says so and offers it, with the warning that the cloud side wins.
+- New strings into every translation.
+
+### Gates
+
+- 6.1 bisync on QNX: the lock file (it holds a PID), modtimes of files in `shared/` (precision, kept
+  after a copy), memory of a run over a few thousand files under the 30 MiB cap.
+- 6.2 Each service with `compare: size,modtime`: Drive, Dropbox, OneDrive, Box, MEGA, S3, WebDAV, FTP,
+  SFTP, SMB. The bisync docs list known issues with Yandex. A service that fails gets `compare: size`
+  or cannot be pinned.
+- 6.3 A file edited on both sides, a file deleted on one side and edited on the other, a run cut by
+  the network dropping, a pin of a folder later deleted in the cloud.
+- 6.4 The media indexer and apps that scan `shared/`: do they hold files open or slow down a run?
+- 6.5 Wi-Fi only: whether the interface name in the `netCh` key tells Wi-Fi from mobile data. If it
+  does, add a "Wi-Fi only" setting; if not, leave it out.
