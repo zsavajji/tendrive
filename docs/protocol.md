@@ -291,6 +291,15 @@ enabled account that serves has no `/pps/system/filesystem/remote/<name>`, regis
 to 60 s for the servers, then runs the root helper with the app's script, keeping other apps' entries of the servers list, and logs
 `sources: registered A, B`, `sources: taken X`, `sources: no root helper`). A locked engine does nothing: the app syncs after the unlock.
 
+The record's `online` attribute follows the account's server (`applyOnline`, `engine/icons.go`): `true` when it starts, `false` when
+it fails or stops and, for every account, when the engine stops (an install, its own exit), logged as
+`sources: <name> online: false`. With the "Enabled" switch off the app removes the records, so the sources disappear instead
+(Passport, 2026-12-12): "(offline)" is for an engine that goes while its sources stay, as in an update. With `online::false`
+the File Manager shows the source as "(offline)" and does not open it; with `online::true` and no server behind it the source
+opens and every folder is an I/O error (both seen on the Passport, 2026-12-12).
+The records are world-writable, so this needs no root; a record that is not there is never made. An engine that is killed
+cannot write it, and leaves `true` behind until the next start.
+
 In the `rclone` form, a config named by `--config` (or `RCLONE_CONFIG`) that has a `vault.key` or `vault.salt` beside it
 is read with the engine's key: with `vault.key` nothing more is needed; with `vault.salt` set `RCLONE_CONFIG_PASS` to the
 passphrase (the engine derives the key from it; a missing or wrong one stops with a message, never a prompt). A config with

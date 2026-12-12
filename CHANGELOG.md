@@ -30,6 +30,8 @@
 - Google Drive sign-in always shows Google's account chooser, so a key made by another Google account than
   the one the browser remembers can sign in.
 - Yandex Disk, MEGA, WebDAV, FTP, SFTP, SMB and S3 accounts list a folder again after one minute, not five.
+- While Tendrive is being updated, or when an account's server cannot start, the account shows as "(offline)" in
+  the File Manager and does not open, where it opened and gave an I/O error.
 - "Tendrive" is refused as an account name: the offline folders are kept under it.
 - The note of an empty folder sits in the middle of the page.
 

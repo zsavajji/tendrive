@@ -508,6 +508,18 @@ the change shows at once. (c) The account with no feed: the change shows within 
 (d) Screen off, or the File Manager closed, for a few minutes: `tendrived.log` says `live sync: off` and the engine makes no requests
 (T13). (e) The setting off: (a) takes up to 5 minutes, as before.
 
+**T30. Sources offline without the engine.** (Passport, Q10 or Classic; one account that serves.) (a) Open the File Manager inside
+the source, then install a build over the running app (a new build id): the source shows "(offline)" and cannot be opened; note what
+the File Manager does with the folder that was open (stays with an error, or goes back). `cat /pps/system/filesystem/remote/<name>`
+says `online::false` and `tendrived.log` has `sources: <name> online: false`. (b) Open the app: `online::true` once the server runs,
+and the source opens. (c) "Enabled" off: the source disappears (the app removes its record; seen on the Passport, 2026-12-12), and
+comes back with "Enabled" on. (d) After (a), before opening the app, close the File Manager for a minute and open it (todtm starts
+and attaches the sources): does the record still say `online::false`? If todtm writes `true` back, the I/O error returns. (e) An
+account whose server fails to start (a wrong password): "(offline)", not an I/O error.
+(a) passes on the Passport (1.0.4.101 over 1.0.4.100, 2026-12-12, owner-confirmed): with the File Manager inside Drive the
+install set both records to `online::false`, still so 20 s later, and the File Manager said "disconnected" instead of an I/O
+error. (b) and (c) seen the same day. (d) and (e) not run.
+
 ## 8. Known open points and risks (unverified unless said)
 
 - **PPS is empty after a reboot** (`/pps/system/filesystem/remote/*`, the `servers` list of `/pps/system/cfs/webdav/status`):

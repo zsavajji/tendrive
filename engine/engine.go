@@ -299,6 +299,15 @@ func service(args []string) {
 
 	sig := <-stop
 	fs.Logf(nil, "stopping (%v)", sig)
+	e.mu.Lock()
+	names := make([]string, 0, len(e.accounts))
+	for n := range e.accounts {
+		names = append(names, n)
+	}
+	e.mu.Unlock()
+	for _, n := range names { // no server from here on: the File Manager shows the sources as offline
+		e.setOnline(n, false)
+	}
 	if err := e.srv.Close(); err != nil {
 		fs.Errorf(nil, "engine.json: %v", err)
 	}
@@ -681,6 +690,7 @@ func (e *engine) run(a *account, gen int, remote string, port int, was string) {
 	if err != nil {
 		fs.Errorf(nil, "account %q not served: %v", name, err)
 	}
+	e.applyOnline(name)
 	e.emitRemotes()
 }
 
@@ -698,6 +708,7 @@ func (e *engine) stop(name string) {
 	id := a.serveID
 	a.starting, a.serveID, a.Serving, a.Error = false, "", false, ""
 	e.mu.Unlock()
+	e.applyOnline(name) // before the server goes: the File Manager stops asking it
 	if id != "" {
 		if _, err := rc.Calls.Get("serve/stop").Fn(context.Background(), rc.Params{"id": id}); err != nil {
 			fs.Errorf(nil, "account %q: stop: %v", name, err)

@@ -71,7 +71,7 @@ func TestApplyIcon(t *testing.T) {
 	if !e.applyIcon("A") {
 		t.Fatal("A: not written")
 	}
-	if got := iconPathIn(read("A")); got != root+"/drive/" {
+	if got := recAttr(read("A"), iconAttr); got != root+"/drive/" {
 		t.Fatalf("A: icon_path %q", got)
 	}
 	if !strings.Contains(read("A"), "online::true") || !strings.Contains(read("A"), "name::A") {
@@ -84,16 +84,16 @@ func TestApplyIcon(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(recs, "A"), []byte(read("A")+"icon_path::"+todtm+"\n"), 0o666); err != nil {
 		t.Fatal(err)
 	}
-	if !e.applyIcon("A") || iconPathIn(read("A")) != root+"/drive/" {
+	if !e.applyIcon("A") || recAttr(read("A"), iconAttr) != root+"/drive/" {
 		t.Fatalf("A after todtm:\n%s", read("A"))
 	}
 
 	e.applyIcons()
-	if iconPathIn(read("B")) != todtm || iconPathIn(read("C")) != todtm { // system, and disabled: untouched
+	if recAttr(read("B"), iconAttr) != todtm || recAttr(read("C"), iconAttr) != todtm { // system, and disabled: untouched
 		t.Fatal("B or C was touched")
 	}
-	if iconPathIn(read("D")) != root+"/tendrive/" {
-		t.Fatalf("D: %q", iconPathIn(read("D")))
+	if recAttr(read("D"), iconAttr) != root+"/tendrive/" {
+		t.Fatalf("D: %q", recAttr(read("D"), iconAttr))
 	}
 	if _, err := os.Lstat(filepath.Join(recs, "E")); err == nil {
 		t.Fatal("E: a record was made")
@@ -164,4 +164,46 @@ func TestIconField(t *testing.T) {
 		t.Fatalf("service: %v", res)
 	}
 	p.stop()
+}
+
+// The record's online follows the account's server: false when it does not run, true again when it does, and a
+// record that is not there is never made.
+func TestApplyOnline(t *testing.T) {
+	recs := t.TempDir()
+	rec := filepath.Join(recs, "A")
+	if err := os.WriteFile(rec, []byte("name::A\nonline::true\n"), 0o666); err != nil {
+		t.Fatal(err)
+	}
+	a := &account{Remote: Remote{Name: "A", Type: "drive", Enabled: true, Serving: true}}
+	e := &engine{recordsDir: recs, accounts: map[string]*account{"A": a, "B": {Remote: Remote{Name: "B"}}}}
+	online := func() string {
+		b, _ := os.ReadFile(rec)
+		if !strings.Contains(string(b), "name::A") {
+			t.Fatalf("the record lost its name: %q", b)
+		}
+		return recAttr(string(b), onlineAttr)
+	}
+	e.applyOnline("A")
+	if b, _ := os.ReadFile(rec); string(b) != "name::A\nonline::true\n" {
+		t.Fatalf("serving and online already: written anyway: %q", b)
+	}
+	a.Serving = false
+	e.applyOnline("A")
+	if online() != "false" {
+		t.Fatalf("not serving: online %q", online())
+	}
+	a.Serving = true
+	e.applyOnline("A")
+	if online() != "true" {
+		t.Fatalf("serving again: online %q", online())
+	}
+	e.setOnline("A", false) // the engine's stop
+	if online() != "false" {
+		t.Fatalf("at the stop: online %q", online())
+	}
+	e.applyOnline("B")
+	e.applyOnline("nobody")
+	if m, _ := filepath.Glob(filepath.Join(recs, "*")); len(m) != 1 {
+		t.Fatalf("a record was made: %v", m)
+	}
 }
