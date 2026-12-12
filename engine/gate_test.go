@@ -173,7 +173,7 @@ func TestTransferGate(t *testing.T) {
 	resp.Body.Close()
 
 	// Bad values; nothing changed.
-	for _, f := range []msg{{}, {"maxTransfers": 0}, {"maxTransfers": 9}, {"maxTransfers": -1}, {"maxTransfers": "3"}, {"maxTransfers": 1.5}} {
+	for _, f := range []msg{{}, {"maxTransfers": 0}, {"maxTransfers": 9}, {"maxTransfers": -1}, {"maxTransfers": "3"}, {"maxTransfers": 1.5}, {"syncMinutes": 0}, {"syncMinutes": 45}, {"syncMinutes": "60"}, {"maxTransfers": 2, "syncMinutes": 45}, {"wifiOnly": "yes"}, {"wifiOnly": 1}, {"syncOnChange": "no"}, {"liveSync": 1}, {"conflictMode": "newer"}, {"conflictMode": 1}} {
 		l.fails("bad_request", "settings.set", f)
 	}
 	if got := l.ok("settings.get", nil)["maxTransfers"]; got != float64(1) {
@@ -186,12 +186,26 @@ func TestTransferGate(t *testing.T) {
 		t.Fatalf("the settings section is an account: %v", rs)
 	}
 
-	// The limit survives a restart.
+	// The sync interval alone leaves the limit; both survive a restart.
+	if got := l.ok("settings.get", nil)["syncMinutes"]; got != float64(60) {
+		t.Fatalf("default syncMinutes: %v", got)
+	}
+	if got := l.ok("settings.set", msg{"syncMinutes": 15}); got["syncMinutes"] != float64(15) || got["maxTransfers"] != float64(1) {
+		t.Fatalf("syncMinutes alone: %v", got)
+	}
 	l.ok("settings.set", msg{"maxTransfers": 8})
+	if got := l.ok("settings.set", msg{"wifiOnly": true}); got["wifiOnly"] != true || got["syncMinutes"] != float64(15) {
+		t.Fatalf("wifiOnly alone: %v", got)
+	}
+	if got := l.ok("settings.get", nil); got["syncOnChange"] != true || got["liveSync"] != true || got["conflictMode"] != "ask" {
+		t.Fatalf("defaults: %v", got)
+	}
+	l.ok("settings.set", msg{"syncOnChange": false, "liveSync": false, "conflictMode": "local"})
 	p.stop()
 	p = startEngine(t, data, root)
 	l = p.connect()
-	if got := l.ok("settings.get", nil)["maxTransfers"]; got != float64(8) {
+	if got := l.ok("settings.get", nil); got["maxTransfers"] != float64(8) || got["syncMinutes"] != float64(15) || got["wifiOnly"] != true ||
+		got["syncOnChange"] != false || got["liveSync"] != false || got["conflictMode"] != "local" {
 		t.Fatalf("after restart: %v", got)
 	}
 }

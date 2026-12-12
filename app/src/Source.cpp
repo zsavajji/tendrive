@@ -121,6 +121,8 @@ Source::Source(EngineLink *link, QObject *parent)
         m_helper = "/base/bin/__root";
     else if (QFile::exists("/base/bin/u_root"))
         m_helper = "/base/bin/u_root";
+    connect(link->invoker(), SIGNAL(invoked(const bb::system::InvokeRequest &)), this,
+            SLOT(invoked(const bb::system::InvokeRequest &)));
     m_process.setProcessChannelMode(QProcess::MergedChannels);
     connect(&m_process, SIGNAL(finished(int,QProcess::ExitStatus)), this, SLOT(processFinished()));
     connect(&m_process, SIGNAL(error(QProcess::ProcessError)), this, SLOT(processError(QProcess::ProcessError)));
@@ -465,6 +467,16 @@ void Source::rootTimedOut()
 {
     qWarning("root helper: no end after 30 s, killing it");
     m_process.kill(); // finished() follows, and the stage's handler reads what there is
+}
+
+// The Hub notification's tap: the data is "<account>\n<folder>".
+void Source::invoked(const bb::system::InvokeRequest &request)
+{
+    if (request.action() != "com.zsavajji.tendrive.CONFLICTS")
+        return;
+    const QStringList parts = QString::fromUtf8(request.data()).split('\n', QString::SkipEmptyParts);
+    if (parts.size() == 2)
+        emit conflictsInvoked(parts.at(0), parts.at(1));
 }
 
 void Source::processFinished()

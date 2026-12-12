@@ -1,6 +1,7 @@
 #ifndef SOURCE_H
 #define SOURCE_H
 
+#include <bb/system/InvokeRequest>
 #include <QObject>
 #include <QProcess>
 #include <QSettings>
@@ -73,8 +74,11 @@ signals:
     void stopOffered(QStringList names);
     // A sync added or removed sources (these names) while todtm runs: the UI may offer restartTodtm().
     void restartOffered(QStringList changed);
+    // The Hub notification of an offline folder's conflicts was tapped.
+    void conflictsInvoked(QString name, QString path);
 
 private slots:
+    void invoked(const bb::system::InvokeRequest &request);
     void processFinished();
     void processError(QProcess::ProcessError error);
     void rootTimedOut();

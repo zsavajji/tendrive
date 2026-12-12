@@ -11,7 +11,7 @@ var uploads = [];
 // of the File Manager must not be synced from that empty list. mode: "device" or "passphrase" (a vault event).
 var info = { version: "", rclone: "", memMB: 0, secret: "", locked: false, mode: "" };
 // What the root page lets the others do: open(kind, props, replaceSignin), step(ok, result, code, message,
-// name), home(), pop(), say(text).
+// name), home(), pop(), say(text), resolve(accountName, path), askDeletes(accountName, pin).
 var ops = {};
 
 var pending = {};   // request id -> function(ok, result, code, message)

@@ -175,6 +175,104 @@
         <source>This account&apos;s own key</source>
         <translation>इस खाते की अपनी कुंजी</translation>
     </message>
+    <message>
+        <source>Syncing…</source>
+        <translation>सिंक हो रहा है…</translation>
+    </message>
+    <message>
+        <source>Needs a full sync</source>
+        <translation>पूरा सिंक ज़रूरी है</translation>
+    </message>
+    <message>
+        <source>Waiting to sync</source>
+        <translation>सिंक की प्रतीक्षा में</translation>
+    </message>
+    <message>
+        <source>Synced %1</source>
+        <translation>सिंक हुआ: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflicts</source>
+        <translation>
+            <numerusform>%n टकराव</numerusform>
+            <numerusform>%n टकराव</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n deleted files wait for your OK</source>
+        <translation>
+            <numerusform>%n मिटाई गई फ़ाइल आपकी मंज़ूरी का इंतज़ार कर रही है</numerusform>
+            <numerusform>%n मिटाई गई फ़ाइलें आपकी मंज़ूरी का इंतज़ार कर रही हैं</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sync now</source>
+        <translation>अभी सिंक करें</translation>
+    </message>
+    <message>
+        <source>Full sync</source>
+        <translation>पूरा सिंक</translation>
+    </message>
+    <message>
+        <source>Stop keeping offline</source>
+        <translation>ऑफ़लाइन रखना बंद करें</translation>
+    </message>
+    <message>
+        <source>Full sync of %1?</source>
+        <translation>%1 का पूरा सिंक?</translation>
+    </message>
+    <message>
+        <source>Stop keeping %1 offline?</source>
+        <translation>%1 को ऑफ़लाइन रखना बंद करें?</translation>
+    </message>
+    <message>
+        <source>Its offline folders stay on the phone unless you delete them; they may hold changes not synced yet.</source>
+        <translation>इसके ऑफ़लाइन फ़ोल्डर फ़ोन पर रहते हैं, जब तक आप उन्हें हटा न दें; उनमें ऐसे बदलाव हो सकते हैं जो अभी सिंक नहीं हुए।</translation>
+    </message>
+    <message>
+        <source>Remove and delete offline files</source>
+        <translation>हटाएं और ऑफ़लाइन फ़ाइलें मिटाएं</translation>
+    </message>
+    <message>
+        <source>Keep a folder offline</source>
+        <translation>फ़ोल्डर को ऑफ़लाइन रखें</translation>
+    </message>
+    <message>
+        <source>Offline folders</source>
+        <translation>ऑफ़लाइन फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>No folder is kept offline. Folders kept offline are real files on the phone, synced both ways, usable without a network.</source>
+        <translation>कोई फ़ोल्डर ऑफ़लाइन नहीं रखा गया है। ऑफ़लाइन रखे गए फ़ोल्डर फ़ोन पर असली फ़ाइलें होते हैं, दोनों ओर सिंक होते हैं और बिना नेटवर्क के भी चलते हैं।</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ठीक है</translation>
+    </message>
+    <message>
+        <source>The cloud&apos;s version wins for every file that differs. Files only on the phone are kept and uploaded.</source>
+        <translation>जो भी फ़ाइल अलग है, उसके लिए क्लाउड का संस्करण चलेगा। जो फ़ाइलें सिर्फ़ फ़ोन पर हैं, वे रखी जाएंगी और अपलोड होंगी।</translation>
+    </message>
+    <message>
+        <source>Delete the copy on the phone too? It may hold changes not synced yet.</source>
+        <translation>क्या फ़ोन की कॉपी भी मिटानी है? उसमें ऐसे बदलाव हो सकते हैं जो अभी सिंक नहीं हुए।</translation>
+    </message>
+    <message>
+        <source>Keep the files</source>
+        <translation>फ़ाइलें रखें</translation>
+    </message>
+    <message>
+        <source>Delete the files</source>
+        <translation>फ़ाइलें मिटाएं</translation>
+    </message>
+    <message>
+        <source>Keep offline</source>
+        <translation>ऑफ़लाइन रखें</translation>
+    </message>
+    <message>
+        <source>Choose a folder inside %1.</source>
+        <translation>%1 के अंदर कोई फ़ोल्डर चुनें।</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -192,6 +290,72 @@
     </message>
 </context>
 <context>
+    <name>ConflictRow</name>
+    <message>
+        <source>Phone</source>
+        <translation>फ़ोन</translation>
+    </message>
+    <message>
+        <source>Cloud</source>
+        <translation>क्लाउड</translation>
+    </message>
+    <message>
+        <source>Resolve it in the File Manager</source>
+        <translation>इसे File Manager में सुलझाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>ConflictsSheet</name>
+    <message>
+        <source>Conflicts</source>
+        <translation>टकराव</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Phone: %1, %2</source>
+        <translation>फ़ोन: %1, %2</translation>
+    </message>
+    <message>
+        <source>Cloud: %1, %2</source>
+        <translation>क्लाउड: %1, %2</translation>
+    </message>
+    <message>
+        <source>No conflicts left.</source>
+        <translation>अब कोई टकराव नहीं है।</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
+    </message>
+    <message>
+        <source>Choose the version to keep for each file, then Apply. The one you keep replaces the other on the phone and in the cloud at the next sync, which starts at once.</source>
+        <translation>हर फ़ाइल के लिए रखने वाला संस्करण चुनें, फिर लागू करें दबाएँ। आप जो संस्करण रखेंगे, वह अगले सिंक में फ़ोन और क्लाउड पर दूसरे की जगह ले लेगा; सिंक तुरंत शुरू होता है।</translation>
+    </message>
+    <message>
+        <source>Cancel?</source>
+        <translation>रद्द करें?</translation>
+    </message>
+    <message>
+        <source>Both versions of each file will be kept: the newer under its name, the other as a copy beside it.</source>
+        <translation>हर फ़ाइल के दोनों संस्करण रखे जाएँगे: नया संस्करण अपने नाम से, और दूसरा उसके बगल में एक प्रति के रूप में।</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>दोनों रखें</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>वापस</translation>
+    </message>
+    <message>
+        <source>Both versions kept. Resolve conflicts from the folder&apos;s menu at any time.</source>
+        <translation>दोनों संस्करण रख लिए गए। टकराव आप कभी भी फ़ोल्डर के मेनू से सुलझा सकते हैं।</translation>
+    </message>
+</context>
+<context>
     <name>FolderPage</name>
     <message>
         <source>No folders here.</source>
@@ -204,6 +368,14 @@
     <message>
         <source>Close</source>
         <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Keep offline here</source>
+        <translation>यहाँ ऑफ़लाइन रखें</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
     </message>
 </context>
 <context>
@@ -352,6 +524,25 @@
     </message>
 </context>
 <context>
+    <name>PinRow</name>
+    <message>
+        <source>Sync now</source>
+        <translation>अभी सिंक करें</translation>
+    </message>
+    <message>
+        <source>Full sync</source>
+        <translation>पूरा सिंक</translation>
+    </message>
+    <message>
+        <source>Stop keeping offline</source>
+        <translation>ऑफ़लाइन रखना बंद करें</translation>
+    </message>
+    <message>
+        <source>Resolve conflicts</source>
+        <translation>टकराव सुलझाएं</translation>
+    </message>
+</context>
+<context>
     <name>QuestionPage</name>
     <message>
         <source>Setting up %1</source>
@@ -476,6 +667,10 @@
         <translation>File Manager OneDrive, Dropbox या Box से शुरू होने वाले नाम स्वीकार नहीं करता। कोई दूसरा नाम चुनें।</translation>
     </message>
     <message>
+        <source>Tendrive keeps its offline folders under that name. Choose another.</source>
+        <translation>Tendrive इस नाम के नीचे अपने ऑफ़लाइन फ़ोल्डर रखता है। कोई दूसरा नाम चुनें।</translation>
+    </message>
+    <message>
         <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
         <translation>%1 के लिए आपकी अपनी ऐप कुंजी चाहिए। नीचे दी गई गाइड से एक बनाएँ, फिर उसे यहाँ दर्ज करें।</translation>
     </message>
@@ -580,6 +775,94 @@
     <message>
         <source>How many files are sent or fetched at the same time. More is faster for many small files but needs more memory.</source>
         <translation>एक ही समय में कितनी फ़ाइलें भेजी या ली जाती हैं। बहुत सारी छोटी फ़ाइलों के लिए ज़्यादा संख्या तेज़ है, पर उसमें ज़्यादा मेमोरी लगती है।</translation>
+    </message>
+    <message>
+        <source>Offline folders sync</source>
+        <translation>ऑफ़लाइन फ़ोल्डर सिंक</translation>
+    </message>
+    <message>
+        <source>Every 15 minutes</source>
+        <translation>हर 15 मिनट</translation>
+    </message>
+    <message>
+        <source>Every 30 minutes</source>
+        <translation>हर 30 मिनट</translation>
+    </message>
+    <message>
+        <source>Every hour</source>
+        <translation>हर घंटे</translation>
+    </message>
+    <message>
+        <source>Every 3 hours</source>
+        <translation>हर 3 घंटे</translation>
+    </message>
+    <message>
+        <source>Every 6 hours</source>
+        <translation>हर 6 घंटे</translation>
+    </message>
+    <message>
+        <source>Every 12 hours</source>
+        <translation>हर 12 घंटे</translation>
+    </message>
+    <message>
+        <source>Once a day</source>
+        <translation>दिन में एक बार</translation>
+    </message>
+    <message>
+        <source>Wi-Fi only</source>
+        <translation>केवल Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Folders kept offline also sync when the engine starts and when the network comes back. With Wi-Fi only, those syncs wait for Wi-Fi; Sync now and adding a folder run on any network. Shorter intervals use more data and battery.</source>
+        <translation>ऑफ़लाइन रखे गए फ़ोल्डर इंजन शुरू होने पर और नेटवर्क वापस आने पर भी सिंक होते हैं। "केवल Wi-Fi" चालू होने पर ये सिंक Wi-Fi का इंतज़ार करते हैं; "अभी सिंक करें" और फ़ोल्डर जोड़ना किसी भी नेटवर्क पर चलते हैं। कम अंतराल अधिक डेटा और बैटरी खर्च करते हैं।</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ठीक है</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Sync on change</source>
+        <translation>बदलाव होने पर सिंक</translation>
+    </message>
+    <message>
+        <source>A folder kept offline syncs a few seconds after you add, change or delete a file in it on the phone.</source>
+        <translation>फ़ोन पर ऑफ़लाइन रखे गए फ़ोल्डर में कोई फ़ाइल जोड़ने, बदलने या हटाने के कुछ सेकंड बाद वह फ़ोल्डर सिंक हो जाता है।</translation>
+    </message>
+    <message>
+        <source>Conflicts</source>
+        <translation>टकराव</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>पूछें</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>दोनों रखें</translation>
+    </message>
+    <message>
+        <source>Always the phone's</source>
+        <translation>हमेशा फ़ोन का</translation>
+    </message>
+    <message>
+        <source>Always the cloud's</source>
+        <translation>हमेशा क्लाउड का</translation>
+    </message>
+    <message>
+        <source>For a file changed both on the phone and in the cloud. Ask and Keep both keep the newer version under its name and the other as a copy beside it; Ask also offers to choose at once. The Always choices keep one side's version and delete the other.</source>
+        <translation>ऐसी फ़ाइल के लिए जो फ़ोन और क्लाउड दोनों पर बदली गई हो। "पूछें" और "दोनों रखें" नया संस्करण उसके नाम से रखते हैं और दूसरा उसके बगल में कॉपी के रूप में; "पूछें" तुरंत चुनने का विकल्प भी देता है। "हमेशा" वाले विकल्प एक तरफ़ का संस्करण रखते हैं और दूसरा हटा देते हैं।</translation>
+    </message>
+    <message>
+        <source>Live sync in the File Manager</source>
+        <translation>File Manager में लाइव सिंक</translation>
+    </message>
+    <message>
+        <source>While the File Manager is open and the screen is on, your accounts and the folders kept offline follow the cloud: a change there shows at once with Dropbox, within seconds with Google Drive, OneDrive and Box, and within a minute with the other services.</source>
+        <translation>जब तक File Manager खुला है और स्क्रीन चालू है, आपके खाते और ऑफ़लाइन रखे गए फ़ोल्डर क्लाउड के साथ अप-टू-डेट रहते हैं: वहाँ हुआ बदलाव Dropbox के साथ तुरंत, Google Drive, OneDrive और Box के साथ कुछ सेकंड में, और बाकी सेवाओं के साथ एक मिनट के भीतर दिखता है।</translation>
     </message>
 </context>
 <context>
@@ -987,6 +1270,48 @@
     <message>
         <source>Guide</source>
         <translation>गाइड</translation>
+    </message>
+    <message>
+        <source>Conflicts</source>
+        <translation>टकराव</translation>
+    </message>
+    <message>
+        <source>Resolve</source>
+        <translation>सुलझाएँ</translation>
+    </message>
+    <message>
+        <source>%1: some files changed both on the phone and in the cloud. Resolve now?</source>
+        <translation>%1: कुछ फ़ाइलें फ़ोन और क्लाउड दोनों में बदली गईं। अभी सुलझाएँ?</translation>
+    </message>
+    <message>
+        <source>Delete files?</source>
+        <translation>फ़ाइलें मिटाएं?</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>मिटाएं</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n files were deleted on the phone. Delete them in the cloud too?</source>
+        <translation>
+            <numerusform>%1: फ़ोन से %n फ़ाइल मिटाई गई। क्या क्लाउड से भी मिटानी है?</numerusform>
+            <numerusform>%1: फ़ोन से %n फ़ाइलें मिटाई गईं। क्या क्लाउड से भी मिटानी हैं?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n files were deleted in the cloud. Delete them on the phone too?</source>
+        <translation>
+            <numerusform>%1: क्लाउड से %n फ़ाइल मिटाई गई। क्या फ़ोन से भी मिटानी है?</numerusform>
+            <numerusform>%1: क्लाउड से %n फ़ाइलें मिटाई गईं। क्या फ़ोन से भी मिटानी हैं?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart File Manager service</source>
+        <translation>File Manager सेवा फिर से शुरू करें</translation>
+    </message>
+    <message>
+        <source>The File Manager reads the list of sources only when its cloud service starts. Restart it after adding, renaming or removing an account. Open File Manager windows on these sources will close.</source>
+        <translation>File Manager स्रोतों की सूची केवल तब पढ़ता है जब उसकी क्लाउड सेवा शुरू होती है। कोई खाता जोड़ने, उसका नाम बदलने या हटाने के बाद इसे फिर से शुरू करें। इन स्रोतों पर खुली File Manager विंडो बंद हो जाएँगी।</translation>
     </message>
 </context>
 <context>

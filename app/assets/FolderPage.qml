@@ -90,8 +90,11 @@ Page {
     Container {
         horizontalAlignment: HorizontalAlignment.Fill
         verticalAlignment: VerticalAlignment.Fill
+        // The list and the note over each other: the note ("No folders here.", an error) in the middle of the page.
         Container {
             visible: !root.uploading
+            layout: DockLayout {
+            }
             horizontalAlignment: HorizontalAlignment.Fill
             verticalAlignment: VerticalAlignment.Fill
             layoutProperties: StackLayoutProperties {
@@ -101,6 +104,8 @@ Page {
                 id: note
                 multiline: true
                 horizontalAlignment: HorizontalAlignment.Center
+                verticalAlignment: VerticalAlignment.Center
+                textStyle.textAlign: TextAlign.Center
                 textStyle.color: Color.create("#969696")
             }
             ListView {

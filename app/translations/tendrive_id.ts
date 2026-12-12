@@ -175,6 +175,102 @@
         <source>This account&apos;s own key</source>
         <translation>Kunci milik akun ini</translation>
     </message>
+    <message>
+        <source>Syncing…</source>
+        <translation>Menyinkronkan…</translation>
+    </message>
+    <message>
+        <source>Needs a full sync</source>
+        <translation>Perlu sinkronisasi penuh</translation>
+    </message>
+    <message>
+        <source>Waiting to sync</source>
+        <translation>Menunggu sinkronisasi</translation>
+    </message>
+    <message>
+        <source>Synced %1</source>
+        <translation>Disinkronkan %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflicts</source>
+        <translation>
+            <numerusform>%n konflik</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n deleted files wait for your OK</source>
+        <translation>
+            <numerusform>%n file yang dihapus menunggu persetujuan Anda</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sync now</source>
+        <translation>Sinkronkan sekarang</translation>
+    </message>
+    <message>
+        <source>Full sync</source>
+        <translation>Sinkronisasi penuh</translation>
+    </message>
+    <message>
+        <source>Stop keeping offline</source>
+        <translation>Berhenti menyimpan offline</translation>
+    </message>
+    <message>
+        <source>Full sync of %1?</source>
+        <translation>Sinkronisasi penuh %1?</translation>
+    </message>
+    <message>
+        <source>Stop keeping %1 offline?</source>
+        <translation>Berhenti menyimpan %1 secara offline?</translation>
+    </message>
+    <message>
+        <source>Its offline folders stay on the phone unless you delete them; they may hold changes not synced yet.</source>
+        <translation>Folder offline akun ini tetap ada di ponsel kecuali Anda menghapusnya; folder itu mungkin berisi perubahan yang belum disinkronkan.</translation>
+    </message>
+    <message>
+        <source>Remove and delete offline files</source>
+        <translation>Hapus beserta file offline</translation>
+    </message>
+    <message>
+        <source>Keep a folder offline</source>
+        <translation>Simpan folder offline</translation>
+    </message>
+    <message>
+        <source>Offline folders</source>
+        <translation>Folder offline</translation>
+    </message>
+    <message>
+        <source>No folder is kept offline. Folders kept offline are real files on the phone, synced both ways, usable without a network.</source>
+        <translation>Tidak ada folder yang disimpan offline. Folder yang disimpan offline adalah file asli di ponsel, disinkronkan dua arah, dan bisa dipakai tanpa jaringan.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>The cloud&apos;s version wins for every file that differs. Files only on the phone are kept and uploaded.</source>
+        <translation>Untuk setiap file yang berbeda, versi cloud yang dipakai. File yang hanya ada di ponsel tetap disimpan dan diunggah.</translation>
+    </message>
+    <message>
+        <source>Delete the copy on the phone too? It may hold changes not synced yet.</source>
+        <translation>Hapus juga salinan di ponsel? Salinan itu mungkin berisi perubahan yang belum disinkronkan.</translation>
+    </message>
+    <message>
+        <source>Keep the files</source>
+        <translation>Simpan file</translation>
+    </message>
+    <message>
+        <source>Delete the files</source>
+        <translation>Hapus file</translation>
+    </message>
+    <message>
+        <source>Keep offline</source>
+        <translation>Simpan offline</translation>
+    </message>
+    <message>
+        <source>Choose a folder inside %1.</source>
+        <translation>Pilih folder di dalam %1.</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -192,6 +288,72 @@
     </message>
 </context>
 <context>
+    <name>ConflictRow</name>
+    <message>
+        <source>Phone</source>
+        <translation>Ponsel</translation>
+    </message>
+    <message>
+        <source>Cloud</source>
+        <translation>Cloud</translation>
+    </message>
+    <message>
+        <source>Resolve it in the File Manager</source>
+        <translation>Selesaikan di File Manager</translation>
+    </message>
+</context>
+<context>
+    <name>ConflictsSheet</name>
+    <message>
+        <source>Conflicts</source>
+        <translation>Konflik</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Phone: %1, %2</source>
+        <translation>Ponsel: %1, %2</translation>
+    </message>
+    <message>
+        <source>Cloud: %1, %2</source>
+        <translation>Cloud: %1, %2</translation>
+    </message>
+    <message>
+        <source>No conflicts left.</source>
+        <translation>Tidak ada konflik lagi.</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Terapkan</translation>
+    </message>
+    <message>
+        <source>Choose the version to keep for each file, then Apply. The one you keep replaces the other on the phone and in the cloud at the next sync, which starts at once.</source>
+        <translation>Pilih versi yang disimpan untuk setiap berkas, lalu ketuk Terapkan. Versi yang Anda simpan menggantikan yang lain di ponsel dan di cloud pada sinkronisasi berikutnya, yang dimulai segera.</translation>
+    </message>
+    <message>
+        <source>Cancel?</source>
+        <translation>Batalkan?</translation>
+    </message>
+    <message>
+        <source>Both versions of each file will be kept: the newer under its name, the other as a copy beside it.</source>
+        <translation>Kedua versi setiap berkas akan disimpan: yang lebih baru dengan namanya, yang lain sebagai salinan di sampingnya.</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>Simpan keduanya</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Kembali</translation>
+    </message>
+    <message>
+        <source>Both versions kept. Resolve conflicts from the folder&apos;s menu at any time.</source>
+        <translation>Kedua versi disimpan. Anda dapat menyelesaikan konflik kapan saja dari menu folder.</translation>
+    </message>
+</context>
+<context>
     <name>FolderPage</name>
     <message>
         <source>No folders here.</source>
@@ -204,6 +366,14 @@
     <message>
         <source>Close</source>
         <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>Keep offline here</source>
+        <translation>Simpan offline di sini</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
     </message>
 </context>
 <context>
@@ -352,6 +522,25 @@
     </message>
 </context>
 <context>
+    <name>PinRow</name>
+    <message>
+        <source>Sync now</source>
+        <translation>Sinkronkan sekarang</translation>
+    </message>
+    <message>
+        <source>Full sync</source>
+        <translation>Sinkronisasi penuh</translation>
+    </message>
+    <message>
+        <source>Stop keeping offline</source>
+        <translation>Berhenti menyimpan offline</translation>
+    </message>
+    <message>
+        <source>Resolve conflicts</source>
+        <translation>Selesaikan konflik</translation>
+    </message>
+</context>
+<context>
     <name>QuestionPage</name>
     <message>
         <source>Setting up %1</source>
@@ -476,6 +665,10 @@
         <translation>File Manager menolak nama yang diawali OneDrive, Dropbox, atau Box. Pilih nama lain.</translation>
     </message>
     <message>
+        <source>Tendrive keeps its offline folders under that name. Choose another.</source>
+        <translation>Tendrive menyimpan folder offline-nya dengan nama itu. Pilih nama lain.</translation>
+    </message>
+    <message>
         <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
         <translation>%1 memerlukan kunci aplikasi Anda sendiri. Buat satu dengan panduan di bawah, lalu masukkan di sini.</translation>
     </message>
@@ -580,6 +773,94 @@
     <message>
         <source>How many files are sent or fetched at the same time. More is faster for many small files but needs more memory.</source>
         <translation>Berapa banyak berkas yang dikirim atau diambil pada waktu yang sama. Lebih banyak lebih cepat untuk banyak berkas kecil, tetapi butuh lebih banyak memori.</translation>
+    </message>
+    <message>
+        <source>Offline folders sync</source>
+        <translation>Sinkronisasi folder offline</translation>
+    </message>
+    <message>
+        <source>Every 15 minutes</source>
+        <translation>Setiap 15 menit</translation>
+    </message>
+    <message>
+        <source>Every 30 minutes</source>
+        <translation>Setiap 30 menit</translation>
+    </message>
+    <message>
+        <source>Every hour</source>
+        <translation>Setiap jam</translation>
+    </message>
+    <message>
+        <source>Every 3 hours</source>
+        <translation>Setiap 3 jam</translation>
+    </message>
+    <message>
+        <source>Every 6 hours</source>
+        <translation>Setiap 6 jam</translation>
+    </message>
+    <message>
+        <source>Every 12 hours</source>
+        <translation>Setiap 12 jam</translation>
+    </message>
+    <message>
+        <source>Once a day</source>
+        <translation>Sekali sehari</translation>
+    </message>
+    <message>
+        <source>Wi-Fi only</source>
+        <translation>Hanya Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Folders kept offline also sync when the engine starts and when the network comes back. With Wi-Fi only, those syncs wait for Wi-Fi; Sync now and adding a folder run on any network. Shorter intervals use more data and battery.</source>
+        <translation>Folder yang disimpan offline juga disinkronkan saat mesin dimulai dan saat jaringan kembali. Dengan "Hanya Wi-Fi", sinkronisasi itu menunggu Wi-Fi; "Sinkronkan sekarang" dan menambah folder berjalan di jaringan apa pun. Interval yang lebih pendek memakai lebih banyak data dan baterai.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Sync on change</source>
+        <translation>Sinkronkan saat berubah</translation>
+    </message>
+    <message>
+        <source>A folder kept offline syncs a few seconds after you add, change or delete a file in it on the phone.</source>
+        <translation>Folder yang disimpan offline disinkronkan beberapa detik setelah Anda menambah, mengubah, atau menghapus berkas di dalamnya di ponsel.</translation>
+    </message>
+    <message>
+        <source>Conflicts</source>
+        <translation>Konflik</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>Tanya</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>Simpan keduanya</translation>
+    </message>
+    <message>
+        <source>Always the phone's</source>
+        <translation>Selalu milik ponsel</translation>
+    </message>
+    <message>
+        <source>Always the cloud's</source>
+        <translation>Selalu milik cloud</translation>
+    </message>
+    <message>
+        <source>For a file changed both on the phone and in the cloud. Ask and Keep both keep the newer version under its name and the other as a copy beside it; Ask also offers to choose at once. The Always choices keep one side's version and delete the other.</source>
+        <translation>Untuk berkas yang diubah di ponsel dan di cloud. "Tanya" dan "Simpan keduanya" menyimpan versi yang lebih baru dengan namanya dan yang lain sebagai salinan di sebelahnya; "Tanya" juga menawarkan untuk memilih segera. Pilihan "Selalu" menyimpan versi satu sisi dan menghapus yang lain.</translation>
+    </message>
+    <message>
+        <source>Live sync in the File Manager</source>
+        <translation>Sinkronisasi langsung di File Manager</translation>
+    </message>
+    <message>
+        <source>While the File Manager is open and the screen is on, your accounts and the folders kept offline follow the cloud: a change there shows at once with Dropbox, within seconds with Google Drive, OneDrive and Box, and within a minute with the other services.</source>
+        <translation>Selama File Manager terbuka dan layar menyala, akun Anda dan folder yang disimpan offline mengikuti cloud: perubahan di sana langsung terlihat dengan Dropbox, dalam hitungan detik dengan Google Drive, OneDrive, dan Box, dan dalam satu menit dengan layanan lain.</translation>
     </message>
 </context>
 <context>
@@ -987,6 +1268,46 @@
     <message>
         <source>Guide</source>
         <translation>Panduan</translation>
+    </message>
+    <message>
+        <source>Conflicts</source>
+        <translation>Konflik</translation>
+    </message>
+    <message>
+        <source>Resolve</source>
+        <translation>Selesaikan</translation>
+    </message>
+    <message>
+        <source>%1: some files changed both on the phone and in the cloud. Resolve now?</source>
+        <translation>%1: beberapa file berubah di ponsel dan di cloud. Selesaikan sekarang?</translation>
+    </message>
+    <message>
+        <source>Delete files?</source>
+        <translation>Hapus file?</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Hapus</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n files were deleted on the phone. Delete them in the cloud too?</source>
+        <translation>
+            <numerusform>%1: %n file dihapus di ponsel. Hapus juga di cloud?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n files were deleted in the cloud. Delete them on the phone too?</source>
+        <translation>
+            <numerusform>%1: %n file dihapus di cloud. Hapus juga di ponsel?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart File Manager service</source>
+        <translation>Mulai ulang layanan File Manager</translation>
+    </message>
+    <message>
+        <source>The File Manager reads the list of sources only when its cloud service starts. Restart it after adding, renaming or removing an account. Open File Manager windows on these sources will close.</source>
+        <translation>File Manager hanya membaca daftar sumber saat layanan cloud-nya dimulai. Mulai ulang setelah menambah, mengganti nama, atau menghapus akun. Jendela File Manager yang terbuka pada sumber ini akan tertutup.</translation>
     </message>
 </context>
 <context>

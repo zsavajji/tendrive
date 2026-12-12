@@ -103,6 +103,22 @@ function uploadText(upload) {
 }
 
 // A size in bytes, for people: "512 B", "1.5 GB" (units as the phone's File Manager writes them, not translated).
+// "2026-12-08T10:00:00Z" (UTC, the engine's) as the phone's local "2026-12-08 11:00". By hand: Date.parse of ISO
+// strings is not reliable in Qt 4.8's script engine, and Qt.DefaultLocaleShortDate is not there in Cascades (the
+// date came out empty, and the label with it).
+function timeText(text) {
+    var m = /^(\d+)-(\d+)-(\d+)T(\d+):(\d+):(\d+)/.exec(text);
+    if (!m) {
+        return text;
+    }
+    var d = new Date(Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10),
+        parseInt(m[4], 10), parseInt(m[5], 10), parseInt(m[6], 10)));
+    var two = function (n) {
+        return n < 10 ? "0" + n : String(n);
+    };
+    return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) + " " + two(d.getHours()) + ":" + two(d.getMinutes());
+}
+
 function sizeText(bytes) {
     var units = ["B", "KB", "MB", "GB", "TB"];
     var n = bytes;

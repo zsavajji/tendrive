@@ -124,6 +124,9 @@ Page {
         if (!Services.validName(name)) {
             return qsTr("Use letters, digits, - and _, up to 32, starting with a letter or digit.");
         }
+        if (name.toLowerCase() == "tendrive") { // the folder in shared/ that holds the offline copies (pins.go)
+            return qsTr("Tendrive keeps its offline folders under that name. Choose another.");
+        }
         if (Services.reservedName(name)) {
             return qsTr("The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.");
         }

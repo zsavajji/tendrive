@@ -103,6 +103,10 @@ class Pen:
         self.line([(x0, y0), (x0 + (tx - x0) * e, y0 + (ty - y0) * e)], w, ink, caps=False)
         self.chevron(tx, ty, ang, arm, w, ink)
 
+    def arc(self, cx, cy, r, a0, a1, w, ink=255):   # clockwise from a0 to a1 degrees (0 right, 90 down)
+        self.d.arc(self._box(cx - r - w / 2, cy - r - w / 2, cx + r + w / 2, cy + r + w / 2), a0, a1, ink,
+                   round(w * self.k))
+
     def mask(self):
         return self.img.reduce(self.k)
 
@@ -256,6 +260,28 @@ def ic_folder(p):           # solid, for a list row: the back with its tab, a 3 
     p.rect(13, 26, 68, 29, 0, ink=0)
 
 
+def sync_arrows(p, r):     # two arcs chasing each other clockwise, each with its head
+    for a0, a1 in ((200, 318), (20, 138)):
+        p.arc(C, C, r, a0, a1, W)
+        t = math.radians(a1 + 9)
+        p.chevron(C + r * math.cos(t), C + r * math.sin(t), a1 + 9 + 90, 13, W)
+
+
+def ic_sync(p):             # Sync now
+    sync_arrows(p, 23.5)
+
+
+def ic_resync(p):           # Full sync: the arrows round an arrow coming down (the cloud's version wins)
+    sync_arrows(p, 26.5)
+    p.arrow(C, 28, C, 53, 11, W)
+
+
+def ic_conflict(p):         # Resolve conflicts: a warning sign, the file needs the user
+    p.line([(C, 14), (67, 63), (14, 63), (C, 14)], W)
+    p.rect(38, 31, 43, 48, 1)
+    p.disc(C, 54.5, 3.2)
+
+
 # ---- service glyphs: 81 x 81, drawn at 54 px in a list row (two thirds), so they fill more of the box
 # (about 6..75) with heavier lines than the action glyphs -----------------------------------------------
 WS = 6.5
@@ -356,7 +382,7 @@ def fm_icons():
 
 
 ACTIONS = [ic_add, ic_clear, ic_info, ic_signin, ic_delete, ic_browser, ic_upload, ic_cancel, ic_folder, ic_edit, ic_ok,
-           ic_up, ic_down]
+           ic_up, ic_down, ic_sync, ic_resync, ic_conflict]
 
 
 def main():

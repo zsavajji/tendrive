@@ -175,6 +175,102 @@
         <source>This account&apos;s own key</source>
         <translation>Khóa riêng của tài khoản này</translation>
     </message>
+    <message>
+        <source>Syncing…</source>
+        <translation>Đang đồng bộ…</translation>
+    </message>
+    <message>
+        <source>Needs a full sync</source>
+        <translation>Cần đồng bộ toàn bộ</translation>
+    </message>
+    <message>
+        <source>Waiting to sync</source>
+        <translation>Đang chờ đồng bộ</translation>
+    </message>
+    <message>
+        <source>Synced %1</source>
+        <translation>Đã đồng bộ %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflicts</source>
+        <translation>
+            <numerusform>%n xung đột</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n deleted files wait for your OK</source>
+        <translation>
+            <numerusform>%n tệp đã xóa đang chờ bạn đồng ý</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sync now</source>
+        <translation>Đồng bộ ngay</translation>
+    </message>
+    <message>
+        <source>Full sync</source>
+        <translation>Đồng bộ toàn bộ</translation>
+    </message>
+    <message>
+        <source>Stop keeping offline</source>
+        <translation>Ngừng giữ ngoại tuyến</translation>
+    </message>
+    <message>
+        <source>Full sync of %1?</source>
+        <translation>Đồng bộ toàn bộ %1?</translation>
+    </message>
+    <message>
+        <source>Stop keeping %1 offline?</source>
+        <translation>Ngừng giữ %1 ngoại tuyến?</translation>
+    </message>
+    <message>
+        <source>Its offline folders stay on the phone unless you delete them; they may hold changes not synced yet.</source>
+        <translation>Các thư mục ngoại tuyến của tài khoản vẫn ở lại trên điện thoại trừ khi bạn xóa chúng; chúng có thể chứa thay đổi chưa được đồng bộ.</translation>
+    </message>
+    <message>
+        <source>Remove and delete offline files</source>
+        <translation>Xóa kèm tệp ngoại tuyến</translation>
+    </message>
+    <message>
+        <source>Keep a folder offline</source>
+        <translation>Giữ thư mục ngoại tuyến</translation>
+    </message>
+    <message>
+        <source>Offline folders</source>
+        <translation>Thư mục ngoại tuyến</translation>
+    </message>
+    <message>
+        <source>No folder is kept offline. Folders kept offline are real files on the phone, synced both ways, usable without a network.</source>
+        <translation>Không có thư mục nào được giữ ngoại tuyến. Thư mục giữ ngoại tuyến là tệp thật trên điện thoại, đồng bộ hai chiều và dùng được khi không có mạng.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>The cloud&apos;s version wins for every file that differs. Files only on the phone are kept and uploaded.</source>
+        <translation>Với mỗi tệp khác nhau, phiên bản trên đám mây được dùng. Tệp chỉ có trên điện thoại sẽ được giữ lại và tải lên.</translation>
+    </message>
+    <message>
+        <source>Delete the copy on the phone too? It may hold changes not synced yet.</source>
+        <translation>Xóa cả bản sao trên điện thoại? Bản sao có thể chứa thay đổi chưa được đồng bộ.</translation>
+    </message>
+    <message>
+        <source>Keep the files</source>
+        <translation>Giữ các tệp</translation>
+    </message>
+    <message>
+        <source>Delete the files</source>
+        <translation>Xóa các tệp</translation>
+    </message>
+    <message>
+        <source>Keep offline</source>
+        <translation>Giữ ngoại tuyến</translation>
+    </message>
+    <message>
+        <source>Choose a folder inside %1.</source>
+        <translation>Hãy chọn một thư mục bên trong %1.</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -192,6 +288,72 @@
     </message>
 </context>
 <context>
+    <name>ConflictRow</name>
+    <message>
+        <source>Phone</source>
+        <translation>Điện thoại</translation>
+    </message>
+    <message>
+        <source>Cloud</source>
+        <translation>Đám mây</translation>
+    </message>
+    <message>
+        <source>Resolve it in the File Manager</source>
+        <translation>Hãy xử lý trong File Manager</translation>
+    </message>
+</context>
+<context>
+    <name>ConflictsSheet</name>
+    <message>
+        <source>Conflicts</source>
+        <translation>Xung đột</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Phone: %1, %2</source>
+        <translation>Điện thoại: %1, %2</translation>
+    </message>
+    <message>
+        <source>Cloud: %1, %2</source>
+        <translation>Đám mây: %1, %2</translation>
+    </message>
+    <message>
+        <source>No conflicts left.</source>
+        <translation>Không còn xung đột.</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Áp dụng</translation>
+    </message>
+    <message>
+        <source>Choose the version to keep for each file, then Apply. The one you keep replaces the other on the phone and in the cloud at the next sync, which starts at once.</source>
+        <translation>Chọn phiên bản cần giữ cho từng tệp, rồi nhấn Áp dụng. Phiên bản bạn giữ sẽ thay thế phiên bản kia trên điện thoại và trên đám mây ở lần đồng bộ tiếp theo, bắt đầu ngay.</translation>
+    </message>
+    <message>
+        <source>Cancel?</source>
+        <translation>Hủy?</translation>
+    </message>
+    <message>
+        <source>Both versions of each file will be kept: the newer under its name, the other as a copy beside it.</source>
+        <translation>Cả hai phiên bản của mỗi tệp sẽ được giữ lại: bản mới hơn giữ nguyên tên, bản còn lại là một bản sao bên cạnh.</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>Giữ cả hai</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Quay lại</translation>
+    </message>
+    <message>
+        <source>Both versions kept. Resolve conflicts from the folder&apos;s menu at any time.</source>
+        <translation>Đã giữ cả hai phiên bản. Bạn có thể giải quyết xung đột bất cứ lúc nào từ menu của thư mục.</translation>
+    </message>
+</context>
+<context>
     <name>FolderPage</name>
     <message>
         <source>No folders here.</source>
@@ -204,6 +366,14 @@
     <message>
         <source>Close</source>
         <translation>Đóng</translation>
+    </message>
+    <message>
+        <source>Keep offline here</source>
+        <translation>Giữ ngoại tuyến tại đây</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
     </message>
 </context>
 <context>
@@ -352,6 +522,25 @@
     </message>
 </context>
 <context>
+    <name>PinRow</name>
+    <message>
+        <source>Sync now</source>
+        <translation>Đồng bộ ngay</translation>
+    </message>
+    <message>
+        <source>Full sync</source>
+        <translation>Đồng bộ toàn bộ</translation>
+    </message>
+    <message>
+        <source>Stop keeping offline</source>
+        <translation>Ngừng giữ ngoại tuyến</translation>
+    </message>
+    <message>
+        <source>Resolve conflicts</source>
+        <translation>Giải quyết xung đột</translation>
+    </message>
+</context>
+<context>
     <name>QuestionPage</name>
     <message>
         <source>Setting up %1</source>
@@ -476,6 +665,10 @@
         <translation>File Manager từ chối các tên bắt đầu bằng OneDrive, Dropbox hoặc Box. Hãy chọn tên khác.</translation>
     </message>
     <message>
+        <source>Tendrive keeps its offline folders under that name. Choose another.</source>
+        <translation>Tendrive dùng tên này cho các thư mục ngoại tuyến của nó. Hãy chọn tên khác.</translation>
+    </message>
+    <message>
         <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
         <translation>%1 cần khóa ứng dụng của chính bạn. Hãy tạo một khóa theo hướng dẫn bên dưới rồi nhập vào đây.</translation>
     </message>
@@ -580,6 +773,94 @@
     <message>
         <source>How many files are sent or fetched at the same time. More is faster for many small files but needs more memory.</source>
         <translation>Số tệp được gửi hoặc tải về cùng lúc. Nhiều hơn sẽ nhanh hơn với nhiều tệp nhỏ nhưng tốn nhiều bộ nhớ hơn.</translation>
+    </message>
+    <message>
+        <source>Offline folders sync</source>
+        <translation>Đồng bộ thư mục ngoại tuyến</translation>
+    </message>
+    <message>
+        <source>Every 15 minutes</source>
+        <translation>Mỗi 15 phút</translation>
+    </message>
+    <message>
+        <source>Every 30 minutes</source>
+        <translation>Mỗi 30 phút</translation>
+    </message>
+    <message>
+        <source>Every hour</source>
+        <translation>Mỗi giờ</translation>
+    </message>
+    <message>
+        <source>Every 3 hours</source>
+        <translation>Mỗi 3 giờ</translation>
+    </message>
+    <message>
+        <source>Every 6 hours</source>
+        <translation>Mỗi 6 giờ</translation>
+    </message>
+    <message>
+        <source>Every 12 hours</source>
+        <translation>Mỗi 12 giờ</translation>
+    </message>
+    <message>
+        <source>Once a day</source>
+        <translation>Mỗi ngày một lần</translation>
+    </message>
+    <message>
+        <source>Wi-Fi only</source>
+        <translation>Chỉ Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Folders kept offline also sync when the engine starts and when the network comes back. With Wi-Fi only, those syncs wait for Wi-Fi; Sync now and adding a folder run on any network. Shorter intervals use more data and battery.</source>
+        <translation>Thư mục giữ ngoại tuyến cũng được đồng bộ khi engine khởi động và khi có mạng trở lại. Với "Chỉ Wi-Fi", các lần đồng bộ này chờ Wi-Fi; "Đồng bộ ngay" và thêm thư mục chạy trên mọi mạng. Khoảng thời gian ngắn hơn dùng nhiều dữ liệu và pin hơn.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Sync on change</source>
+        <translation>Đồng bộ khi thay đổi</translation>
+    </message>
+    <message>
+        <source>A folder kept offline syncs a few seconds after you add, change or delete a file in it on the phone.</source>
+        <translation>Thư mục giữ ngoại tuyến được đồng bộ vài giây sau khi bạn thêm, sửa hoặc xóa một tệp trong đó trên điện thoại.</translation>
+    </message>
+    <message>
+        <source>Conflicts</source>
+        <translation>Xung đột</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>Hỏi</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>Giữ cả hai</translation>
+    </message>
+    <message>
+        <source>Always the phone's</source>
+        <translation>Luôn theo điện thoại</translation>
+    </message>
+    <message>
+        <source>Always the cloud's</source>
+        <translation>Luôn theo đám mây</translation>
+    </message>
+    <message>
+        <source>For a file changed both on the phone and in the cloud. Ask and Keep both keep the newer version under its name and the other as a copy beside it; Ask also offers to choose at once. The Always choices keep one side's version and delete the other.</source>
+        <translation>Dành cho tệp bị thay đổi cả trên điện thoại lẫn trên đám mây. "Hỏi" và "Giữ cả hai" giữ phiên bản mới hơn dưới tên của nó và bản kia thành một bản sao bên cạnh; "Hỏi" còn đề nghị chọn ngay. Các lựa chọn "Luôn theo…" giữ phiên bản của một bên và xóa bản kia.</translation>
+    </message>
+    <message>
+        <source>Live sync in the File Manager</source>
+        <translation>Đồng bộ trực tiếp trong File Manager</translation>
+    </message>
+    <message>
+        <source>While the File Manager is open and the screen is on, your accounts and the folders kept offline follow the cloud: a change there shows at once with Dropbox, within seconds with Google Drive, OneDrive and Box, and within a minute with the other services.</source>
+        <translation>Khi File Manager đang mở và màn hình đang bật, tài khoản của bạn và thư mục giữ ngoại tuyến luôn theo kịp đám mây: thay đổi ở đó hiển thị ngay với Dropbox, trong vài giây với Google Drive, OneDrive và Box, và trong vòng một phút với các dịch vụ khác.</translation>
     </message>
 </context>
 <context>
@@ -987,6 +1268,46 @@
     <message>
         <source>Guide</source>
         <translation>Hướng dẫn</translation>
+    </message>
+    <message>
+        <source>Conflicts</source>
+        <translation>Xung đột</translation>
+    </message>
+    <message>
+        <source>Resolve</source>
+        <translation>Giải quyết</translation>
+    </message>
+    <message>
+        <source>%1: some files changed both on the phone and in the cloud. Resolve now?</source>
+        <translation>%1: một số tệp đã thay đổi cả trên điện thoại và trên đám mây. Giải quyết ngay?</translation>
+    </message>
+    <message>
+        <source>Delete files?</source>
+        <translation>Xóa các tệp?</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Xóa</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n files were deleted on the phone. Delete them in the cloud too?</source>
+        <translation>
+            <numerusform>%1: %n tệp đã bị xóa trên điện thoại. Xóa cả trên đám mây?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n files were deleted in the cloud. Delete them on the phone too?</source>
+        <translation>
+            <numerusform>%1: %n tệp đã bị xóa trên đám mây. Xóa cả trên điện thoại?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart File Manager service</source>
+        <translation>Khởi động lại dịch vụ File Manager</translation>
+    </message>
+    <message>
+        <source>The File Manager reads the list of sources only when its cloud service starts. Restart it after adding, renaming or removing an account. Open File Manager windows on these sources will close.</source>
+        <translation>File Manager chỉ đọc danh sách nguồn khi dịch vụ đám mây của nó khởi động. Hãy khởi động lại sau khi thêm, đổi tên hoặc xóa một tài khoản. Các cửa sổ File Manager đang mở trên các nguồn này sẽ đóng.</translation>
     </message>
 </context>
 <context>

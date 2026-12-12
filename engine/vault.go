@@ -253,6 +253,7 @@ func (e *engine) vaultUnlock(req json.RawMessage) (any, error) {
 	e.srv.Emit("vault", v.state())
 	e.emitRemotes()
 	e.startAll()
+	e.syncAll()
 	go e.applyIcons()
 	return v.state(), nil
 }

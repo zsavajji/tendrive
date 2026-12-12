@@ -23,6 +23,15 @@ NavigationPane {
     // The sources a sync added or removed while the File Manager's cloud service runs.
     property variant restartNames: []
     property bool restartAsked: false // a rename syncs twice (old name gone, new one in): ask once
+    // Conflicts per offline folder ("account|path") as last seen, and the folder the open question is about.
+    property variant conflictsSeen: ({})
+    property variant conflictAsk: null
+    property variant conflictsSheet: null
+    // A folder whose conflicts the Hub notification asked for, while its account is not in the list yet.
+    property variant pendingConflicts: null
+    // Deleted files waiting for the user's OK per offline folder, as last seen, and the folder the open question is about.
+    property variant deletesSeen: ({})
+    property variant deleteAsk: null
 
     // The application menu: Settings (the menu's own entry) and About. Where a NavigationPane takes it is
     // unverified on a phone; the docs' example puts Menu.definition on a Page.
@@ -39,6 +48,14 @@ NavigationPane {
                 imageSource: "asset:///images/ic_browser.png"
                 onTriggered: {
                     source.findBrowsers(Services.guideUrl("introduction"), true);
+                }
+            },
+            // By hand too: the offer after a sync can be put off ("Later"), and the source stays broken until then.
+            ActionItem {
+                title: qsTr("Restart File Manager service")
+                imageSource: "asset:///images/ic_sync.png"
+                onTriggered: {
+                    nav.askRestart();
                 }
             },
             ActionItem {
@@ -104,6 +121,13 @@ NavigationPane {
         restartDialog.show();
     }
 
+    // The same question as offerRestart, asked from the menu: no source named.
+    function askRestart() {
+        nav.restartAsked = true;
+        restartDialog.body = qsTr("The File Manager reads the list of sources only when its cloud service starts. Restart it after adding, renaming or removing an account. Open File Manager windows on these sources will close.");
+        restartDialog.show();
+    }
+
     function pageFor(kind) {
         switch (kind) {
         case "add":
@@ -151,6 +175,38 @@ NavigationPane {
             under.destroy();
         }
         return page;
+    }
+
+    // The conflicts of an offline folder, in a sheet (one at a time); it sets itself up and destroys itself.
+    function resolveConflicts(accountName, path) {
+        if (nav.conflictsSheet) {
+            return;
+        }
+        var sheet = conflictsDef.createObject();
+        if (!sheet) {
+            nav.say(conflictsDef.errorMessage());
+            return;
+        }
+        sheet.accountName = accountName;
+        sheet.path = path;
+        sheet.closed.connect(nav.conflictsClosed);
+        nav.conflictsSheet = sheet;
+        sheet.setup();
+        sheet.open();
+    }
+
+    // From the Hub notification: at once when the account is known, else at the next list of accounts (the engine
+    // is starting, or the vault is locked).
+    function openConflicts(accountName, path) {
+        if (Hub.remoteByName(accountName)) {
+            nav.resolveConflicts(accountName, path);
+        } else {
+            nav.pendingConflicts = { accountName: accountName, path: path };
+        }
+    }
+
+    function conflictsClosed() {
+        nav.conflictsSheet = null;
     }
 
     // The application menu (swipe down from the top) is there on every page: a page of this kind already on
@@ -259,7 +315,96 @@ NavigationPane {
     }
 
     // The list: the accounts, then the uploads when there are any.
+    // A folder with more conflicts than last seen (a run just found them, or the app just started) asks once
+    // whether to resolve them now; one question at a time.
+    function checkConflicts() {
+        var seen = nav.conflictsSeen;
+        var next = {};
+        var askName = "";
+        var askPath = "";
+        for (var i = 0; i < Hub.remotes.length; i++) {
+            var pins = Hub.remotes[i].pins ? Hub.remotes[i].pins : [];
+            for (var j = 0; j < pins.length; j++) {
+                var key = Hub.remotes[i].name + "|" + pins[j].path;
+                next[key] = pins[j].conflicts;
+                if (askName == "" && pins[j].conflicts > (seen[key] ? seen[key] : 0)) {
+                    askName = Hub.remotes[i].name;
+                    askPath = pins[j].path;
+                }
+            }
+        }
+        nav.conflictsSeen = next;
+        if (askName != "") {
+            nav.askConflicts(askName, askPath);
+        }
+    }
+
+    // Ask whether to resolve a folder's conflicts now: only with the setting Ask (or the engine not
+    // answering), as Keep both leaves the copies for the folder's Resolve conflicts.
+    function askConflicts(accountName, path) {
+        Hub.call({ cmd: "settings.get" }, function (ok, result, code, message) {
+            if (!ok || result.conflictMode == "ask") {
+                nav.showConflictAsk(accountName, path);
+            }
+        });
+    }
+
+    // One question at a time.
+    function showConflictAsk(accountName, path) {
+        if (nav.conflictAsk != null || nav.conflictsSheet) {
+            return;
+        }
+        nav.conflictAsk = { accountName: accountName, path: path };
+        conflictDialog.body = qsTr("%1: some files changed both on the phone and in the cloud. Resolve now?").arg(path);
+        conflictDialog.show();
+    }
+
+    // Ask whether a folder's waiting deletions may go ahead; one question at a time.
+    function askDeletes(accountName, pin) {
+        if (nav.conflictAsk != null || nav.deleteAsk != null) {
+            return;
+        }
+        nav.deleteAsk = { accountName: accountName, path: pin.path };
+        if (pin.deletesSide == "cloud") {
+            deleteDialog.body = qsTr("%1: %n files were deleted in the cloud. Delete them on the phone too?", "", pin.deletes).arg(pin.path);
+        } else {
+            deleteDialog.body = qsTr("%1: %n files were deleted on the phone. Delete them in the cloud too?", "", pin.deletes).arg(pin.path);
+        }
+        deleteDialog.show();
+    }
+
+    // A folder with more waiting deletions than last seen asks once.
+    function checkDeletes() {
+        var seen = nav.deletesSeen;
+        var next = {};
+        var askName = "";
+        var askPin = null;
+        for (var i = 0; i < Hub.remotes.length; i++) {
+            var pins = Hub.remotes[i].pins ? Hub.remotes[i].pins : [];
+            for (var j = 0; j < pins.length; j++) {
+                var key = Hub.remotes[i].name + "|" + pins[j].path;
+                var n = pins[j].deletes > 0 ? pins[j].deletes : 0;
+                next[key] = n;
+                if (askName == "" && n > (seen[key] ? seen[key] : 0)) {
+                    askName = Hub.remotes[i].name;
+                    askPin = pins[j];
+                }
+            }
+        }
+        nav.deletesSeen = next;
+        if (askName != "") {
+            nav.askDeletes(askName, askPin);
+        }
+    }
+
     function refill() {
+        var pending = nav.pendingConflicts;
+        if (pending && Hub.remoteByName(pending.accountName)) {
+            nav.pendingConflicts = null;
+            nav.resolveConflicts(pending.accountName, pending.path);
+        }
+        nav.checkConflicts();
+        nav.checkDeletes();
         var rows = [];
         for (var i = 0; i < Hub.remotes.length; i++) {
             rows.push(nav.accountRow(Hub.remotes[i]));
@@ -338,7 +483,7 @@ NavigationPane {
 
     onCreationCompleted: {
         Hub.init(link);
-        Hub.ops = { open: nav.openPage, step: nav.step, home: nav.goHome, pop: nav.popTop, say: nav.say };
+        Hub.ops = { open: nav.openPage, step: nav.step, home: nav.goHome, pop: nav.popTop, say: nav.say, resolve: nav.resolveConflicts, askDeletes: nav.askDeletes };
         Hub.on("status", nav.statusChanged);
         Hub.on("remotes", nav.refill);
         Hub.on("vault", nav.vaultChanged);
@@ -347,6 +492,7 @@ NavigationPane {
             nav.showSignin(data.name, data.url);
         });
         source.masterChanged.connect(nav.refill); // the accounts' state reads Off or not
+        source.conflictsInvoked.connect(nav.openConflicts);
         source.outcome.connect(nav.say);
         source.cacheMeasured.connect(nav.cacheMeasured);
         source.browsersFound.connect(nav.offerBrowsers);
@@ -624,6 +770,10 @@ NavigationPane {
             id: passphraseDef
             source: "PassphrasePage.qml"
         },
+        ComponentDefinition {
+            id: conflictsDef
+            source: "ConflictsSheet.qml"
+        },
         SystemPrompt {
             id: unlockPrompt
             title: qsTr("Unlock Tendrive")
@@ -657,6 +807,36 @@ NavigationPane {
             onFinished: {
                 if (value == SystemUiResult.ConfirmButtonSelection) {
                     source.stopAndFree(nav.stopNames);
+                }
+            }
+        },
+        SystemDialog {
+            id: conflictDialog
+            title: qsTr("Conflicts")
+            confirmButton.label: qsTr("Resolve")
+            cancelButton.label: qsTr("Later")
+            onFinished: {
+                var ask = nav.conflictAsk;
+                nav.conflictAsk = null;
+                if (value == SystemUiResult.ConfirmButtonSelection && ask) {
+                    nav.resolveConflicts(ask.accountName, ask.path);
+                }
+            }
+        },
+        SystemDialog {
+            id: deleteDialog
+            title: qsTr("Delete files?")
+            confirmButton.label: qsTr("Delete")
+            cancelButton.label: qsTr("Later")
+            onFinished: {
+                var ask = nav.deleteAsk;
+                nav.deleteAsk = null;
+                if (value == SystemUiResult.ConfirmButtonSelection && ask) {
+                    Hub.call({ cmd: "pin.sync", name: ask.accountName, path: ask.path, force: true }, function (ok, result, code, message) {
+                        if (!ok) {
+                            nav.say(Errors.errorText(code, message));
+                        }
+                    });
                 }
             }
         },

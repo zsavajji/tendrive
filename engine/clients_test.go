@@ -12,6 +12,8 @@ import (
 	"testing"
 	"time"
 
+	"golang.org/x/oauth2"
+
 	"github.com/rclone/rclone/fs"
 	"github.com/rclone/rclone/fs/config"
 	"github.com/rclone/rclone/fs/config/configfile"
@@ -35,6 +37,34 @@ func TestUsePKCE(t *testing.T) {
 		opt, ok := out.OAuth.(*oauthutil.Options)
 		if !ok || opt.OAuth2Config.UsePKCE != want {
 			t.Errorf("%s: UsePKCE want %v, got %+v", typ, want, out.OAuth)
+		}
+	}
+}
+
+// Drive's sign-in gets PKCE and always shows Google's account chooser (its OAuth options come at the
+// "oauth" state); Dropbox's does not get the chooser.
+func TestDrivePrompt(t *testing.T) {
+	usePKCE()
+	for typ, want := range map[string]bool{"drive": true, "dropbox": false} {
+		ri, err := fs.Find(typ)
+		if err != nil {
+			t.Fatal(err)
+		}
+		state := ""
+		if typ == "drive" {
+			state = "oauth"
+		}
+		out, err := ri.Config(context.Background(), "x", configmap.Simple{}, fs.ConfigIn{State: state})
+		if err != nil {
+			t.Fatal(typ, err)
+		}
+		opt, ok := out.OAuth.(*oauthutil.Options)
+		if !ok || !opt.OAuth2Config.UsePKCE {
+			t.Fatalf("%s: no PKCE: %+v", typ, out.OAuth)
+		}
+		u := (&oauth2.Config{Endpoint: oauth2.Endpoint{AuthURL: "https://example.com/auth"}}).AuthCodeURL("s", opt.OAuth2Opts...)
+		if got := strings.Contains(u, "prompt=select_account+consent"); got != want {
+			t.Errorf("%s: account chooser %v, want %v: %s", typ, got, want, u)
 		}
 	}
 }

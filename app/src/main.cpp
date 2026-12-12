@@ -4,6 +4,7 @@
 #include <bb/cascades/QmlDocument>
 #include <bb/system/ApplicationStartupMode>
 #include <bb/system/LocaleHandler>
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -92,7 +93,7 @@ Q_DECL_EXPORT int main(int argc, char **argv)
     QTextCodec::setCodecForTr(QTextCodec::codecForName("UTF-8"));
     QTextCodec::setCodecForCStrings(QTextCodec::codecForName("UTF-8"));
     // The phone's language, once at start. Not applicationDirPath(): that is the launcher's /bin; the
-    // bar's folder is app/native under the working directory. English, the source text, has no file.
+    // bar's folder is app/native under the working directory. English, the source text, has a file only for its plurals.
     QTranslator translator;
     const QString language = bb::system::LocaleHandler(bb::system::LocaleType::Messages).locale().name().section('_', 0, 0);
     if (translator.load("tendrive_" + language, QDir::currentPath() + "/app/native/assets/translations"))
@@ -116,6 +117,14 @@ Q_DECL_EXPORT int main(int argc, char **argv)
         // The app's "Enabled" switch (settings.ini, Source's), read once: the card is short-lived.
         shared->setContextProperty("tendriveOn", QSettings(QDir::homePath() + "/settings.ini", QSettings::IniFormat).value("master", false));
     } else {
+        // The engine posts the Hub notification of an offline folder's conflicts and has no translations:
+        // the text in the phone's language goes to it in a file (the engine reads it at each post).
+        QFile note(QDir::homePath() + "/conflict-note.txt");
+        if (note.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+            note.write((QCoreApplication::translate("main", "Conflicts") + "\n"
+                        + QCoreApplication::translate("main", "%1: some files changed both on the phone and in the cloud. Resolve now?")
+                        + "\n").toUtf8());
+        }
         source = new Source(&link, &app);
         shared->setContextProperty("source", source);
         shared->setContextProperty("memoryPatch", new MemoryPatch(&app));

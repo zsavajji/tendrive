@@ -6,6 +6,8 @@ import (
 	"strings"
 	"unicode"
 
+	"golang.org/x/oauth2"
+
 	"github.com/rclone/rclone/fs"
 	"github.com/rclone/rclone/fs/config"
 	"github.com/rclone/rclone/fs/config/configmap"
@@ -38,7 +40,10 @@ var oauthTypes = []struct {
 	{"yandex", oauthutil.RedirectURL, true},
 }
 
-// usePKCE makes the sign-in of the oauthTypes marked pkce send a code challenge and its verifier.
+// usePKCE makes the sign-in of the oauthTypes marked pkce send a code challenge and its verifier, and
+// Drive's always show Google's account chooser (prompt=select_account; consent too, so a sign-in again
+// still returns a refresh token): the phone's browser keeps one Google session, and without the
+// chooser a key made by another account fails with client_user_mismatch, with no way to switch.
 // rclone 1.76 turns PKCE on only for kdrive, and its backends keep their oauthutil.Config private,
 // but every step of a sign-in, the token exchange included, gets it from the backend's Config: the
 // wrapper hands those steps a copy with UsePKCE set.
@@ -48,13 +53,17 @@ func usePKCE() {
 		if !o.pkce || err != nil {
 			continue
 		}
-		orig := ri.Config
+		orig, typ := ri.Config, o.typ
 		ri.Config = func(ctx context.Context, name string, m configmap.Mapper, in fs.ConfigIn) (*fs.ConfigOut, error) {
 			out, err := orig(ctx, name, m, in)
 			if out != nil {
 				if opt, ok := out.OAuth.(*oauthutil.Options); ok && opt.OAuth2Config != nil {
 					c, o := *opt.OAuth2Config, *opt
 					c.UsePKCE, o.OAuth2Config = true, &c
+					if typ == "drive" {
+						o.OAuth2Opts = append(o.OAuth2Opts[:len(o.OAuth2Opts):len(o.OAuth2Opts)],
+							oauth2.SetAuthURLParam("prompt", "select_account consent"))
+					}
 					out.OAuth = &o
 				}
 			}

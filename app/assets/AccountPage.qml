@@ -1,11 +1,12 @@
 import bb.cascades 1.4
 import bb.system 1.2
+import bb.cascades.pickers 1.0
 import "hub.js" as Hub
 import "services.js" as Services
 import "errors.js" as Errors
 
-// One account: its switch, its state and error, its details (the service, the connection, the storage),
-// "Sign in again" (OAuth services) and "Remove".
+// One account: its switch, its state and error, its offline folders, its details (the service, the
+// connection, the storage), "Sign in again" (OAuth services) and "Remove".
 Page {
     id: root
     property string accountName: ""
@@ -13,6 +14,9 @@ Page {
     property bool editable: false
     property bool busy: false
     property bool starting: false
+    property bool accountEnabled: false
+    // The offline folder whose menu the user opened (its dialogs act on it).
+    property variant pin: null
     property variant token: null
     // The details: remote.get (params, hostKey), clients.get (the sign-in key) and remote.about (the storage).
     // `live` is a plain object the callbacks hold: a reply that comes after the page was popped finds it off.
@@ -37,12 +41,14 @@ Page {
         root.oauth = service ? service.oauth : false;
         root.starting = source.master && remote.enabled && !remote.serving && remote.error == "";
         root.editable = service != null;
+        root.accountEnabled = remote.enabled;
         kindLabel.text = service ? service.title : remote.type;
         stateLabel.text = Errors.stateText(remote, source.master);
         problem.text = remote.enabled && !remote.serving ? remote.error : "";
         if (power.checked != remote.enabled) {
             power.checked = remote.enabled;
         }
+        root.showPins(remote);
         // The storage is asked once, when the account serves (not on a timer).
         if (!root.aboutAsked && remote.serving) {
             root.loadAbout();
@@ -145,6 +151,114 @@ Page {
         return value;
     }
 
+    // A pin that needs the user's attention (a full sync, a failed run, files to settle) is shown in red.
+    function pinProblem(pin) {
+        return pin.conflicts > 0 || (!pin.running && (pin.needsResync || pin.error != ""));
+    }
+
+    function pinDetail(pin) {
+        var text;
+        if (pin.running) {
+            text = qsTr("Syncing…");
+        } else if (pin.needsResync) {
+            text = qsTr("Needs a full sync");
+        } else if (pin.deletes > 0) {
+            text = qsTr("%n deleted files wait for your OK", "", pin.deletes);
+        } else if (pin.error != "") {
+            text = pin.error;
+        } else if (pin.lastRun == "") {
+            text = qsTr("Waiting to sync");
+        } else {
+            text = qsTr("Synced %1").arg(Errors.timeText(pin.lastRun));
+        }
+        if (pin.conflicts > 0) {
+            text += ", " + qsTr("%n conflicts", "", pin.conflicts);
+        }
+        return text;
+    }
+
+    // One row per offline folder, made again on every change (a few rows).
+    function showPins(remote) {
+        pinRows.removeAll();
+        var pins = remote.pins ? remote.pins : [];
+        noPins.visible = pins.length == 0;
+        for (var i = 0; i < pins.length; i++) {
+            var row = pinDef.createObject();
+            row.title = pins[i].path;
+            row.detail = root.pinDetail(pins[i]);
+            row.problem = root.pinProblem(pins[i]);
+            row.synced = !row.problem && !pins[i].running && pins[i].lastRun != "";
+            row.local = pins[i].local;
+            row.needsResync = pins[i].needsResync;
+            row.conflicts = pins[i].conflicts;
+            row.syncNow.connect(root.pinAction(pins[i], "sync"));
+            row.fullSync.connect(root.pinAction(pins[i], "resync"));
+            row.resolve.connect(root.pinAction(pins[i], "resolve"));
+            row.stopKeeping.connect(root.pinAction(pins[i], "stop"));
+            pinRows.add(row);
+        }
+    }
+
+    // A choice of a row's long-press menu, for that folder.
+    function pinAction(pin, choice) {
+        return function () {
+            root.pin = pin;
+            root.pinChosen(choice);
+        };
+    }
+
+    function pinChosen(choice) {
+        if (choice == "sync" && root.pin.deletes > 0) {
+            Hub.ops.askDeletes(root.accountName, root.pin);
+        } else if (choice == "sync") {
+            root.pinCall({ cmd: "pin.sync", name: root.accountName, path: root.pin.path });
+        } else if (choice == "resolve") {
+            Hub.ops.resolve(root.accountName, root.pin.path);
+        } else if (choice == "resync") {
+            resyncDialog.title = qsTr("Full sync of %1?").arg(root.pin.path);
+            resyncDialog.show();
+        } else {
+            stopDialog.title = qsTr("Stop keeping %1 offline?").arg(root.pin.path);
+            stopDialog.show();
+        }
+    }
+
+    // A pin command: the engine's events show what happened, only a failure needs saying.
+    function pinCall(command) {
+        Hub.call(command, function (ok, result, code, message) {
+            if (!ok) {
+                Hub.ops.say(Errors.errorText(code, message));
+            }
+        });
+    }
+
+    // The folder the picker chose, as a path in the account: below the account's File Manager folder
+    // (its link in shared/, or todtm's mount it points at). Anything else is not this account's.
+    function pickedFolder(files) {
+        var picked = files.length > 0 ? String(files[0]) : "";
+        console.log("folder picker: " + picked);
+        while (picked.length > 1 && picked.charAt(picked.length - 1) == "/") {
+            picked = picked.substring(0, picked.length - 1);
+        }
+        var path = "";
+        var prefixes = ["/accounts/1000/shared/" + root.accountName + "/", "/fs/mounts/" + root.accountName + "/"];
+        for (var i = 0; i < prefixes.length && path == ""; i++) {
+            var at = picked.indexOf(prefixes[i]);
+            if (at >= 0) {
+                path = picked.substring(at + prefixes[i].length);
+            }
+        }
+        if (path == "") {
+            Hub.ops.say(qsTr("Choose a folder inside %1.").arg(root.accountName));
+            return;
+        }
+        root.pinCall({ cmd: "pin.add", name: root.accountName, path: path });
+    }
+
+    function stopKeeping(deleteLocal) {
+        root.pinCall({ cmd: "pin.remove", name: root.accountName, path: root.pin.path, deleteLocal: deleteLocal });
+    }
+
     function showDetails() {
         details.removeAll();
         var remote = Hub.remoteByName(root.accountName);
@@ -224,9 +338,24 @@ Page {
         });
     }
 
-    function remove() {
+    // With offline folders the dialog also offers to delete their files: they may hold changes not synced yet.
+    function askRemove() {
+        var remote = Hub.remoteByName(root.accountName);
+        var offline = remote && remote.pins && remote.pins.length > 0;
+        confirm.body = offline ? qsTr("The account leaves Tendrive and the File Manager. Nothing is deleted from the service.") + "\n\n"
+            + qsTr("Its offline folders stay on the phone unless you delete them; they may hold changes not synced yet.")
+            : qsTr("The account leaves Tendrive and the File Manager. Nothing is deleted from the service.");
+        confirm.customButton.label = offline ? qsTr("Remove and delete offline files") : "";
+        confirm.show();
+    }
+
+    function remove(deleteLocal) {
         root.busy = true;
-        Hub.call({ cmd: "remote.delete", name: root.accountName }, function (ok, result, code, message) {
+        var command = { cmd: "remote.delete", name: root.accountName };
+        if (deleteLocal) {
+            command.deleteLocal = true;
+        }
+        Hub.call(command, function (ok, result, code, message) {
             root.busy = false;
             if (ok) {
                 Hub.ops.pop();
@@ -265,6 +394,17 @@ Page {
             }
         },
         ActionItem {
+            title: qsTr("Keep a folder offline")
+            imageSource: "asset:///images/ic_folder.png"
+            enabled: root.accountEnabled && !root.busy
+            ActionBar.placement: ActionBarPlacement.InOverflow
+            onTriggered: {
+                // The File Manager's own picker, opened in the account's source (todtm's mount of it).
+                folderPicker.directories = ["/accounts/1000/shared/" + root.accountName];
+                folderPicker.open();
+            }
+        },
+        ActionItem {
             title: qsTr("Free up space")
             imageSource: "asset:///images/ic_clear.png"
             enabled: !source.busy
@@ -278,7 +418,7 @@ Page {
             imageSource: "asset:///images/ic_delete.png"
             enabled: !root.busy
             onTriggered: {
-                confirm.show();
+                root.askRemove();
             }
         }
     ]
@@ -343,6 +483,28 @@ Page {
                 }
             }
             Header {
+                title: qsTr("Offline folders")
+            }
+            // Space under the list (or its "no folder" note) before the Details header.
+            Container {
+                id: pinRows
+                horizontalAlignment: HorizontalAlignment.Fill
+                bottomPadding: ui.du(2)
+            }
+            Container {
+                id: noPins
+                leftPadding: ui.du(2)
+                rightPadding: ui.du(2)
+                topPadding: ui.du(1)
+                bottomPadding: ui.du(3)
+                Label {
+                    multiline: true
+                    textStyle.base: SystemDefaults.TextStyles.SmallText
+                    textStyle.color: Color.create("#969696")
+                    text: qsTr("No folder is kept offline. Folders kept offline are real files on the phone, synced both ways, usable without a network.")
+                }
+            }
+            Header {
                 title: qsTr("Details")
             }
             Container {
@@ -358,15 +520,57 @@ Page {
             id: rowDef
             source: "DetailRow.qml"
         },
+        FilePicker {
+            id: folderPicker
+            mode: FilePickerMode.SaverMultiple // a destination: the user chooses a folder
+            type: FileType.Other
+            // Folders only: a pattern no file has hides the files (the filter applies to files, not folders).
+            // The picker's own "New folder" stays: the API has no way to hide it, and it works.
+            filter: ["*.tendrive-folders-only"]
+            title: qsTr("Keep offline")
+            onFileSelected: {
+                root.pickedFolder(selectedFiles);
+            }
+        },
+        ComponentDefinition {
+            id: pinDef
+            source: "PinRow.qml"
+        },
         SystemDialog {
             id: confirm
             title: qsTr("Remove %1?").arg(root.accountName)
-            body: qsTr("The account leaves Tendrive and the File Manager. Nothing is deleted from the service.")
             confirmButton.label: qsTr("Remove")
             cancelButton.label: qsTr("Cancel")
             onFinished: {
                 if (value == SystemUiResult.ConfirmButtonSelection) {
-                    root.remove();
+                    root.remove(false);
+                } else if (value == SystemUiResult.CustomButtonSelection) {
+                    root.remove(true);
+                }
+            }
+        },
+        SystemDialog {
+            id: resyncDialog
+            body: qsTr("The cloud's version wins for every file that differs. Files only on the phone are kept and uploaded.")
+            confirmButton.label: qsTr("Full sync")
+            cancelButton.label: qsTr("Cancel")
+            onFinished: {
+                if (value == SystemUiResult.ConfirmButtonSelection) {
+                    root.pinCall({ cmd: "pin.sync", name: root.accountName, path: root.pin.path, resync: true });
+                }
+            }
+        },
+        SystemDialog {
+            id: stopDialog
+            body: qsTr("Delete the copy on the phone too? It may hold changes not synced yet.")
+            confirmButton.label: qsTr("Keep the files")
+            customButton.label: qsTr("Delete the files")
+            cancelButton.label: qsTr("Cancel")
+            onFinished: {
+                if (value == SystemUiResult.ConfirmButtonSelection) {
+                    root.stopKeeping(false);
+                } else if (value == SystemUiResult.CustomButtonSelection) {
+                    root.stopKeeping(true);
                 }
             }
         }

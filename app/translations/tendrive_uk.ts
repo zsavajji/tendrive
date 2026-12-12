@@ -175,6 +175,106 @@
         <source>This account&apos;s own key</source>
         <translation>Власний ключ цього облікового запису</translation>
     </message>
+    <message>
+        <source>Syncing…</source>
+        <translation>Синхронізація…</translation>
+    </message>
+    <message>
+        <source>Needs a full sync</source>
+        <translation>Потрібна повна синхронізація</translation>
+    </message>
+    <message>
+        <source>Waiting to sync</source>
+        <translation>Очікує синхронізації</translation>
+    </message>
+    <message>
+        <source>Synced %1</source>
+        <translation>Синхронізовано: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflicts</source>
+        <translation>
+            <numerusform>%n конфлікт</numerusform>
+            <numerusform>%n конфлікти</numerusform>
+            <numerusform>%n конфліктів</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n deleted files wait for your OK</source>
+        <translation>
+            <numerusform>%n видалений файл чекає на вашу згоду</numerusform>
+            <numerusform>%n видалені файли чекають на вашу згоду</numerusform>
+            <numerusform>%n видалених файлів чекають на вашу згоду</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sync now</source>
+        <translation>Синхронізувати зараз</translation>
+    </message>
+    <message>
+        <source>Full sync</source>
+        <translation>Повна синхронізація</translation>
+    </message>
+    <message>
+        <source>Stop keeping offline</source>
+        <translation>Більше не зберігати офлайн</translation>
+    </message>
+    <message>
+        <source>Full sync of %1?</source>
+        <translation>Повна синхронізація %1?</translation>
+    </message>
+    <message>
+        <source>Stop keeping %1 offline?</source>
+        <translation>Більше не зберігати %1 офлайн?</translation>
+    </message>
+    <message>
+        <source>Its offline folders stay on the phone unless you delete them; they may hold changes not synced yet.</source>
+        <translation>Офлайн-теки облікового запису залишаться на телефоні, якщо ви їх не видалите; у них можуть бути зміни, які ще не синхронізовано.</translation>
+    </message>
+    <message>
+        <source>Remove and delete offline files</source>
+        <translation>Видалити разом з офлайн-файлами</translation>
+    </message>
+    <message>
+        <source>Keep a folder offline</source>
+        <translation>Зберігати теку офлайн</translation>
+    </message>
+    <message>
+        <source>Offline folders</source>
+        <translation>Офлайн-теки</translation>
+    </message>
+    <message>
+        <source>No folder is kept offline. Folders kept offline are real files on the phone, synced both ways, usable without a network.</source>
+        <translation>Жодна тека не зберігається офлайн. Теки, що зберігаються офлайн, — це справжні файли на телефоні; вони синхронізуються в обидва боки й доступні без мережі.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>The cloud&apos;s version wins for every file that differs. Files only on the phone are kept and uploaded.</source>
+        <translation>Для кожного файлу, що відрізняється, береться версія з хмари. Файли, які є лише на телефоні, зберігаються й завантажуються.</translation>
+    </message>
+    <message>
+        <source>Delete the copy on the phone too? It may hold changes not synced yet.</source>
+        <translation>Видалити також копію на телефоні? У ній можуть бути зміни, які ще не синхронізовано.</translation>
+    </message>
+    <message>
+        <source>Keep the files</source>
+        <translation>Залишити файли</translation>
+    </message>
+    <message>
+        <source>Delete the files</source>
+        <translation>Видалити файли</translation>
+    </message>
+    <message>
+        <source>Keep offline</source>
+        <translation>Зберігати офлайн</translation>
+    </message>
+    <message>
+        <source>Choose a folder inside %1.</source>
+        <translation>Виберіть теку всередині %1.</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -192,6 +292,72 @@
     </message>
 </context>
 <context>
+    <name>ConflictRow</name>
+    <message>
+        <source>Phone</source>
+        <translation>Телефон</translation>
+    </message>
+    <message>
+        <source>Cloud</source>
+        <translation>Хмара</translation>
+    </message>
+    <message>
+        <source>Resolve it in the File Manager</source>
+        <translation>Розв&apos;яжіть це у File Manager</translation>
+    </message>
+</context>
+<context>
+    <name>ConflictsSheet</name>
+    <message>
+        <source>Conflicts</source>
+        <translation>Конфлікти</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Скасувати</translation>
+    </message>
+    <message>
+        <source>Phone: %1, %2</source>
+        <translation>Телефон: %1, %2</translation>
+    </message>
+    <message>
+        <source>Cloud: %1, %2</source>
+        <translation>Хмара: %1, %2</translation>
+    </message>
+    <message>
+        <source>No conflicts left.</source>
+        <translation>Конфліктів більше немає.</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Застосувати</translation>
+    </message>
+    <message>
+        <source>Choose the version to keep for each file, then Apply. The one you keep replaces the other on the phone and in the cloud at the next sync, which starts at once.</source>
+        <translation>Виберіть для кожного файлу версію, яку залишити, потім торкніться «Застосувати». Обрана версія замінить іншу на телефоні й у хмарі під час наступної синхронізації, яка почнеться одразу.</translation>
+    </message>
+    <message>
+        <source>Cancel?</source>
+        <translation>Скасувати?</translation>
+    </message>
+    <message>
+        <source>Both versions of each file will be kept: the newer under its name, the other as a copy beside it.</source>
+        <translation>Буде збережено обидві версії кожного файлу: новішу під її назвою, іншу як копію поруч.</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>Залишити обидві</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Both versions kept. Resolve conflicts from the folder&apos;s menu at any time.</source>
+        <translation>Обидві версії збережено. Розв&apos;язати конфлікти можна будь-коли з меню теки.</translation>
+    </message>
+</context>
+<context>
     <name>FolderPage</name>
     <message>
         <source>No folders here.</source>
@@ -204,6 +370,14 @@
     <message>
         <source>Close</source>
         <translation>Закрити</translation>
+    </message>
+    <message>
+        <source>Keep offline here</source>
+        <translation>Зберігати офлайн тут</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Скасувати</translation>
     </message>
 </context>
 <context>
@@ -352,6 +526,25 @@
     </message>
 </context>
 <context>
+    <name>PinRow</name>
+    <message>
+        <source>Sync now</source>
+        <translation>Синхронізувати зараз</translation>
+    </message>
+    <message>
+        <source>Full sync</source>
+        <translation>Повна синхронізація</translation>
+    </message>
+    <message>
+        <source>Stop keeping offline</source>
+        <translation>Більше не зберігати офлайн</translation>
+    </message>
+    <message>
+        <source>Resolve conflicts</source>
+        <translation>Розв&apos;язати конфлікти</translation>
+    </message>
+</context>
+<context>
     <name>QuestionPage</name>
     <message>
         <source>Setting up %1</source>
@@ -426,6 +619,10 @@
     <message>
         <source>The File Manager refuses names that start with OneDrive, Dropbox or Box. Choose another.</source>
         <translation>File Manager не приймає імена, що починаються з OneDrive, Dropbox або Box. Виберіть інше.</translation>
+    </message>
+    <message>
+        <source>Tendrive keeps its offline folders under that name. Choose another.</source>
+        <translation>Під цим ім'ям Tendrive зберігає свої офлайн-теки. Виберіть інше.</translation>
     </message>
     <message>
         <source>That name is taken.</source>
@@ -580,6 +777,94 @@
     <message>
         <source>OAuth keys</source>
         <translation>Ключі OAuth</translation>
+    </message>
+    <message>
+        <source>Offline folders sync</source>
+        <translation>Синхронізація офлайн-тек</translation>
+    </message>
+    <message>
+        <source>Every 15 minutes</source>
+        <translation>Кожні 15 хвилин</translation>
+    </message>
+    <message>
+        <source>Every 30 minutes</source>
+        <translation>Кожні 30 хвилин</translation>
+    </message>
+    <message>
+        <source>Every hour</source>
+        <translation>Щогодини</translation>
+    </message>
+    <message>
+        <source>Every 3 hours</source>
+        <translation>Кожні 3 години</translation>
+    </message>
+    <message>
+        <source>Every 6 hours</source>
+        <translation>Кожні 6 годин</translation>
+    </message>
+    <message>
+        <source>Every 12 hours</source>
+        <translation>Кожні 12 годин</translation>
+    </message>
+    <message>
+        <source>Once a day</source>
+        <translation>Раз на добу</translation>
+    </message>
+    <message>
+        <source>Wi-Fi only</source>
+        <translation>Лише Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Folders kept offline also sync when the engine starts and when the network comes back. With Wi-Fi only, those syncs wait for Wi-Fi; Sync now and adding a folder run on any network. Shorter intervals use more data and battery.</source>
+        <translation>Теки, що зберігаються офлайн, також синхронізуються під час запуску рушія і коли повертається мережа. Із увімкненим «Лише Wi-Fi» ці синхронізації чекають на Wi-Fi; «Синхронізувати зараз» і додавання теки працюють у будь-якій мережі. Коротші інтервали витрачають більше даних і заряду.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Скасувати</translation>
+    </message>
+    <message>
+        <source>Sync on change</source>
+        <translation>Синхронізувати при зміні</translation>
+    </message>
+    <message>
+        <source>A folder kept offline syncs a few seconds after you add, change or delete a file in it on the phone.</source>
+        <translation>Тека, що зберігається офлайн, синхронізується через кілька секунд після того, як ви додали, змінили чи видалили в ній файл на телефоні.</translation>
+    </message>
+    <message>
+        <source>Conflicts</source>
+        <translation>Конфлікти</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>Питати</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>Залишити обидві</translation>
+    </message>
+    <message>
+        <source>Always the phone's</source>
+        <translation>Завжди з телефона</translation>
+    </message>
+    <message>
+        <source>Always the cloud's</source>
+        <translation>Завжди з хмари</translation>
+    </message>
+    <message>
+        <source>For a file changed both on the phone and in the cloud. Ask and Keep both keep the newer version under its name and the other as a copy beside it; Ask also offers to choose at once. The Always choices keep one side's version and delete the other.</source>
+        <translation>Для файлу, зміненого і на телефоні, і в хмарі. «Питати» та «Залишити обидві» зберігають новішу версію під її назвою, а іншу — копією поруч; «Питати» також пропонує одразу вибрати. Варіанти «Завжди» залишають версію однієї сторони, а іншу видаляють.</translation>
+    </message>
+    <message>
+        <source>Live sync in the File Manager</source>
+        <translation>Миттєва синхронізація у File Manager</translation>
+    </message>
+    <message>
+        <source>While the File Manager is open and the screen is on, your accounts and the folders kept offline follow the cloud: a change there shows at once with Dropbox, within seconds with Google Drive, OneDrive and Box, and within a minute with the other services.</source>
+        <translation>Поки File Manager відкрито й екран увімкнено, ваші облікові записи та теки, що зберігаються офлайн, відображають стан хмари: зміна там стає видимою миттєво з Dropbox, упродовж кількох секунд із Google Drive, OneDrive і Box та протягом хвилини з іншими службами.</translation>
     </message>
 </context>
 <context>
@@ -987,6 +1272,50 @@
     <message>
         <source>Guide</source>
         <translation>Посібник</translation>
+    </message>
+    <message>
+        <source>Conflicts</source>
+        <translation>Конфлікти</translation>
+    </message>
+    <message>
+        <source>Resolve</source>
+        <translation>Розв'язати</translation>
+    </message>
+    <message>
+        <source>%1: some files changed both on the phone and in the cloud. Resolve now?</source>
+        <translation>%1: деякі файли змінено і на телефоні, і в хмарі. Розв'язати зараз?</translation>
+    </message>
+    <message>
+        <source>Delete files?</source>
+        <translation>Видалити файли?</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Видалити</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n files were deleted on the phone. Delete them in the cloud too?</source>
+        <translation>
+            <numerusform>%1: %n файл видалено на телефоні. Видалити його і в хмарі?</numerusform>
+            <numerusform>%1: %n файли видалено на телефоні. Видалити їх і в хмарі?</numerusform>
+            <numerusform>%1: %n файлів видалено на телефоні. Видалити їх і в хмарі?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n files were deleted in the cloud. Delete them on the phone too?</source>
+        <translation>
+            <numerusform>%1: %n файл видалено в хмарі. Видалити його і на телефоні?</numerusform>
+            <numerusform>%1: %n файли видалено в хмарі. Видалити їх і на телефоні?</numerusform>
+            <numerusform>%1: %n файлів видалено в хмарі. Видалити їх і на телефоні?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart File Manager service</source>
+        <translation>Перезапустити службу File Manager</translation>
+    </message>
+    <message>
+        <source>The File Manager reads the list of sources only when its cloud service starts. Restart it after adding, renaming or removing an account. Open File Manager windows on these sources will close.</source>
+        <translation>File Manager читає список джерел лише під час запуску своєї хмарної служби. Перезапустіть її після додавання, перейменування або вилучення облікового запису. Відкриті вікна File Manager з цими джерелами закриються.</translation>
     </message>
 </context>
 <context>

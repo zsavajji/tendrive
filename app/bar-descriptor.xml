@@ -75,6 +75,16 @@
         </filter>
     </invoke-target>
 
+    <!-- The Hub notification of an offline folder's conflicts: a tap opens the app on them (Source.cpp, main.qml). -->
+    <invoke-target id="com.zsavajji.tendrive.app">
+        <invoke-target-type>application</invoke-target-type>
+        <entry-point-id>Tendrive</entry-point-id>
+        <filter>
+            <action>com.zsavajji.tendrive.CONFLICTS</action>
+            <mime-type>text/plain</mime-type>
+        </filter>
+    </invoke-target>
+
     <asset path="assets">assets</asset>
     <!-- The File Manager's source icons (engine/icons.go): public assets, so other processes can read them from
          <sandbox>/app/public/icons/<service>/. Four files by fixed name in each folder; scripts/gen-icons.py makes them. -->
@@ -108,6 +118,8 @@
     <!-- Shared storage: the key file picker, and the files the Share target uploads. -->
     <permission>access_shared</permission>
     <permission>run_when_backgrounded</permission>
+    <!-- The engine's Hub notification of an offline folder's conflicts (engine/notify_qnx.go). -->
+    <permission>post_notification</permission>
     <env var="LD_LIBRARY_PATH" value="app/native/lib:/usr/lib/qt4/lib"/>
     <env var="CASCADES_THEME" value="dark?primaryColor=0x0098F0&amp;primaryBase=0x0075B4"/>
 </qnx>

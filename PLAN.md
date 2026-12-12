@@ -404,3 +404,28 @@ The rc parameter names are camelCase (`cmd/bisync/rc.go`):
 - 6.4 The media indexer and apps that scan `shared/`: do they hold files open or slow down a run?
 - 6.5 Wi-Fi only: whether the interface name in the `netCh` key tells Wi-Fi from mobile data. If it
   does, add a "Wi-Fi only" setting; if not, leave it out.
+
+### Decided while building (2026-12-08)
+
+- bisync is called as a function (`bisync.Bisync`), not through `sync/bisync`: the rc wrapper sends
+  every log line of the whole engine to a memory buffer for the run, then points the log away from
+  our log file.
+- The pins and their state are one file per account, `<data>/bisync/<name>/pins.json`, not
+  `tendrive_pinned` in rclone.conf: one store is simpler, and bisync's listings hold the file names in
+  plain text anyway.
+- The copies are in `shared/Tendrive/<name>/`, not `shared/<name> offline/`: on the Q10 an app cannot
+  make a folder in `shared/` itself (group `1000_shared` has `r-x` there; mkdir: permission denied). The
+  root helper makes `Tendrive` once (root:1000_shared, 2770, like `documents/`); the engine makes the rest,
+  so renames and removals need no root. `Tendrive` is reserved as an account name. No File Manager
+  record for it (tried for an icon, 2026-12-08): the File Manager then took the folder for a cloud source,
+  asked each file's sync state (`Inappropriate I/O control operation`) and offered no Paste.
+- Gate 6.4 on the Q10 (the owner, 2026-12-08): the media indexer works with the offline folders in `shared/Tendrive`.
+- Choosing a folder: the system FilePicker in SaverMultiple mode, opened in the account's File Manager folder; it
+  returns `/accounts/1000/shared/<name>/<path>`. Its "New folder" cannot be hidden (no API for it).
+- Gate 6.5 settled on the Q10: the default interface's PPS object says `type::cellular` (msm0) or `type::wifi`
+  (bcm0), so "Wi-Fi only" is a setting; it holds the automatic runs only, not the ones the user asks for.
+- Conflicts: the newer still wins at once, but the loser is named after its side (`<file>.cloud<n>`,
+  `<file>.phone<n>`) and the app lets the user keep either version (`pin.conflicts`, `pin.resolve`).
+- Lock files left in the workdirs are removed at the engine's start: only the engine uses them, so a
+  lock there is from a process that died, and its listings are intact. That settles the lock-file part
+  of gate 6.1.

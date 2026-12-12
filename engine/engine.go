@@ -54,6 +54,9 @@ var nameRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$`)
 // case-insensitive on suspicion too.
 func reservedName(n string) bool {
 	l := strings.ToLower(n)
+	if l == strings.ToLower(offlineName) { // the folder of the offline copies (pins.go)
+		return true
+	}
 	for _, p := range []string{"onedrive", "dropbox", "box"} {
 		if strings.HasPrefix(l, p) {
 			return true
@@ -64,7 +67,7 @@ func reservedName(n string) bool {
 
 var errNoKey = &Error{"no_key", "this service needs your own OAuth key: Settings, OAuth keys"}
 
-var errReserved = &Error{"bad_name", "the File Manager refuses names that start with OneDrive, Dropbox or Box: choose another"}
+var errReserved = &Error{"bad_name", "the File Manager refuses names that start with OneDrive, Dropbox or Box, and Tendrive holds the offline folders: choose another"}
 
 // The types the UI offers, and local for the tests.
 var types = map[string]bool{"drive": true, "onedrive": true, "dropbox": true, "box": true, "yandex": true,
@@ -78,6 +81,7 @@ type Remote struct {
 	Port    int    `json:"port"`
 	Serving bool   `json:"serving"`
 	Error   string `json:"error"`
+	Pins    []Pin  `json:"pins"` // filled in copies only: the account's own are in pins
 }
 
 type account struct {
@@ -87,7 +91,8 @@ type account struct {
 	folder   string // the folder of an ftp, sftp or smb server the account serves (tendrive_folder), "" for its root
 	serveID  string // rclone's id of the running WebDAV server
 	starting bool
-	gen      int // bumped by every stop, so a start that ends after it is dropped
+	gen      int   // bumped by every stop, so a start that ends after it is dropped
+	pins     []Pin // the folders kept offline (pins.go); under mu
 }
 
 type signinInfo struct {
@@ -102,6 +107,9 @@ type engine struct {
 	vault        *vault
 	iconRoot     string            // the folder of the app's public icons (icons.go)
 	recordsDir   string            // the File Manager's source records (ppsRemote; a temp folder in tests)
+	sharedDir    string            // where the offline folders go (pins.go)
+	netDir       string            // the phone's network state in PPS, for Wi-Fi only (pins.go)
+	navDir       string            // the navigator's objects in PPS: what is on screen (live.go)
 	iconErrs     map[string]string // the last icon write error per account, logged once (icons.go; under mu)
 
 	iconMu    sync.Mutex
@@ -122,6 +130,12 @@ type engine struct {
 	advanced bool       // that create asked for advanced setup: rclone's questions all reach the UI; with cfgMu held
 	opMu     sync.Mutex // one remote.set, remote.delete or new account at a time
 	serveMu  sync.Mutex // orders serve/start and serve/stop; taken before mu
+
+	syncMu     sync.Mutex         // held by the runner through one pin's run; after opMu, before mu (pins.go)
+	kick       chan struct{}      // wakes the runner
+	syncCancel context.CancelFunc // ends the running pin's run; under mu
+	syncing    bool               // a pin's run is going; under mu
+	halting    int                // haltSync callers waiting for syncMu: the runner starts nothing; under mu
 
 	idle func() // arms the check that ends an engine nobody uses while Tendrive is off (service)
 }
@@ -210,8 +224,13 @@ func service(args []string) {
 	}
 	// The key before anything reads the config. A passphrase vault starts locked: no accounts, no
 	// servers, until vault.unlock.
+	sharedDir, netDir, navDir := "/accounts/1000/shared", "/pps/services/networking/all", "/pps/services/navigator"
+	if os.Getenv("TENDRIVE_TEST_ENGINE") == "1" {
+		sharedDir, netDir, navDir = filepath.Join(data, "shared"), filepath.Join(data, "net"), filepath.Join(data, "nav")
+	}
 	e := &engine{data: data, secret: secret, memMB: memMB, accounts: map[string]*account{}, vault: openVault(data),
-		iconRoot: iconsRoot(data), recordsDir: ppsRemote}
+		iconRoot: iconsRoot(data), recordsDir: ppsRemote, sharedDir: sharedDir, netDir: netDir, navDir: navDir, kick: make(chan struct{}, 1)}
+	removeStaleLocks(data)
 	oauthutil.OpenURL = e.openURL
 	usePKCE()
 	if e.locked() {
@@ -232,9 +251,9 @@ func service(args []string) {
 	// armed by the last disconnect, by master.apply and at the start: an idle engine never polls.
 	check := func() {
 		e.mu.Lock()
-		uploading := e.uploading // runUploads arms the check again when its queue empties
+		busy := e.uploading || e.syncing // runUploads and runner arm the check again when done
 		e.mu.Unlock()
-		if !uploading && !masterOn(filepath.Join(data, "settings.ini")) && e.srv.Clients() == 0 {
+		if !busy && !masterOn(filepath.Join(data, "settings.ini")) && e.srv.Clients() == 0 {
 			select {
 			case stop <- syscall.SIGTERM:
 			default:
@@ -250,16 +269,31 @@ func service(args []string) {
 		}
 	}()
 	e.startAll()
+	go e.runner()
+	e.syncAll()
+	go e.syncTimer()
+	go e.watchPins()
+	go e.liveLoop()
 	// A start nobody connects to (the boot timer's) ends by itself when Tendrive is off.
 	e.idle()
 	e.watchRecords()      // a record that appears gets its icon (icons.go)
 	go e.applyIcons()     // the records of a running File Manager
 	go e.restoreSources() // after a reboot PPS is empty; the app is not running (sources.go)
 	go func() {
+		prev, first := "", true
 		for key := range netCh {
 			if key != "" {
 				e.retry()
 			}
+			if key == "invoke" { // the boot timer, not the network
+				continue
+			}
+			// The network back or changed (mobile data to Wi-Fi among them): the pins sync. The first
+			// report is the state at the start, which synced.
+			if !first && key != prev && key != "" {
+				e.syncAll()
+			}
+			prev, first = key, false
 		}
 	}()
 
@@ -271,6 +305,9 @@ func service(args []string) {
 	e.mu.Lock()
 	if e.cfgCancel != nil {
 		e.cfgCancel()
+	}
+	if e.syncCancel != nil {
+		e.syncCancel()
 	}
 	e.mu.Unlock()
 	done := make(chan struct{})
@@ -344,10 +381,12 @@ func (e *engine) load() {
 		if err != nil || order < 0 {
 			order = unordered // after every ordered account; ties by name
 		}
+		pins := e.loadPins(s)
 		e.mu.Lock() // unlock runs beside status
 		ic, _ := config.FileGetValue(s, "tendrive_icon")
 		folder, _ := config.FileGetValue(s, "tendrive_folder")
-		e.accounts[s] = &account{Remote: Remote{Name: s, Type: typ, Enabled: off != "true", Port: port}, order: order, icon: iconChoice(ic), folder: folder}
+		e.accounts[s] = &account{Remote: Remote{Name: s, Type: typ, Enabled: off != "true", Port: port}, order: order, icon: iconChoice(ic), folder: folder,
+			pins: pins}
 		e.mu.Unlock()
 		if typ == "drive" && !config.LoadedData().HasSection(s+".all") {
 			addCombine(s)
@@ -460,6 +499,11 @@ func (e *engine) handlers() {
 	s.HandleAsync("remote.order", g(e.reorder)) // takes opMu, which may wait on a stopping server
 	s.HandleAsync("list", g(e.list))
 	s.HandleAsync("upload", g(e.upload))
+	s.HandleAsync("pin.add", g(e.pinAdd))       // takes opMu
+	s.HandleAsync("pin.remove", g(e.pinRemove)) // waits for that pin's run to stop
+	s.Handle("pin.sync", g(e.pinSync))
+	s.HandleAsync("pin.conflicts", g(e.pinConflicts)) // walks the folder
+	s.HandleAsync("pin.resolve", g(e.pinResolve))     // waits for that pin's run to stop
 	s.Handle("upload.cancel", e.cancelUpload)
 	s.HandleAsync("master.apply", e.masterApply) // stops the servers: up to 10 s each in a transfer
 	s.Handle("clients.get", g(e.clientsGet))
@@ -507,6 +551,7 @@ func (e *engine) remotesLocked() []Remote {
 	list := make([]Remote, len(as))
 	for i, a := range as {
 		list[i] = a.Remote
+		list[i].Pins = clonePins(a.pins)
 	}
 	return list
 }
@@ -555,7 +600,7 @@ func (e *engine) emitRemotes() {
 	e.srv.Emit("remotes", map[string]any{"remotes": list})
 }
 
-// account gives a copy of the account's state, and false when there is none.
+// account gives a copy of the account's state, its pins in Remote too, and false when there is none.
 func (e *engine) account(name string) (account, bool) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -563,7 +608,10 @@ func (e *engine) account(name string) (account, bool) {
 	if a == nil {
 		return account{}, false
 	}
-	return *a, true
+	c := *a
+	c.pins = clonePins(a.pins)
+	c.Pins = c.pins
+	return c, true
 }
 
 // start brings an enabled account's WebDAV server up, beside the caller: making the remote may
@@ -588,9 +636,15 @@ func (e *engine) start(name string) {
 // account, and a start that ends after that is stale).
 func (e *engine) run(a *account, gen int, remote string, port int, was string) {
 	ctx := context.Background() // not a cancelled one: the remote keeps it for its token refreshes
-	_, err := cache.Get(ctx, remote)
+	f, err := cache.Get(ctx, remote)
 	if err == nil && unpin(was) {
-		_, err = cache.Get(ctx, remote) // again, now only checking the pinned key
+		f, err = cache.Get(ctx, remote) // again, now only checking the pinned key
+	}
+	// With a change feed, live.go forgets what changed while the File Manager is open, so rclone's 5 minutes
+	// do; with none, a folder is listed again after a minute. Only a listing asks: no cost while idle.
+	dirCache := "5m"
+	if err == nil && f.Features().ChangeNotify == nil {
+		dirCache = "1m"
 	}
 	e.serveMu.Lock()
 	defer e.serveMu.Unlock()
@@ -610,8 +664,9 @@ func (e *engine) run(a *account, gen int, remote string, port int, was string) {
 			"addr": "127.0.0.1:" + strconv.Itoa(port), "user": "u", "pass": e.secret,
 			"vfs_cache_mode": "writes", "vfs_cache_max_age": "1h", "vfs_cache_poll_interval": "10m",
 			// No polling for changes: an always-on engine must not wake the radio every minute per
-			// account. A change made elsewhere shows when the directory cache expires.
-			"poll_interval": "0",
+			// account. A change made elsewhere shows when the directory cache expires, or at once
+			// while the File Manager is open (live.go).
+			"poll_interval": "0", "dir_cache_time": dirCache,
 		})
 		if err == nil {
 			id, _ = out["id"].(string)
@@ -655,6 +710,7 @@ func (e *engine) stop(name string) {
 func (e *engine) masterApply(json.RawMessage) (any, error) {
 	if masterOn(filepath.Join(e.data, "settings.ini")) {
 		e.startAll()
+		e.syncAll()
 		return nil, nil
 	}
 	e.mu.Lock()
@@ -714,6 +770,7 @@ func (e *engine) set(req json.RawMessage) (any, error) {
 	if *r.Enabled {
 		e.start(r.Name) // also a retry when it is on and not serving
 		e.applyIcon(r.Name)
+		e.syncAll() // its pins waited while it was off
 	} else {
 		e.stop(r.Name)
 	}
@@ -725,7 +782,8 @@ func (e *engine) set(req json.RawMessage) (any, error) {
 
 func (e *engine) remove(req json.RawMessage) (any, error) {
 	var r struct {
-		Name string `json:"name"`
+		Name        string `json:"name"`
+		DeleteLocal bool   `json:"deleteLocal"` // its offline folders too: they may hold edits not synced yet
 	}
 	if json.Unmarshal(req, &r) != nil {
 		return nil, badRequest("remote.delete needs name")
@@ -736,6 +794,8 @@ func (e *engine) remove(req json.RawMessage) (any, error) {
 	if !ok {
 		return nil, notFound(r.Name)
 	}
+	e.haltSync(r.Name, "")
+	defer e.resumeSync()
 	e.stop(r.Name)
 	e.mu.Lock()
 	delete(e.accounts, r.Name)
@@ -751,7 +811,13 @@ func (e *engine) remove(req json.RawMessage) (any, error) {
 			fs.Errorf(nil, "account %q: %v", r.Name, err)
 		}
 	}
-	fs.Logf(nil, "account %q deleted", r.Name)
+	if err := os.RemoveAll(e.bisyncDir(r.Name)); err != nil {
+		fs.Errorf(nil, "account %q: %v", r.Name, err)
+	}
+	if r.DeleteLocal {
+		e.removeLocal(r.Name, e.offlineRoot(r.Name))
+	}
+	fs.Logf(nil, "account %q deleted (offline folders deleted: %v)", r.Name, r.DeleteLocal)
 	e.emitRemotes()
 	return nil, nil
 }
@@ -984,6 +1050,11 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 		return nil, &Error{"exists", "there is already an account " + strconv.Quote(newName)}
 	}
 
+	// A rename moves the offline folders and a new folder drops the pins: no run meanwhile.
+	if newName != name || folderGiven && folder != old.folder {
+		e.haltSync(name, "")
+		defer e.resumeSync()
+	}
 	e.stop(name)
 	// A new server is pinned again at its next connection.
 	repin := false
@@ -1000,12 +1071,13 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 		delete(r.Params, "client_secret")
 	}
 	if folderGiven {
-		if folder != old.folder { // the cache of the old folder is of no use to the new one
+		if folder != old.folder { // the cache of the old folder is of no use to the new one, nor are its pins
 			for _, d := range []string{"vfs", "vfsMeta"} {
 				if err := os.RemoveAll(filepath.Join(e.data, "cache", d, vfsName(&old))); err != nil {
 					fs.Errorf(nil, "account %q: %v", name, err)
 				}
 			}
+			e.dropPins(name)
 		}
 		if folder == "" {
 			config.FileDeleteKey(name, "tendrive_folder")
@@ -1071,6 +1143,7 @@ func (e *engine) update(req json.RawMessage) (any, error) {
 		a.Name = newName
 		e.accounts[newName] = a
 		e.mu.Unlock()
+		e.renamePins(name, newName)
 	}
 	config.SaveConfig()
 	cache.ClearConfig(name)
@@ -1495,6 +1568,7 @@ func (e *engine) addAccount(name string) (any, error) {
 	e.mu.Lock()
 	e.accounts[name] = a
 	r := a.Remote
+	r.Pins = []Pin{}
 	e.mu.Unlock()
 	fs.Logf(nil, "account %q (%s): created, port %d", name, typ, port)
 	e.emitRemotes()

@@ -328,7 +328,8 @@ sync or clear runs. Measuring shows no toast and leaves the page's and home page
 
 **T13. Limits.** Memory with several accounts under the 30 MiB cap if you can test an unpatched phone: three
 simultaneous downloads must not kill the engine (buffers are 0 under 100 MiB, 4 MiB at 100 or more; 8 MiB until 0.1.0.27). Idle
-CPU and radio: the engine must not poll (Drive change polling is off; the fs cache check is hourly).
+CPU and radio: the engine must not poll (Drive change polling is off but with live sync, while the File Manager is open
+and the screen on; the fs cache check is hourly).
 
 **T14. Languages.** Set the phone language to each of it, fr, de, pl, ru, uk, hi, vi, id and open the pages: no
 missing glyphs (Devanagari, Cyrillic), no layout overflow in long languages on the 720x720 screens. Strings
@@ -488,6 +489,24 @@ share's disk; with no folder (the share list) there are no size rows and no erro
 `tendrived.log` has no loop of retries. (e) A guest share: empty user name and password, Add: the share opens. Pass if the shares, the
 folder, the Share card and the sizes work as above and a wrong password stays one error. Not covered by the engine tests, which have no SMB
 server (`TestSMBFolder` only checks that the folder is stored, cleaned and refused with a `..`): everything on the phone.
+
+**T28. Hub notification of conflicts.** (Q10 and Classic; needs an offline folder, conflict mode "ask".) (a) Close the app (swipe it
+away). Change the same file on the phone and in the cloud, and wait for the folder's run: the BlackBerry Hub gets an item
+"Conflicts" (in the phone's language) saying "<folder>: some files changed both on the phone and in the cloud. Resolve now?".
+(b) Tap it with the app closed: Tendrive opens on that folder's conflicts sheet (after the vault unlock if it is locked). Close the
+app again, make a conflict once more, and tap it with the app running in the background: the sheet opens as well. (c) Resolve every
+conflict: the Hub item is gone. (d) With the app open, make a conflict: no Hub item, the in-app "Resolve now?" dialog instead, and
+none while the conflicts sheet is open. (e) Set the conflict mode to "Keep both" and make a conflict with the app closed: no item.
+`tendrived.log` has no `hub notification` error.
+
+**T29. Live sync of the sources.** (Q10 or Classic; "Live sync in the File Manager" on; a Drive, Dropbox, OneDrive or Box account and,
+if possible, one with no change feed such as SFTP; no offline folder needed.) (a) Open a folder of the source in the File Manager, then
+add, rename and delete a file in it from a computer. Leave the folder and enter it again after about 15 s: the change shows
+(`tendrived.log`, with debug logging, has `changed in the cloud`). Note whether the folder on screen updates by itself: that is
+todtm's doing and unknown. (b) Close the File Manager, change the folder from the computer, open the File Manager and the folder:
+the change shows at once. (c) The account with no feed: the change shows within about a minute of leaving and entering the folder.
+(d) Screen off, or the File Manager closed, for a few minutes: `tendrived.log` says `live sync: off` and the engine makes no requests
+(T13). (e) The setting off: (a) takes up to 5 minutes, as before.
 
 ## 8. Known open points and risks (unverified unless said)
 

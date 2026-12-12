@@ -57,7 +57,7 @@ docker run --rm -v "$ROOT:/src" -w /src "$IMAGE" bash -c '
 		exit 1
 	fi
 	# The translations, when there are any: .ts in app/translations become .qm in app/assets/translations.
-	# Each .ts needs <defaultcodec>UTF-8</defaultcodec>: without it Qt 4.8's lrelease stores the sources as
+	# Each .ts needs <defaultcodec>UTF-8</defaultcodec>: without it lrelease (Qt 4.8) stores the sources as
 	# Latin-1, so a string with → — … is stored with "?" and never found (main.cpp looks up UTF-8).
 	if ls app/translations/*.ts >/dev/null 2>&1; then
 		mkdir -p app/assets/translations

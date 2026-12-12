@@ -519,7 +519,7 @@ func TestService(t *testing.T) {
 	l = p.connect()
 	rs := l.ok("status", nil)["remotes"].([]any)
 	if len(rs) != 2 || fmt.Sprint(remote(rs, "t")) != fmt.Sprint(map[string]any{"name": "t", "type": "local", "enabled": false,
-		"port": float64(port), "serving": false, "error": ""}) {
+		"port": float64(port), "serving": false, "error": "", "pins": []any{}}) {
 		t.Fatalf("after a restart: %v", rs)
 	}
 	if s := section(t, data, "d.all"); !strings.Contains(s, `upstreams = "My Drive=d:" "Shared with me=d,shared_with_me:"`) || section(t, data, "gone.all") != "" {

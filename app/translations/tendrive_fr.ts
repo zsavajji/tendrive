@@ -175,6 +175,104 @@
         <source>This account&apos;s own key</source>
         <translation>Clé propre à ce compte</translation>
     </message>
+    <message>
+        <source>Syncing…</source>
+        <translation>Synchronisation…</translation>
+    </message>
+    <message>
+        <source>Needs a full sync</source>
+        <translation>Synchronisation complète requise</translation>
+    </message>
+    <message>
+        <source>Waiting to sync</source>
+        <translation>En attente de synchronisation</translation>
+    </message>
+    <message>
+        <source>Synced %1</source>
+        <translation>Synchronisé : %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflicts</source>
+        <translation>
+            <numerusform>%n conflit</numerusform>
+            <numerusform>%n conflits</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n deleted files wait for your OK</source>
+        <translation>
+            <numerusform>%n fichier supprimé attend votre accord</numerusform>
+            <numerusform>%n fichiers supprimés attendent votre accord</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Sync now</source>
+        <translation>Synchroniser maintenant</translation>
+    </message>
+    <message>
+        <source>Full sync</source>
+        <translation>Synchronisation complète</translation>
+    </message>
+    <message>
+        <source>Stop keeping offline</source>
+        <translation>Ne plus garder hors ligne</translation>
+    </message>
+    <message>
+        <source>Full sync of %1?</source>
+        <translation>Synchronisation complète de %1 ?</translation>
+    </message>
+    <message>
+        <source>Stop keeping %1 offline?</source>
+        <translation>Ne plus garder %1 hors ligne ?</translation>
+    </message>
+    <message>
+        <source>Its offline folders stay on the phone unless you delete them; they may hold changes not synced yet.</source>
+        <translation>Ses dossiers hors ligne restent sur le téléphone, sauf si vous les supprimez ; ils peuvent contenir des modifications pas encore synchronisées.</translation>
+    </message>
+    <message>
+        <source>Remove and delete offline files</source>
+        <translation>Supprimer et effacer les fichiers hors ligne</translation>
+    </message>
+    <message>
+        <source>Keep a folder offline</source>
+        <translation>Garder un dossier hors ligne</translation>
+    </message>
+    <message>
+        <source>Offline folders</source>
+        <translation>Dossiers hors ligne</translation>
+    </message>
+    <message>
+        <source>No folder is kept offline. Folders kept offline are real files on the phone, synced both ways, usable without a network.</source>
+        <translation>Aucun dossier n&apos;est gardé hors ligne. Les dossiers gardés hors ligne sont de vrais fichiers sur le téléphone, synchronisés dans les deux sens et utilisables sans réseau.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>The cloud&apos;s version wins for every file that differs. Files only on the phone are kept and uploaded.</source>
+        <translation>La version du cloud l&apos;emporte pour chaque fichier qui diffère. Les fichiers présents seulement sur le téléphone sont conservés et envoyés.</translation>
+    </message>
+    <message>
+        <source>Delete the copy on the phone too? It may hold changes not synced yet.</source>
+        <translation>Supprimer aussi la copie sur le téléphone ? Elle peut contenir des modifications pas encore synchronisées.</translation>
+    </message>
+    <message>
+        <source>Keep the files</source>
+        <translation>Garder les fichiers</translation>
+    </message>
+    <message>
+        <source>Delete the files</source>
+        <translation>Supprimer les fichiers</translation>
+    </message>
+    <message>
+        <source>Keep offline</source>
+        <translation>Garder hors ligne</translation>
+    </message>
+    <message>
+        <source>Choose a folder inside %1.</source>
+        <translation>Choisissez un dossier dans %1.</translation>
+    </message>
 </context>
 <context>
     <name>AddServicePage</name>
@@ -192,6 +290,72 @@
     </message>
 </context>
 <context>
+    <name>ConflictRow</name>
+    <message>
+        <source>Phone</source>
+        <translation>Téléphone</translation>
+    </message>
+    <message>
+        <source>Cloud</source>
+        <translation>Cloud</translation>
+    </message>
+    <message>
+        <source>Resolve it in the File Manager</source>
+        <translation>À résoudre dans le Gestionnaire de fichiers</translation>
+    </message>
+</context>
+<context>
+    <name>ConflictsSheet</name>
+    <message>
+        <source>Conflicts</source>
+        <translation>Conflits</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Phone: %1, %2</source>
+        <translation>Téléphone : %1, %2</translation>
+    </message>
+    <message>
+        <source>Cloud: %1, %2</source>
+        <translation>Cloud : %1, %2</translation>
+    </message>
+    <message>
+        <source>No conflicts left.</source>
+        <translation>Plus aucun conflit.</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Appliquer</translation>
+    </message>
+    <message>
+        <source>Choose the version to keep for each file, then Apply. The one you keep replaces the other on the phone and in the cloud at the next sync, which starts at once.</source>
+        <translation>Choisissez la version à garder pour chaque fichier, puis touchez Appliquer. La version que vous gardez remplace l&apos;autre sur le téléphone et dans le cloud à la prochaine synchronisation, qui démarre tout de suite.</translation>
+    </message>
+    <message>
+        <source>Cancel?</source>
+        <translation>Annuler ?</translation>
+    </message>
+    <message>
+        <source>Both versions of each file will be kept: the newer under its name, the other as a copy beside it.</source>
+        <translation>Les deux versions de chaque fichier seront gardées : la plus récente sous son nom, l&apos;autre en copie à côté.</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>Garder les deux</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <source>Both versions kept. Resolve conflicts from the folder&apos;s menu at any time.</source>
+        <translation>Les deux versions ont été gardées. Vous pouvez résoudre les conflits à tout moment depuis le menu du dossier.</translation>
+    </message>
+</context>
+<context>
     <name>FolderPage</name>
     <message>
         <source>No folders here.</source>
@@ -204,6 +368,14 @@
     <message>
         <source>Close</source>
         <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Keep offline here</source>
+        <translation>Garder hors ligne ici</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -352,6 +524,25 @@
     </message>
 </context>
 <context>
+    <name>PinRow</name>
+    <message>
+        <source>Sync now</source>
+        <translation>Synchroniser maintenant</translation>
+    </message>
+    <message>
+        <source>Full sync</source>
+        <translation>Synchronisation complète</translation>
+    </message>
+    <message>
+        <source>Stop keeping offline</source>
+        <translation>Ne plus garder hors ligne</translation>
+    </message>
+    <message>
+        <source>Resolve conflicts</source>
+        <translation>Résoudre les conflits</translation>
+    </message>
+</context>
+<context>
     <name>QuestionPage</name>
     <message>
         <source>Setting up %1</source>
@@ -476,6 +667,10 @@
         <translation>Le Gestionnaire de fichiers refuse les noms qui commencent par OneDrive, Dropbox ou Box. Choisissez-en un autre.</translation>
     </message>
     <message>
+        <source>Tendrive keeps its offline folders under that name. Choose another.</source>
+        <translation>Tendrive range ses dossiers hors ligne sous ce nom. Choisissez-en un autre.</translation>
+    </message>
+    <message>
         <source>%1 needs your own app key. Create one with the guide below, then enter it here.</source>
         <translation>%1 nécessite votre propre clé d&apos;application. Créez-en une avec le guide ci-dessous, puis saisissez-la ici.</translation>
     </message>
@@ -580,6 +775,94 @@
     <message>
         <source>How many files are sent or fetched at the same time. More is faster for many small files but needs more memory.</source>
         <translation>Combien de fichiers sont envoyés ou récupérés en même temps. Plus de transferts accélèrent beaucoup de petits fichiers, mais demandent plus de mémoire.</translation>
+    </message>
+    <message>
+        <source>Offline folders sync</source>
+        <translation>Synchronisation des dossiers hors ligne</translation>
+    </message>
+    <message>
+        <source>Every 15 minutes</source>
+        <translation>Toutes les 15 minutes</translation>
+    </message>
+    <message>
+        <source>Every 30 minutes</source>
+        <translation>Toutes les 30 minutes</translation>
+    </message>
+    <message>
+        <source>Every hour</source>
+        <translation>Toutes les heures</translation>
+    </message>
+    <message>
+        <source>Every 3 hours</source>
+        <translation>Toutes les 3 heures</translation>
+    </message>
+    <message>
+        <source>Every 6 hours</source>
+        <translation>Toutes les 6 heures</translation>
+    </message>
+    <message>
+        <source>Every 12 hours</source>
+        <translation>Toutes les 12 heures</translation>
+    </message>
+    <message>
+        <source>Once a day</source>
+        <translation>Une fois par jour</translation>
+    </message>
+    <message>
+        <source>Wi-Fi only</source>
+        <translation>Wi-Fi uniquement</translation>
+    </message>
+    <message>
+        <source>Folders kept offline also sync when the engine starts and when the network comes back. With Wi-Fi only, those syncs wait for Wi-Fi; Sync now and adding a folder run on any network. Shorter intervals use more data and battery.</source>
+        <translation>Les dossiers conservés hors ligne se synchronisent aussi au démarrage du moteur et au retour du réseau. Avec « Wi-Fi uniquement », ces synchronisations attendent le Wi-Fi ; « Synchroniser maintenant » et l'ajout d'un dossier fonctionnent sur n'importe quel réseau. Des intervalles plus courts consomment plus de données et de batterie.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Sync on change</source>
+        <translation>Synchroniser à la modification</translation>
+    </message>
+    <message>
+        <source>A folder kept offline syncs a few seconds after you add, change or delete a file in it on the phone.</source>
+        <translation>Un dossier conservé hors ligne se synchronise quelques secondes après que vous y ajoutez, modifiez ou supprimez un fichier sur le téléphone.</translation>
+    </message>
+    <message>
+        <source>Conflicts</source>
+        <translation>Conflits</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>Demander</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>Garder les deux</translation>
+    </message>
+    <message>
+        <source>Always the phone's</source>
+        <translation>Toujours le téléphone</translation>
+    </message>
+    <message>
+        <source>Always the cloud's</source>
+        <translation>Toujours le cloud</translation>
+    </message>
+    <message>
+        <source>For a file changed both on the phone and in the cloud. Ask and Keep both keep the newer version under its name and the other as a copy beside it; Ask also offers to choose at once. The Always choices keep one side's version and delete the other.</source>
+        <translation>Pour un fichier modifié à la fois sur le téléphone et dans le cloud. « Demander » et « Garder les deux » gardent la version la plus récente sous son nom et l'autre en copie à côté ; « Demander » propose en plus de choisir tout de suite. Les choix « Toujours » gardent la version d'un seul côté et suppriment l'autre.</translation>
+    </message>
+    <message>
+        <source>Live sync in the File Manager</source>
+        <translation>Synchronisation en direct dans le Gestionnaire de fichiers</translation>
+    </message>
+    <message>
+        <source>While the File Manager is open and the screen is on, your accounts and the folders kept offline follow the cloud: a change there shows at once with Dropbox, within seconds with Google Drive, OneDrive and Box, and within a minute with the other services.</source>
+        <translation>Tant que le Gestionnaire de fichiers est ouvert et que l&apos;écran est allumé, vos comptes et les dossiers conservés hors ligne suivent le cloud : une modification s&apos;y affiche immédiatement avec Dropbox, en quelques secondes avec Google Drive, OneDrive et Box, et en moins d&apos;une minute avec les autres services.</translation>
     </message>
 </context>
 <context>
@@ -987,6 +1270,48 @@
     <message>
         <source>Guide</source>
         <translation>Guide</translation>
+    </message>
+    <message>
+        <source>Conflicts</source>
+        <translation>Conflits</translation>
+    </message>
+    <message>
+        <source>Resolve</source>
+        <translation>Résoudre</translation>
+    </message>
+    <message>
+        <source>%1: some files changed both on the phone and in the cloud. Resolve now?</source>
+        <translation>%1 : des fichiers ont été modifiés sur le téléphone et dans le cloud. Résoudre maintenant ?</translation>
+    </message>
+    <message>
+        <source>Delete files?</source>
+        <translation>Supprimer des fichiers ?</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n files were deleted on the phone. Delete them in the cloud too?</source>
+        <translation>
+            <numerusform>%1 : %n fichier a été supprimé sur le téléphone. Le supprimer aussi dans le cloud ?</numerusform>
+            <numerusform>%1 : %n fichiers ont été supprimés sur le téléphone. Les supprimer aussi dans le cloud ?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: %n files were deleted in the cloud. Delete them on the phone too?</source>
+        <translation>
+            <numerusform>%1 : %n fichier a été supprimé dans le cloud. Le supprimer aussi sur le téléphone ?</numerusform>
+            <numerusform>%1 : %n fichiers ont été supprimés dans le cloud. Les supprimer aussi sur le téléphone ?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart File Manager service</source>
+        <translation>Redémarrer le service du Gestionnaire de fichiers</translation>
+    </message>
+    <message>
+        <source>The File Manager reads the list of sources only when its cloud service starts. Restart it after adding, renaming or removing an account. Open File Manager windows on these sources will close.</source>
+        <translation>Le Gestionnaire de fichiers ne lit la liste des sources qu'au démarrage de son service cloud. Redémarrez-le après avoir ajouté, renommé ou supprimé un compte. Les fenêtres du Gestionnaire de fichiers ouvertes sur ces sources se fermeront.</translation>
     </message>
 </context>
 <context>

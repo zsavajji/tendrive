@@ -40,7 +40,7 @@ remote `<name>.all` the engine makes and hides).
 `Remote`, as every reply and event gives it:
 
 ```
-{"name":"GoogleDrive","type":"drive","enabled":true,"port":47811,"serving":true,"error":""}
+{"name":"GoogleDrive","type":"drive","enabled":true,"port":47811,"serving":true,"error":"","pins":[Pin…]}
 ```
 
 Every list of `Remote` (`status`, the `remotes` event, `remote.order`) comes in the user's order,
@@ -48,7 +48,26 @@ kept in `rclone.conf` as `tendrive_order` (0, 1, 2, ...); a new account comes la
 position, and accounts without the key (made before) come after the ordered ones, by name.
 
 `enabled` is the user's choice and is kept. `serving` says the WebDAV server is up now. `error` is the
-reason an enabled account is not serving (English), else empty.
+reason an enabled account is not serving (English), else empty. `pins` are its offline folders (`[]` when
+none; see "Offline folders"). `Pin`:
+
+```
+{"path":"My Drive/Work","local":"/accounts/1000/shared/GoogleDrive offline/Work","lastRun":"2026-12-08T10:00:00Z",
+ "error":"","conflicts":0,"deletes":0,"deletesSide":"","needsResync":false,"running":false,"session":"…"}
+```
+
+`path` is the folder below the account's served folder (for Drive it starts with "My Drive" or "Shared
+with me" and goes at least one folder further; never the account's root). `local` is its copy on the
+phone: `/accounts/1000/shared/Tendrive/<name>/<last element of path>`, or `<last> 2`, `<last> 3`... when
+another pin of the account has that folder or it exists already (a removed pin's kept files are never
+merged into). `lastRun` is the end of the last successful run (RFC 3339, UTC), `""` before the first.
+`error` is the last run's error (English), `""` after a success. `conflicts` counts the files in `local`
+changed on both sides that wait for the user's choice (`pin.conflicts`). `deletes` counts the files deleted on side
+`deletesSide` (`phone` or `cloud`) that the last run would not delete on the other side without the user's OK
+(`pin.sync` with `force`); 0 and `""` otherwise. `needsResync`: bisync cannot go on from its listings; the pin waits until
+`pin.sync` asks for a resync. `running`: a run is going. `session` is bisync's name for the pair (the
+prefix of its files in the workdir), for the engine's own use. Drive pins leave Google Docs out: they
+have no size or modification time to compare, and stay online only.
 
 ## 3. Commands
 
@@ -61,7 +80,7 @@ reason an enabled account is not serving (English), else empty.
 | `remote.signin` | `name` | a `Step`: signs an existing OAuth account in again (with its own key if it has one, else the default's: section 8) |
 | `signin.cancel` | | `{}`; the waiting `remote.create`, `remote.answer` or `remote.signin` fails with `cancelled` |
 | `remote.set` | `name`, `enabled` | the `Remote` |
-| `remote.delete` | `name` | `{}` |
+| `remote.delete` | `name`, `deleteLocal` (optional boolean, default `false`) | `{}`; with `deleteLocal` its offline folders (`Tendrive/<name>`) go too: they may hold edits not synced yet |
 | `remote.get` | `name` | `{"name":"s","params":{"host":"example.com","port":"22"},"saved":["pass"],"icon":"service"}`: the login details for an edit form (see below) and the File Manager icon choice (section 11); an OAuth account adds `"ownKey":true|false` (section 8) |
 | `remote.about` | `name` | `{"supported":true,"total":n,"used":n,"free":n,"trashed":n}` (bytes; a number the service does not give is left out) or `{"supported":false}` (see below) |
 | `remote.update` | `name`, `newName` (optional), `params` (an object of strings, optional), `icon` (optional: `service`, `tendrive` or `system`) | the `Remote` (under its new name) |
@@ -69,17 +88,22 @@ reason an enabled account is not serving (English), else empty.
 | `list` | `name`, `path` (`""` is the root) | `{"dirs":["Documents","Photos"]}`: folders only, sorted |
 | `upload` | `name`, `dir`, `files` (absolute paths on the phone) | `{"ids":["1","2"]}` |
 | `upload.cancel` | `id` | `{}` |
+| `pin.add` | `name`, `path` | `{"pins":[Pin…]}` of that account; the first run (a resync) starts at once. A bad path or the root is `bad_request`; a path that is, holds or lies in a pin of the account is `exists` |
+| `pin.remove` | `name`, `path`, `deleteLocal` (boolean) | `{"pins":[Pin…]}`; stops the pin's run if one is going. With `deleteLocal` its local folder goes too; `Tendrive/<name>` goes once empty |
+| `pin.conflicts` | `name`, `path` | `{"conflicts":[{"file":"a/b.txt","exists":true,"size":n,"time":"…","copies":[{"name":"a/b.txt.cloud1","side":"cloud","size":n,"time":"…"}]}]}`: the files changed on both sides, by name; `exists`, `size` and `time` are the version that has the name now (`exists` false when none has), `copies` the others, newest first (`side`: where the version came from; times RFC 3339 UTC) |
+| `pin.resolve` | `name`, `path`, `choices` (an array of `{"file":…,"keep":…}`, at least one; `keep` `""`: the version that has the name, else the `name` of one of its copies) | the same as `pin.conflicts`, after the change; for each choice the other versions are deleted, then one run follows. Every choice is checked first: a `file` with no conflict (or given twice) is `not_found`, any other `keep` `bad_request`, and then nothing is changed |
+| `pin.sync` | `name`, `path` (optional), `resync` (optional boolean, needs `path`), `force` (optional boolean: the user's OK for `deletes`) | `{}` at once: that pin (or every pin of the account) runs next, beside the connection; `resync` makes it a resync, `force` lifts the delete limit for that run (section "Offline folders") |
 | `master.apply` | | `{}`: the app has written its "Enabled" switch to `settings.ini` (see "Files in the data folder"); the engine reads it. On: it serves the enabled accounts. Off: it stops every server (the `remotes` event follows) and, once no UI is connected, exits |
 | `clients.get` | | `{"clients":[Client…]}`: where each OAuth type's client comes from (see "OAuth keys") |
 | `clients.set` | `type`, `id`, `secret` | the same as `clients.get`, after the change |
-| `settings.get` | | `{"maxTransfers":2}`: the app's settings (see "Settings") |
-| `settings.set` | `maxTransfers` (an integer, 1 to 8) | the same as `settings.get`, after the change; anything else is `bad_request` |
+| `settings.get` | | `{"maxTransfers":2,"syncMinutes":60,"wifiOnly":false,"syncOnChange":true,"liveSync":true,"conflictMode":"ask"}`: the app's settings (see "Settings") |
+| `settings.set` | any of `maxTransfers` (an integer, 1 to 8), `syncMinutes` (15, 30, 60, 180, 360, 720 or 1440), `wifiOnly`, `syncOnChange` or `liveSync` (a boolean), `conflictMode` (`ask`, `keep`, `local` or `remote`) | the same as `settings.get`, after the change; neither, or anything else, is `bad_request` |
 | `vault.get` | | `{"mode":"device"\|"passphrase","locked":false}` |
 | `vault.unlock` | `passphrase` | `{"mode":…,"locked":false}`; a wrong one is `bad_passphrase` (answered after 1 s) |
 | `vault.set` | `passphrase` | `{"mode":…,"locked":false}`: a non-empty passphrase switches to passphrase mode (or changes it), `""` back to device mode |
 
 `locked` is `true` while the engine has a passphrase and has not been given it (see "The vault"). While it is, `status` lists no
-accounts, and every command above that works on accounts (`remote.*`, `list`, `upload`, `clients.*`, `settings.*`, `vault.set`) fails with
+accounts, and every command above that works on accounts (`remote.*`, `list`, `upload`, `pin.*`, `clients.*`, `settings.*`, `vault.set`) fails with
 `locked`. `hello`, `status`, `signin.cancel`, `upload.cancel`, `master.apply`, `vault.get` and `vault.unlock` work.
 
 `memMB` is the engine's `RLIMIT_DATA` in MiB (30 without the memory patch, 128 with it; 0 if unlimited).
@@ -182,6 +206,39 @@ of each pinned key (rclone's `host_keys`, `<algo> <base64>` entries), as `<algo>
 shows), joined with `, `; absent until the key is pinned. `params.folder` is the stored `tendrive_folder` of an ftp, sftp or smb account
 that has one (no key when there is none).
 
+### Offline folders
+
+A pin keeps a folder of an account as real files on the phone, synced both ways with rclone's bisync
+(path1 the cloud, path2 the phone; compared by size and modification time). One run at a time across
+all accounts. Runs happen at the engine's start, every `syncMinutes` (section 10, default an hour), when the network comes back or
+changes, after `pin.add`, `pin.sync` and `pin.resolve`, with `syncOnChange` soon after the local folder changes, and with `liveSync`
+while the File Manager is open and the screen on (section 10); otherwise nothing polls the cloud in between. With `wifiOnly` the automatic runs (start, timer, network, change) wait while the default connection is mobile data; the ones the user asks for run on any network. A pin waits while the vault is locked, the
+"Enabled" switch is off or its account is off. An engine that runs a pin does not exit while idle.
+
+- A run that would delete more than half of the files on either side stops, deleting nothing (a wiped
+  folder, a missing card), unless those are 10 files or fewer: then it runs again without the limit. Over
+  10 it sets `deletes` and `deletesSide` and waits for `pin.sync` with `force`. bisync also never syncs a
+  side that has no file left; the engine then deletes on the other side the files of bisync's last
+  listing (same 10-file rule, same `force`) and runs a resync of the two empty sides.
+- Apps cannot make a folder in `/accounts/1000/shared` itself (its group `1000_shared` has `r-x`), so
+  the first run makes `shared/Tendrive` through the root helper, as `root:1000_shared` mode 2770 like
+  `documents/`; the engine makes everything below it. A link there (an account named Tendrive) is
+  refused, and `Tendrive` is not allowed as an account name. It is a plain folder, with no File Manager
+  record: with one the File Manager took it for a cloud source and offered no Paste.
+- A file changed on both sides (setting `conflictMode` `ask` or `keep`): the newer keeps the name, the other is kept beside it, on both sides,
+  as `<file>.cloud<n>` or `<file>.phone<n>` after the side it came from (`conflicts`). A wrong phone clock
+  picks the wrong winner but loses nothing: `pin.resolve` lets the user choose. With `local` or `remote` the phone's or
+  the cloud's version wins, newer or not, and the other is deleted: no copy, no conflict. It works on the phone's
+  copy (the copy put in place keeps its own modification time, so the run sees a change) and asks for a
+  run, which takes the choice to the cloud.
+- A failed run is tried again at the next one, going back to the last good listings if it must. When
+  that cannot work, `needsResync` is set and the pin waits for `pin.sync` with `resync`. A resync
+  makes the cloud side win: a file that differs takes the cloud's version (a file only on the phone is
+  kept and uploaded).
+- A rename of the account moves `Tendrive/<name>` with it; a change of an ftp, sftp or smb account's
+  folder removes its pins (the local files stay); `remote.delete` removes them, and with `deleteLocal`
+  the local files too.
+
 ## 4. Uploads (the Share target)
 
 With the "Enabled" switch off `upload` fails with `disabled`. `upload` copies each file into folder `dir` of the account (for a Drive account, `""` means "My Drive"), one at a time, in the engine, so it goes on
@@ -198,7 +255,7 @@ finished and the last 20 finished ones (kept in memory only).
 
 | `ev` | Fields | When |
 |---|---|---|
-| `remotes` | `remotes` (the whole list) | an account was added, removed, switched, or its `serving` or `error` changed |
+| `remotes` | `remotes` (the whole list) | an account was added, removed, switched, or its `serving` or `error` changed; a pin was added or removed, or its run started or ended |
 | `signin` | `name`, `url` | the user must open `url` (`http://127.0.0.1:53682/auth?state=…`) in a browser on this phone |
 | `upload` | an `Upload` | its state changed; while `running`, at most twice a second |
 | `vault` | `locked`, `mode` | the vault was unlocked (`{"locked":false,"mode":"passphrase"}`), or `vault.set` changed its mode. After an unlock it comes before the `remotes` event that carries the accounts: a client must not take the empty list of a locked engine for "no accounts" |
@@ -220,7 +277,8 @@ vault is locked: `vault.unlock` first), `disabled` (`upload` while the app's "En
 
 Files in the data folder: `engine.json`, `rclone.conf` (always encrypted, see "The vault"; it also holds the sections
 `tendrive.clients`, see "OAuth keys", and `tendrive.settings`, see "Settings"), `vault.key` (device mode) or `vault.salt` (passphrase mode), `webdav.secret`,
-`cache/` (rclone's VFS cache: uploads waiting to be sent), `logs/tendrived.log` (the previous one is kept once it passes
+`cache/` (rclone's VFS cache: uploads waiting to be sent), `bisync/<name>/` (an account's `pins.json`, and one bisync workdir
+per pin, named as its local folder: listings and lock), `logs/tendrived.log` (the previous one is kept once it passes
 1 MB). A file `verbose` there raises rclone's log level from NOTICE to INFO.
 
 The app also keeps `settings.ini` in the data folder (QSettings INI; `[General]` `master=true` is its "Enabled" switch, Tendrive on or off). While it is off
@@ -353,6 +411,52 @@ gate in the WebDAV servers (`engine/gate.go`, rclone patch `transfer-gate.patch`
 - a lower limit never cuts a transfer that already runs: it only keeps new ones waiting until fewer than the limit run.
 
 The uploads of the Share card (`upload`) are not counted: they are the engine's own, one at a time.
+
+`syncMinutes` (key `sync_minutes`, default 60; 15, 30, 60, 180, 360, 720 or 1440) is how often every offline folder syncs
+("Offline folders"). A change starts the wait again: the next run comes a whole interval later.
+
+`wifiOnly` (key `wifi_only`, default false) holds the offline folders' automatic runs while the default connection is mobile
+data: the default interface of `/pps/services/networking/all/status_public` has `type::cellular` in its object under
+`interfaces/` (`msm0` on the Q10; Wi-Fi's `bcm0` says `wifi`). A run the user asks for (`pin.add`, `pin.sync`, `pin.resolve`) goes
+anyway. A change of network (mobile data to Wi-Fi among them) starts a run of every pin.
+
+`syncOnChange` (key `sync_on_change`, default true) runs a pin soon after its local folder changes: every 10 s the engine
+walks each pin's folder (one not running or already due, of an enabled account) and sums the names, sizes and modification
+times; a sum that differs from the one taken after the pin's last run, and is the same as at the previous look, makes the
+pin due (an automatic run: `wifiOnly` holds it). So a change runs 10 to 20 s later, and a file still being copied in waits
+until it stops growing. A change made while the pin runs is taken as the run's own and waits for the next timer.
+
+`liveSync` (key `live_sync`, default true) follows the cloud closely while the File Manager is open and the screen on
+(`engine/live.go`). Every 3 s the engine reads the navigator's world-readable objects in `/pps/services/navigator`: the
+screen is on when `state` has `idleMode::not idle` and `isDeviceLocked::notLocked` (`idle` and `screenLocked` with it off),
+and the File Manager is open while its `rundata_sys.perimeterbrowser.<id>` exists and is not `pooled` (that object appears
+about a minute after a launch; until then a `curr_window` naming it counts). Not "on screen": checked on the Passport
+against the system log's "pid N has the foreground" through launches, cards, active frames and app switches, `state`'s
+`curr_window` and `fullscreen` and the File Manager's own `window_state` each went stale in some session. When it opens
+every pin runs (once a minute at most), and each pin follows its account's change feed, rclone's `ChangeNotify`: Dropbox's
+long-poll, the change lists of Drive, OneDrive and Box checked every 10 s. A change in the pin's folder makes it due (an
+automatic run). An account with no feed (Yandex, MEGA, WebDAV, FTP, SFTP, SMB, S3) runs its pins every minute instead.
+Drive and Box find a change's path from the folders they listed, so each feed lists the pin's folders first, and a new
+folder when it is reported. There is no real push: the services' webhooks need an address on the internet. A run's own
+uploads come back through the feed and run the pin once more; Drive misses a file deleted for good (not trashed), which the
+next run takes.
+
+The File Manager sources follow the cloud the same way, with or without an offline folder. When the File Manager opens,
+every served account forgets its listings (rclone's `vfs/forget`), so the next look at a folder asks the service; then its
+change feed, on the server's own remote, makes it forget the folder a change is in. That is what rclone's `poll_interval`
+does, which stays off: it cannot be stopped at once (Dropbox holds its long-poll for minutes), and an idle engine must not
+poll. An account with no feed lists a folder again after a minute (`dir_cache_time` `1m`; `5m`, rclone's default, with a
+feed), File Manager open or not. The engine cannot make the File Manager look again: a folder already on screen shows the
+change when todtm next lists it.
+
+`conflictMode` (key `conflict_mode`, default `ask`) is what a run does with a file changed on both sides ("Offline
+folders"): `ask` and `keep` keep the other version as a copy, and the app asks whether to resolve them now only with `ask`;
+`local` and `remote` keep only the phone's or the cloud's version (bisync's `--conflict-resolve path2`/`path1` with
+`--conflict-loser delete`). A resync still makes the cloud side win. With `ask` and no UI connected, a run that finds new
+conflicts posts a Hub notification (item id `<name>|<path>`; its title and text come from `conflict-note.txt`, which the UI
+writes in the data folder in the phone's language) that opens the app on the folder's conflicts (target
+`com.zsavajji.tendrive.app`, action `com.zsavajji.tendrive.CONFLICTS`, `text/plain` payload `<name>\n<path>`); it is
+deleted when the folder's conflicts reach 0.
 
 ## 11. Icons in the File Manager
 
