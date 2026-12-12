@@ -73,7 +73,7 @@ have no size or modification time to compare, and stay online only.
 
 | `cmd` | Fields | `result` |
 |---|---|---|
-| `hello` | `token`, `proto` | `{"version":"1.0.2","rclone":"v1.76.0","memMB":128,"locked":false}` |
+| `hello` | `token`, `proto` | `{"version":"1.0.4","rclone":"v1.76.0","memMB":128,"locked":false}` |
 | `status` | | `{"version":…,"rclone":…,"memMB":…,"secret":"…","remotes":[Remote…],"uploads":[Upload…],"signin":{"name":…,"url":…},"locked":false}` (`signin` is `null` when none is waiting) |
 | `remote.create` | `name`, `type`, `params` (an object of strings), `advanced` (optional boolean, not in `params`) | a `Step` |
 | `remote.answer` | `name`, `state`, `result` (a string) | a `Step` |
