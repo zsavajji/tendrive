@@ -518,7 +518,9 @@ and attaches the sources): does the record still say `online::false`? If todtm w
 account whose server fails to start (a wrong password): "(offline)", not an I/O error.
 (a) passes on the Passport (1.0.4.101 over 1.0.4.100, 2026-12-12, owner-confirmed): with the File Manager inside Drive the
 install set both records to `online::false`, still so 20 s later, and the File Manager said "disconnected" instead of an I/O
-error. (b) and (c) seen the same day. (d) and (e) not run.
+error. (b) and (c) seen the same day. (d) partly (1.0.4.103, same day): with the engine down, todtm started by the File Manager
+wrote `online::true` and its own `icon_path` into both records within 6 s of starting; the source then opens and shows empty
+folders (no "(offline)", no I/O error) until Tendrive is opened. (e) not run (owner: not needed).
 
 ## 8. Known open points and risks (unverified unless said)
 

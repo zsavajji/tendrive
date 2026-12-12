@@ -298,7 +298,9 @@ it fails or stops and, for every account, when the engine stops (an install, its
 the File Manager shows the source as "(offline)" and does not open it; with `online::true` and no server behind it the source
 opens and every folder is an I/O error (both seen on the Passport, 2026-12-12).
 The records are world-writable, so this needs no root; a record that is not there is never made. An engine that is killed
-cannot write it, and leaves `true` behind until the next start.
+cannot write it, and leaves `true` behind until the next start. todtm writes `online::true` (and its own `icon_path`) into
+every record it attaches, each time it starts: a File Manager closed for a minute and opened again while the engine is down
+(after an update, before Tendrive is opened) shows the source as online again, with empty folders, no error (Passport, 2026-12-12).
 
 In the `rclone` form, a config named by `--config` (or `RCLONE_CONFIG`) that has a `vault.key` or `vault.salt` beside it
 is read with the engine's key: with `vault.key` nothing more is needed; with `vault.salt` set `RCLONE_CONFIG_PASS` to the
