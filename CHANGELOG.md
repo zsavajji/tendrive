@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.0.4 — 2026-12-12
+
+### NEW
+- Offline folders: keep a folder of an account as real files on the phone, synced both ways and usable without
+  a network. "Keep a folder offline" on the account page picks the folder; the copy is in `Tendrive/<account>`
+  in the phone's storage. Each folder has Sync now, Full sync and Stop keeping offline. A Google Drive folder
+  must be inside My Drive or Shared with me, and Google Docs stay online only.
+- When offline folders sync: when the engine starts, when the network comes back, on a timer (every 15 minutes
+  to once a day; every hour by default), and a few seconds after you add, change or delete a file on the phone
+  ("Sync on change").
+- Live sync in the File Manager: while the File Manager is open and the screen is on, offline folders follow
+  the cloud, at once with Dropbox, within seconds with Google Drive, OneDrive and Box, and every minute with
+  the other services. The accounts shown in the File Manager follow the same way: a change made elsewhere
+  shows when you next open the folder, with no wait for the listing to expire.
+- Wi-Fi only: the automatic syncs wait for Wi-Fi. Sync now and adding a folder run on any network.
+- Conflicts: a file changed both on the phone and in the cloud keeps both versions, the newer under its name
+  and the other beside it as `<file>.cloud1` or `<file>.phone1`. "Resolve conflicts" lists them with each
+  version's size and date; choose Phone or Cloud for each file, then Apply. The Conflicts setting chooses
+  between Ask, Keep both, Always the phone's and Always the cloud's.
+- A BlackBerry Hub notification when a sync finds conflicts while the app is closed. A tap opens the app on
+  that folder's conflicts, and the notification goes when they are resolved.
+- A sync that would delete more than half of a folder's files (more than 10) deletes nothing and asks first.
+- Removing an account, or an offline folder, asks whether to delete the copy on the phone too.
+- "Restart File Manager service" in the swipe-down menu, for when the offer after adding, renaming or removing
+  an account was put off.
+
+### IMPROVED
+- Google Drive sign-in always shows Google's account chooser, so a key made by another Google account than
+  the one the browser remembers can sign in.
+- Yandex Disk, MEGA, WebDAV, FTP, SFTP, SMB and S3 accounts list a folder again after one minute, not five.
+- "Tendrive" is refused as an account name: the offline folders are kept under it.
+- The note of an empty folder sits in the middle of the page.
+
 ## 1.0.2 — 2026-12-08
 
 ### IMPROVED
